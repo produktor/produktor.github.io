@@ -649,6 +649,10 @@
             "href": "https://github.com/eSlider/2dph"
           },
           {
+            "label": "PicoClaw — agent gateway (search → get → audit over MCP)",
+            "href": "https://github.com/sipeed/picoclaw"
+          },
+          {
             "label": "go-second-brain — Neo4j + Qdrant GraphRAG predecessor",
             "href": "https://github.com/eSlider/go-second-brain"
           },
@@ -704,6 +708,10 @@
           {
             "label": "2dph — evidence-first Company Brain (aktuell)",
             "href": "https://github.com/eSlider/2dph"
+          },
+          {
+            "label": "PicoClaw — Agent-Gateway (search → get → audit über MCP)",
+            "href": "https://github.com/sipeed/picoclaw"
           },
           {
             "label": "go-second-brain — Neo4j + Qdrant GraphRAG-Vorgänger",
