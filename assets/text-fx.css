@@ -1,16 +1,64 @@
-/* Text effects — brand palette only (navy / mustard / cream / ink). */
+/* Sovereign terminal text effects — 100% produktor.io brand palette.
+ * Palette: ink #0a0a0a · navy #143a6f · mustard #f2c849 · cream #faf5ea
+ */
 
 .fx-overlay-clone {
   pointer-events: none;
-  color: inherit;
+  user-select: none;
   font-variant-ligatures: none;
 }
 
+/* Expand word clip masks slightly downward so descenders (g, p, y) never clip */
+.fx-plain-seg > span {
+  vertical-align: bottom;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.fx-plain-seg [data-word] {
+  will-change: transform, opacity;
+}
+
+/* Terminal block-cursor cell (in-place character inversion — zero width shift) */
+.fx-cursor-cell {
+  background-color: #f2c849;
+  color: #0a0a0a;
+  box-shadow: 2px 0 0 #f2c849, -1px 0 0 #f2c849;
+}
+
+.fx-on-mustard .fx-cursor-cell {
+  background-color: #143a6f;
+  color: #faf5ea;
+  box-shadow: 2px 0 0 #143a6f, -1px 0 0 #143a6f;
+}
+
+/* Active cipher lookahead tail */
+.fx-cipher-cell {
+  color: #143a6f;
+  opacity: 0.76;
+}
+
+.fx-on-navy .fx-cipher-cell {
+  color: #f2c849;
+  opacity: 0.86;
+}
+
+.fx-on-mustard .fx-cipher-cell {
+  color: #143a6f;
+  opacity: 0.78;
+}
+
+/* Unreached suffix preserves exact layout width & line-breaks */
+.fx-ghost-cell {
+  opacity: 0;
+}
+
+/* Subtle mustard accent bar sweep on navy highlight chips */
 .fx-underline-sweep {
   background-image: linear-gradient(#f2c849, #f2c849);
   background-repeat: no-repeat;
   background-position: left bottom;
-  background-size: 0% 0.18em;
+  background-size: 0% 0.14em;
 }
 
 @media (prefers-reduced-motion: reduce) {
