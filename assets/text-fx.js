@@ -1,22 +1,22 @@
 /**
- * Hackish / Matrix-style text effects for produktor.io (Anime.js v4.5 scrambleText).
+ * Soft brand-palette text effects for produktor.io (Anime.js v4.5).
+ * Overlay clones only — never mutate React-owned heading structure.
  *
- * Never mutate React-owned heading structure — animate overlay clones, then discard.
+ * Palette: ink #0a0a0a · navy #143a6f · mustard #f2c849 · cream #faf5ea
  */
 import {
   animate,
   onScroll,
   scrambleText,
+  splitText,
+  stagger,
 } from "./vendor/anime.esm.min.js";
 
 const DONE = "data-fx-done";
 const BOUND = "data-fx-bound";
 
-/** Matrix / terminal glyph soup (katakana + hex + blocks + symbols). */
-const MATRIX_CHARS =
-  "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン░▒▓█▀▄■#%@$*<>/\\|";
-
-const HACK_CHARS = "0-9A-F░▒▓█#%@&*<>/\\|+-=";
+/** Soft Latin scramble — no katakana / blocks / neon. */
+const SOFT_CHARS = "uppercase";
 
 function prefersReducedMotion() {
   return (
@@ -64,10 +64,14 @@ function isDone(el, kind) {
   return v.split("|").includes(kind);
 }
 
-/**
- * Overlay clone over `el`. Optionally flatten to plain text for scrambleText
- * (preserves React HTML on the real node).
- */
+function safeRevert(split) {
+  try {
+    if (split && typeof split.revert === "function") split.revert();
+  } catch (_) {
+    /* ignore */
+  }
+}
+
 function withOverlayClone(el, fn, { plainText = false } = {}) {
   const parent = el.parentElement;
   if (!parent) return () => {};
@@ -84,7 +88,7 @@ function withOverlayClone(el, fn, { plainText = false } = {}) {
   clone.removeAttribute("id");
   clone.removeAttribute(DONE);
   clone.removeAttribute(BOUND);
-  clone.classList.add("fx-overlay-clone", "fx-matrix");
+  clone.classList.add("fx-overlay-clone");
   if (plainText) clone.textContent = plain;
 
   Object.assign(clone.style, {
@@ -95,6 +99,7 @@ function withOverlayClone(el, fn, { plainText = false } = {}) {
     margin: "0",
     zIndex: "2",
     pointerEvents: "none",
+    color: getComputedStyle(el).color || "#0a0a0a",
   });
 
   el.style.opacity = "0";
@@ -143,25 +148,25 @@ function onceInView(el, run, enter = "bottom-=40 top") {
   });
 }
 
-function runScramble(clone, { text, chars, revealRate, settleDuration, from, duration }) {
+function runSoftScramble(clone, { text, duration, revealRate, from }) {
   return animate(clone, {
     innerHTML: scrambleText({
       text,
-      chars: chars || MATRIX_CHARS,
-      cursor: "█",
-      revealRate: revealRate ?? 48,
-      settleDuration: settleDuration ?? 420,
-      settleRate: 36,
+      chars: SOFT_CHARS,
+      cursor: "",
+      revealRate: revealRate ?? 72,
+      settleDuration: 220,
+      settleRate: 48,
       from: from || "start",
-      perturbation: 0.85,
+      perturbation: 0.25,
     }),
-    duration: duration ?? Math.max(900, Math.ceil((text?.length || 24) * 28)),
+    duration: duration ?? Math.max(700, Math.ceil((text?.length || 20) * 18)),
     ease: "linear",
   });
 }
 
-/** Hero: Matrix scramble → settle into real branded HTML. */
-function heroScramble(h1) {
+/** Hero: brief soft scramble, then branded HTML. */
+function heroReveal(h1) {
   if (!h1 || isDone(h1, "hero")) return;
 
   withOverlayClone(
@@ -173,62 +178,77 @@ function heroScramble(h1) {
         underlineSweep(h1);
       };
 
-      runScramble(clone, {
+      runSoftScramble(clone, {
         text: plain,
-        chars: MATRIX_CHARS,
-        revealRate: 42,
-        settleDuration: 520,
+        revealRate: 64,
         from: "center",
-        duration: 1400,
+        duration: 980,
       })
         .then(finish)
         .catch(finish);
 
       setTimeout(() => {
         if (!isDone(h1, "hero")) finish();
-      }, 2800);
+      }, 2000);
     },
     { plainText: true },
   );
 }
 
-/** Section h2: denser scramble on scroll enter. */
-function headingScramble(h2) {
+/** Section h2: word mask-rise (no scramble). */
+function maskRise(h2) {
   if (!h2 || isDone(h2, "mask")) return;
 
   onceInView(h2, () => {
     if (isDone(h2, "mask") || !h2.isConnected) return;
 
-    withOverlayClone(
-      h2,
-      (clone, done, plain) => {
-        const finish = () => {
-          done();
-          markDone(h2, "mask");
-          underlineSweep(h2);
-        };
+    withOverlayClone(h2, (clone, done) => {
+      let split;
+      try {
+        split = splitText(clone, {
+          words: { wrap: "clip" },
+          accessible: false,
+        });
+      } catch (err) {
+        console.warn("[produktor text-fx] h2 split", err);
+        done();
+        markDone(h2, "mask");
+        return;
+      }
 
-        runScramble(clone, {
-          text: plain,
-          chars: MATRIX_CHARS,
-          revealRate: 56,
-          settleDuration: 380,
-          from: "start",
-          duration: 1100,
-        })
-          .then(finish)
-          .catch(finish);
+      const words = split.words || [];
+      if (!words.length) {
+        safeRevert(split);
+        done();
+        markDone(h2, "mask");
+        return;
+      }
 
-        setTimeout(() => {
-          if (!isDone(h2, "mask")) finish();
-        }, 2200);
-      },
-      { plainText: true },
-    );
+      const finish = () => {
+        safeRevert(split);
+        done();
+        markDone(h2, "mask");
+        underlineSweep(h2);
+      };
+
+      animate(words, {
+        y: ["100%", "0%"],
+        opacity: [0, 1],
+        duration: 620,
+        ease: "out(3)",
+        delay: stagger(36),
+      })
+        .then(finish)
+        .catch(finish);
+
+      setTimeout(() => {
+        if (!isDone(h2, "mask")) finish();
+      }, 1800);
+    });
   });
 }
 
-/** Kicker labels: hex/block scramble (very hackish). */
+/** Kicker: light uppercase scramble. */
 function decodeKicker(label) {
   if (!label || isDone(label, "decode")) return;
   const original = (label.textContent || "").trim();
@@ -247,20 +267,17 @@ function decodeKicker(label) {
           markDone(label, "decode");
         };
 
-        runScramble(clone, {
+        runSoftScramble(clone, {
           text: plain,
-          chars: HACK_CHARS,
-          revealRate: 70,
-          settleDuration: 280,
-          from: "start",
-          duration: 780,
+          revealRate: 90,
+          duration: 560,
         })
           .then(finish)
           .catch(finish);
 
         setTimeout(() => {
           if (!isDone(label, "decode")) finish();
-        }, 1600);
+        }, 1200);
       },
       { plainText: true },
     );
@@ -281,7 +298,7 @@ function parseStat(text) {
   };
 }
 
-/** Stats: scramble garbage → count-up → final. */
+/** Stats: clean count-up only. */
 function statsCountUp(valueEl) {
   if (!valueEl || isDone(valueEl, "count")) return;
   const parsed = parseStat(valueEl.textContent);
@@ -301,102 +318,27 @@ function statsCountUp(valueEl) {
           markDone(valueEl, "count");
         };
 
-        const scramble = runScramble(clone, {
-          text: finalText,
-          chars: "0-9░▒▓█#%",
-          revealRate: 90,
-          settleDuration: 200,
-          duration: 500,
-        });
-
-        scramble
-          .then(() => {
-            const state = { n: 0 };
-            return animate(state, {
-              n: parsed.value,
-              duration: 900,
-              ease: "out(3)",
-              onUpdate: () => {
-                const n = parsed.decimals
-                  ? state.n.toFixed(parsed.decimals)
-                  : String(Math.round(state.n));
-                clone.textContent = `${parsed.prefix}${n}${parsed.suffix}`;
-              },
-              onComplete: () => {
-                clone.textContent = finalText;
-              },
-            });
-          })
+        const state = { n: 0 };
+        animate(state, {
+          n: parsed.value,
+          duration: 1000,
+          ease: "out(3)",
+          onUpdate: () => {
+            const n = parsed.decimals
+              ? state.n.toFixed(parsed.decimals)
+              : String(Math.round(state.n));
+            clone.textContent = `${parsed.prefix}${n}${parsed.suffix}`;
+          },
+          onComplete: () => {
+            clone.textContent = finalText;
+          },
+        })
           .then(finish)
           .catch(finish);
 
         setTimeout(() => {
           if (!isDone(valueEl, "count")) finish();
-        }, 2200);
-      },
-      { plainText: true },
-    );
-  });
-}
-
-/** Lead paragraph under hero: soft matrix drip. */
-function leadScramble(lead) {
-  if (!lead || isDone(lead, "lead")) return;
-  const text = (lead.textContent || "").trim();
-  if (text.length < 40) return;
-
-  onceInView(lead, () => {
-    if (isDone(lead, "lead") || !lead.isConnected) return;
-
-    withOverlayClone(
-      lead,
-      (clone, done, plain) => {
-        const finish = () => {
-          done();
-          markDone(lead, "lead");
-        };
-
-        runScramble(clone, {
-          text: plain,
-          chars: "braille",
-          revealRate: 80,
-          settleDuration: 300,
-          from: "start",
-          duration: 1600,
-        })
-          .then(finish)
-          .catch(finish);
-
-        setTimeout(() => {
-          if (!isDone(lead, "lead")) finish();
-        }, 2800);
-      },
-      { plainText: true },
-    );
-  });
-}
-
-function scrollDrift(h2) {
-  if (!h2 || isDone(h2, "drift")) return;
-  markDone(h2, "drift");
-
-  onceInView(h2, () => {
-    if (!h2.isConnected) return;
-    withOverlayClone(
-      h2,
-      (clone, done, plain) => {
-        // Second-pass glitch scramble while in view.
-        runScramble(clone, {
-          text: plain,
-          chars: "blocks",
-          revealRate: 100,
-          settleDuration: 220,
-          from: "end",
-          duration: 700,
-        })
-          .then(done)
-          .catch(done);
-        setTimeout(done, 1400);
+        }, 1800);
       },
       { plainText: true },
     );
@@ -414,9 +356,9 @@ function underlineSweep(heading) {
     chip.classList.add("fx-underline-sweep");
     animate(chip, {
       backgroundSize: ["0% 0.18em", "100% 0.18em"],
-      duration: 560,
+      duration: 520,
       ease: "out(3)",
-      delay: 60,
+      delay: 40,
     });
   });
 }
@@ -455,16 +397,12 @@ function wireLanding(root) {
   if (!main.querySelector("h1, section")) return;
 
   const hero = main.querySelector("h1");
-  if (hero) heroScramble(hero);
-
-  // First substantial paragraph after hero h1.
-  const lead = hero?.parentElement?.querySelector("p");
-  if (lead) leadScramble(lead);
+  if (hero) heroReveal(hero);
 
   main.querySelectorAll("section h2").forEach((h2) => {
     if (h2.getAttribute(BOUND)) return;
     h2.setAttribute(BOUND, "1");
-    headingScramble(h2);
+    maskRise(h2);
   });
 
   collectKickers(main).forEach((label) => {
@@ -477,11 +415,6 @@ function wireLanding(root) {
     if (el.getAttribute(BOUND)) return;
     el.setAttribute(BOUND, "1");
     statsCountUp(el);
-  });
-
-  ["#how-it-works h2", "#pricing h2"].forEach((sel) => {
-    const h2 = main.querySelector(sel);
-    if (h2 && !isDone(h2, "drift")) scrollDrift(h2);
   });
 }
 
@@ -554,7 +487,9 @@ function watchLanguage(root) {
 
       document.querySelectorAll(".fx-overlay-clone").forEach((n) => n.remove());
       document
-        .querySelectorAll("main h1, main h2, main p, .fx-kicker-label, .fx-stat-value")
+        .querySelectorAll(
+          "main h1, main h2, .fx-kicker-label, .fx-stat-value",
+        )
         .forEach((el) => {
           el.style.opacity = "";
         });

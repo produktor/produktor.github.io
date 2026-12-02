@@ -1,14 +1,9 @@
-/* Matrix / scramble overlays — brand cream underneath, terminal green during decode. */
+/* Text effects — brand palette only (navy / mustard / cream / ink). */
 
 .fx-overlay-clone {
   pointer-events: none;
-}
-
-.fx-overlay-clone.fx-matrix {
-  color: #1a5c3a;
-  text-shadow: 0 0 6px rgba(46, 160, 90, 0.35);
+  color: inherit;
   font-variant-ligatures: none;
-  letter-spacing: 0.01em;
 }
 
 .fx-underline-sweep {
