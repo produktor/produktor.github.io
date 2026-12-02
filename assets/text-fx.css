@@ -1,0 +1,25 @@
+/* Matrix / scramble overlays — brand cream underneath, terminal green during decode. */
+
+.fx-overlay-clone {
+  pointer-events: none;
+}
+
+.fx-overlay-clone.fx-matrix {
+  color: #1a5c3a;
+  text-shadow: 0 0 6px rgba(46, 160, 90, 0.35);
+  font-variant-ligatures: none;
+  letter-spacing: 0.01em;
+}
+
+.fx-underline-sweep {
+  background-image: linear-gradient(#f2c849, #f2c849);
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0% 0.18em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-overlay-clone {
+    display: none !important;
+  }
+}
