@@ -156,6 +156,7 @@ function withOverlayClone(el, fn, { lockWidth = true } = {}) {
     zIndex: "3",
     pointerEvents: "none",
     color: computed.color,
+    visibility: "hidden",
   });
 
   // Lock inline-block highlight chips inside the clone to their exact measured widths.
@@ -170,13 +171,19 @@ function withOverlayClone(el, fn, { lockWidth = true } = {}) {
     if (chipTone) target.classList.add(chipTone);
   });
 
-  el.style.opacity = "0";
   parent.appendChild(clone);
 
   let cleaned = false;
+  const activationFrame = requestAnimationFrame(() => {
+    if (cleaned) return;
+    clone.style.visibility = "visible";
+    el.style.opacity = "0";
+  });
+
   const cleanup = () => {
     if (cleaned) return;
     cleaned = true;
+    cancelAnimationFrame(activationFrame);
     activeCleanups.delete(cleanup);
     el.style.opacity = "";
     clone.remove();
@@ -218,7 +225,9 @@ function ensureViewObserver() {
         }
       }
     },
-    { rootMargin: "0px 0px -8% 0px", threshold: 0.05 },
+    // Start before the element reaches the viewport. The reveal should be
+    // underway when users arrive, never leave readable content waiting.
+    { rootMargin: "0px 0px 28% 0px", threshold: 0 },
   );
   return sharedObserver;
 }
@@ -241,7 +250,7 @@ function onceInView(el, run) {
 
   const rect = el.getBoundingClientRect();
   const vh = window.innerHeight || document.documentElement.clientHeight;
-  if (rect.height > 0 && rect.top < vh * 0.9 && rect.bottom > 0) {
+  if (rect.height > 0 && rect.top < vh * 1.28 && rect.bottom > 0) {
     requestAnimationFrame(fire);
     return;
   }
@@ -274,9 +283,6 @@ function cipherStream(
   const tail = tailSize ?? Math.min(4, Math.max(2, Math.ceil(len * 0.24)));
   const totalSpan = len + tail;
   const state = { p: 0 };
-
-  // Pre-ghost immediately so delayed streams stay hidden until their cue.
-  target.innerHTML = `<span class="fx-ghost-cell">${escapeHtml(text)}</span>`;
 
   return new Promise((resolve) => {
     animate(state, {
@@ -393,16 +399,16 @@ function animateRichHeading(heading, { isHero = false, baseDelay = 0 } = {}) {
         animate(words, {
           y: ["106%", "0%"],
           opacity: [0, 1],
-          duration: isHero ? 680 : 600,
+          duration: isHero ? 560 : 500,
           ease: "out(4)",
-          delay: stagger(isHero ? 36 : 30, { start: baseDelay }),
+          delay: stagger(isHero ? 24 : 18, { start: baseDelay }),
         }),
       );
     }
 
     const tokens = [...clone.querySelectorAll("span.inline-block, a")];
     tokens.forEach((token, idx) => {
-      const tokenDelay = baseDelay + (isHero ? 130 + idx * 165 : 95 + idx * 130);
+      const tokenDelay = baseDelay + (isHero ? 55 + idx * 105 : 30 + idx * 80);
       const isChip = token.matches("span.inline-block");
 
       if (isChip) {
@@ -410,7 +416,7 @@ function animateRichHeading(heading, { isHero = false, baseDelay = 0 } = {}) {
         promises.push(
           animate(token, {
             clipPath: ["inset(0 100% 0 0)", "inset(0 0% 0 0)"],
-            duration: 520,
+            duration: 420,
             delay: tokenDelay,
             ease: "out(4)",
           }),
@@ -419,8 +425,8 @@ function animateRichHeading(heading, { isHero = false, baseDelay = 0 } = {}) {
 
       promises.push(
         cipherStream(token, {
-          duration: isHero ? 680 : 600,
-          delay: tokenDelay + (isChip ? 45 : 0),
+          duration: isHero ? 560 : 500,
+          delay: tokenDelay + (isChip ? 20 : 0),
           ease: "out(3)",
         }),
       );
@@ -437,7 +443,7 @@ function animateRichHeading(heading, { isHero = false, baseDelay = 0 } = {}) {
     };
 
     Promise.allSettled(promises).then(finish);
-    setTimeout(finish, isHero ? 2400 : 1900);
+    setTimeout(finish, isHero ? 1700 : 1300);
   });
 }
 
@@ -734,7 +740,7 @@ function wireAll() {
       heroKicker.setAttribute(BOUND, "1");
       bindKicker(heroKicker, { immediate: true });
     }
-    animateRichHeading(hero, { isHero: true, baseDelay: 50 });
+    animateRichHeading(hero, { isHero: true, baseDelay: 0 });
     if (heroSection) animateHeroRack(heroSection);
   }
 
@@ -743,7 +749,7 @@ function wireAll() {
     h2.setAttribute(BOUND, "1");
     onceInView(h2, () => {
       if (!h2.isConnected) return;
-      animateRichHeading(h2, { isHero: false, baseDelay: 50 });
+      animateRichHeading(h2, { isHero: false, baseDelay: 0 });
     });
   });
 
@@ -927,10 +933,9 @@ async function boot() {
   try {
     await waitFor("#root main, #root h1, #root section");
     await whenDocumentVisible();
-    // Wait two frames so sync patches (`stack-repo.js`, `nav-fix.js`) settle first.
-    await new Promise((r) =>
-      requestAnimationFrame(() => requestAnimationFrame(r)),
-    );
+    // Yield once for synchronous DOM patches without depending on animation
+    // frames, which browsers may heavily throttle in background tabs.
+    await new Promise((resolve) => setTimeout(resolve, 0));
     document.documentElement.classList.add("fx-ready");
     wireAll();
     watchMutationsAndLang();
