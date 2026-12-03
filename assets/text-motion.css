@@ -1,0 +1,9 @@
+.text-motion-clone {
+  font-variant-ligatures: none;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+.text-motion-clone [data-word] {
+  will-change: transform;
+}
