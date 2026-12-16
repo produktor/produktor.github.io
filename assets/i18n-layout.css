@@ -46,7 +46,7 @@ body {
     max-width: 100%;
   }
 
-  /* Never crush or wrap the sticky header brand on mobile; keep Book a demo desktop-only */
+  /* Never crush or wrap the sticky header brand on mobile */
   header a,
   header span,
   header button {
@@ -80,12 +80,6 @@ body {
   #pricing span,
   #how-it-works a {
     max-width: 100%;
-  }
-}
-
-@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
-  header a[href="#contact"] {
-    display: none !important;
   }
 }
 
