@@ -107,33 +107,13 @@
     }
   }
 
-  function hideBookDemo() {
-    const header = document.querySelector("header");
-    if (!header) return;
-    if (header.dataset.pkBookDemoHidden === "1") return;
-
-    let removed = false;
-    header.querySelectorAll("a, button").forEach((el) => {
-      const label = el.textContent?.trim();
-      if (label === "Book a demo" || label === "Demo buchen") {
-        el.hidden = true;
-        el.setAttribute("aria-hidden", "true");
-        el.style.display = "none";
-        removed = true;
-      }
-    });
-
-    if (removed) header.dataset.pkBookDemoHidden = "1";
-  }
-
   function isDone() {
     const header = document.querySelector("header");
     const mainNav = header && findMainNav(header);
     return Boolean(
       mainNav &&
         navIsCorrect(mainNav, isGerman()) &&
-        header?.dataset.pkSignInHidden === "1" &&
-        header?.dataset.pkBookDemoHidden === "1",
+        header?.dataset.pkSignInHidden === "1",
     );
   }
 
@@ -286,7 +266,6 @@
       const sync = () => {
         fixHeaderNav();
         hideSignIn();
-        hideBookDemo();
       };
       window.pkWatchPatch(sync, {
         root: document.querySelector("header") || document.body,

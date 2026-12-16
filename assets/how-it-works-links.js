@@ -41,22 +41,6 @@
 
     const de = isGerman();
 
-    const cta = section.querySelector('a[href="#contact"]');
-    if (cta && data.overview?.url) {
-      if (cta.getAttribute("href") !== data.overview.url) cta.href = data.overview.url;
-      cta.target = "_blank";
-      cta.rel = "noopener noreferrer";
-      const label = de ? data.overview.labelDe : data.overview.labelEn;
-      if (label) {
-        const textNode = [...cta.childNodes].find((n) => n.nodeType === Node.TEXT_NODE);
-        if (textNode) {
-          if (textNode.textContent !== label) textNode.textContent = label;
-        } else {
-          cta.insertBefore(document.createTextNode(label), cta.firstChild);
-        }
-      }
-    }
-
     const articles = section.querySelectorAll("article");
     data.steps.forEach((step, index) => {
       const article = articles[index];
@@ -93,6 +77,9 @@
         root: section,
         done: () => isPatched(section, data),
       });
+      if (window.pkOnLanguageChange) {
+        window.pkOnLanguageChange(() => applyExamples(section, data));
+      }
     } catch (err) {
       console.warn("[produktor how-it-works]", err);
     }

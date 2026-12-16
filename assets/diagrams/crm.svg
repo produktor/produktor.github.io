@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300" role="img" aria-label="Stack CRM diagram: OnlyOffice Workspace pipeline and S3, SMB, SSH data plane">
+  <defs>
+    <pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#0a0a0a" stroke-opacity="0.1" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <style>
+    .t { font-family: system-ui, -apple-system, sans-serif; font-weight: 800; letter-spacing: 0.05em; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; }
+    .pk-flow { stroke-dasharray: 6 6; animation: pkFlow 4.4s linear infinite; }
+    @keyframes pkFlow { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .pk-flow { animation: none; } }
+  </style>
+
+  <rect width="500" height="300" fill="#f2c849"/>
+  <rect width="500" height="300" fill="url(#g)"/>
+
+  <!-- Window card: OnlyOffice Workspace -->
+  <rect x="26" y="24" width="454" height="156" fill="#0a0a0a"/>
+  <rect x="22" y="20" width="454" height="156" fill="#faf5ea" stroke="#0a0a0a" stroke-width="3"/>
+  <rect x="22" y="20" width="454" height="30" fill="#143a6f" stroke="#0a0a0a" stroke-width="3"/>
+  <text x="36" y="39" fill="#faf5ea" font-size="11" class="m">ONLYOFFICE WORKSPACE · CRM + DOCS</text>
+  <rect x="406" y="28" width="58" height="14" fill="#f2c849" stroke="#0a0a0a" stroke-width="1.5"/>
+  <text x="435" y="38.5" fill="#0a0a0a" font-size="8.5" text-anchor="middle" class="m">SSOT</text>
+
+  <!-- 3 Pipeline columns -->
+  <rect x="38" y="64" width="130" height="96" fill="#ffffff" stroke="#0a0a0a" stroke-width="2.5"/>
+  <rect x="38" y="64" width="130" height="22" fill="#efe6cf" stroke="#0a0a0a" stroke-width="2.5"/>
+  <text x="46" y="79" fill="#0a0a0a" font-size="9.5" class="t">ACCOUNTS</text>
+  <rect x="48" y="96" width="110" height="22" fill="#faf5ea" stroke="#0a0a0a" stroke-width="2"/>
+  <text x="55" y="110" fill="#143a6f" font-size="9" class="m">Medex GmbH</text>
+  <rect x="48" y="126" width="110" height="22" fill="#faf5ea" stroke="#0a0a0a" stroke-width="2"/>
+  <text x="55" y="140" fill="#143a6f" font-size="9" class="m">Edelweiss Care</text>
+
+  <rect x="184" y="64" width="130" height="96" fill="#ffffff" stroke="#0a0a0a" stroke-width="2.5"/>
+  <rect x="184" y="64" width="130" height="22" fill="#b6cdec" stroke="#0a0a0a" stroke-width="2.5"/>
+  <text x="192" y="79" fill="#0a0a0a" font-size="9.5" class="t">DEALS / TASKS</text>
+  <rect x="194" y="96" width="110" height="22" fill="#f2c849" stroke="#0a0a0a" stroke-width="2"/>
+  <text x="201" y="110" fill="#0a0a0a" font-size="9" class="m">Audit · Signed</text>
+  <rect x="194" y="126" width="110" height="22" fill="#faf5ea" stroke="#0a0a0a" stroke-width="2"/>
+  <text x="201" y="140" fill="#0a0a0a" font-size="9" class="m">Cutover · W12</text>
+
+  <rect x="330" y="64" width="130" height="96" fill="#ffffff" stroke="#0a0a0a" stroke-width="2.5"/>
+  <rect x="330" y="64" width="130" height="22" fill="#143a6f" stroke="#0a0a0a" stroke-width="2.5"/>
+  <text x="338" y="79" fill="#faf5ea" font-size="9.5" class="t">DOCUMENTS</text>
+  <rect x="340" y="96" width="110" height="22" fill="#faf5ea" stroke="#0a0a0a" stroke-width="2"/>
+  <text x="347" y="110" fill="#0a0a0a" font-size="9" class="m">contract.docx</text>
+  <rect x="340" y="126" width="110" height="22" fill="#faf5ea" stroke="#0a0a0a" stroke-width="2"/>
+  <text x="347" y="140" fill="#0a0a0a" font-size="9" class="m">call-notes.md</text>
+
+  <!-- Data flow lines to Data Plane -->
+  <path d="M 103 176 L 103 216" fill="none" stroke="#0a0a0a" stroke-width="3"/>
+  <path d="M 103 176 L 103 216" fill="none" stroke="#faf5ea" stroke-width="2" class="pk-flow"/>
+  <path d="M 249 176 L 249 216" fill="none" stroke="#0a0a0a" stroke-width="3"/>
+  <path d="M 249 176 L 249 216" fill="none" stroke="#faf5ea" stroke-width="2" class="pk-flow"/>
+  <path d="M 395 176 L 395 216" fill="none" stroke="#0a0a0a" stroke-width="3"/>
+  <path d="M 395 176 L 395 216" fill="none" stroke="#faf5ea" stroke-width="2" class="pk-flow"/>
+
+  <!-- Bottom Row: Data Plane Storage -->
+  <rect x="26" y="220" width="144" height="58" fill="#0a0a0a"/>
+  <rect x="22" y="216" width="144" height="58" fill="#143a6f" stroke="#0a0a0a" stroke-width="3"/>
+  <text x="34" y="238" fill="#f2c849" font-size="11.5" class="t">S3 / MINIO</text>
+  <text x="34" y="258" fill="#faf5ea" font-size="9.5" class="m">Originals &amp; Backups</text>
+
+  <rect x="181" y="220" width="144" height="58" fill="#0a0a0a"/>
+  <rect x="177" y="216" width="144" height="58" fill="#ffffff" stroke="#0a0a0a" stroke-width="3"/>
+  <text x="189" y="238" fill="#143a6f" font-size="11.5" class="t">SMB SHARES</text>
+  <text x="189" y="258" fill="#0a0a0a" font-size="9.5" class="m">Desktop LAN Mount</text>
+
+  <rect x="336" y="220" width="144" height="58" fill="#0a0a0a"/>
+  <rect x="332" y="216" width="144" height="58" fill="#ffffff" stroke="#0a0a0a" stroke-width="3"/>
+  <text x="344" y="238" fill="#143a6f" font-size="11.5" class="t">SSH / SFTP</text>
+  <text x="344" y="258" fill="#0a0a0a" font-size="9.5" class="m">Air-gap Drop Zones</text>
+</svg>

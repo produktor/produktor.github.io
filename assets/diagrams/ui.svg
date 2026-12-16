@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300" role="img" aria-label="Stack UI diagram: Browser map and ops shell with search bar, GIS layers sidebar, and route viewport">
+  <defs>
+    <pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#0a0a0a" stroke-opacity="0.09" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <style>
+    .t { font-family: system-ui, -apple-system, sans-serif; font-weight: 800; letter-spacing: 0.05em; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; }
+    .pk-flow { stroke-dasharray: 6 6; animation: pkFlow 4.4s linear infinite; }
+    @keyframes pkFlow { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .pk-flow { animation: none; } }
+  </style>
+
+  <rect width="500" height="300" fill="#efe6cf"/>
+  <rect width="500" height="300" fill="url(#g)"/>
+
+  <!-- Browser shell -->
+  <rect x="24" y="22" width="456" height="258" fill="#0a0a0a"/>
+  <rect x="20" y="18" width="456" height="258" fill="#ffffff" stroke="#0a0a0a" stroke-width="3"/>
+
+  <!-- Browser top bar -->
+  <rect x="20" y="18" width="456" height="34" fill="#143a6f" stroke="#0a0a0a" stroke-width="3"/>
+  <rect x="32" y="27" width="12" height="12" fill="#f2c849" stroke="#0a0a0a" stroke-width="2"/>
+  <rect x="50" y="27" width="12" height="12" fill="#b6cdec" stroke="#0a0a0a" stroke-width="2"/>
+  <rect x="78" y="25" width="268" height="20" fill="#faf5ea" stroke="#0a0a0a" stroke-width="2"/>
+  <text x="88" y="38.5" fill="#0a0a0a" font-size="9.5" class="m">https://produktor.io/ui/ · search address...</text>
+  <rect x="356" y="25" width="108" height="20" fill="#f2c849" stroke="#0a0a0a" stroke-width="2"/>
+  <text x="410" y="38.5" fill="#0a0a0a" font-size="9" text-anchor="middle" class="m">MAPLIBRE UI</text>
+
+  <!-- Left GIS Layers Panel -->
+  <rect x="20" y="52" width="136" height="224" fill="#faf5ea" stroke="#0a0a0a" stroke-width="3"/>
+  <text x="32" y="74" fill="#143a6f" font-size="10" class="t">GIS LAYERS</text>
+
+  <rect x="32" y="84" width="112" height="26" fill="#f2c849" stroke="#0a0a0a" stroke-width="2"/>
+  <text x="40" y="101" fill="#0a0a0a" font-size="9.5" class="m">[x] Vector Tiles</text>
+
+  <rect x="32" y="118" width="112" height="26" fill="#b6cdec" stroke="#0a0a0a" stroke-width="2"/>
+  <text x="40" y="135" fill="#0a0a0a" font-size="9.5" class="m">[x] Care Sites</text>
+
+  <rect x="32" y="152" width="112" height="26" fill="#ffffff" stroke="#0a0a0a" stroke-width="2"/>
+  <text x="40" y="169" fill="#0a0a0a" font-size="9.5" class="m">[x] Routing</text>
+
+  <rect x="32" y="186" width="112" height="26" fill="#ffffff" stroke="#0a0a0a" stroke-width="2"/>
+  <text x="40" y="203" fill="#0a0a0a" font-size="9.5" class="m">[ ] Isochrones</text>
+
+  <rect x="32" y="232" width="112" height="30" fill="#143a6f" stroke="#0a0a0a" stroke-width="2"/>
+  <text x="88" y="251" fill="#faf5ea" font-size="9" text-anchor="middle" class="m">STACK GEO API</text>
+
+  <!-- Right Map Canvas -->
+  <rect x="156" y="52" width="320" height="224" fill="#efe6cf" stroke="#0a0a0a" stroke-width="3"/>
+  <polygon points="156,115 260,90 300,175 180,210 156,190" fill="#faf5ea" stroke="#0a0a0a" stroke-width="1.5"/>
+  <polygon points="310,52 476,52 476,150 325,135" fill="#b6cdec" fill-opacity="0.6" stroke="#0a0a0a" stroke-width="1.5"/>
+
+  <!-- Route line in canvas -->
+  <path d="M 196 226 L 266 154 L 368 164 L 430 102" fill="none" stroke="#0a0a0a" stroke-width="6"/>
+  <path d="M 196 226 L 266 154 L 368 164 L 430 102" fill="none" stroke="#f2c849" stroke-width="3" class="pk-flow"/>
+  <circle cx="196" cy="226" r="8" fill="#143a6f" stroke="#0a0a0a" stroke-width="2.5"/>
+  <circle cx="430" cy="102" r="8" fill="#f2c849" stroke="#0a0a0a" stroke-width="2.5"/>
+
+  <!-- Inspector card -->
+  <rect x="292" y="206" width="170" height="56" fill="#0a0a0a"/>
+  <rect x="288" y="202" width="170" height="56" fill="#ffffff" stroke="#0a0a0a" stroke-width="2.5"/>
+  <text x="298" y="220" fill="#143a6f" font-size="9.5" class="t">REVERSE GEOCODE</text>
+  <text x="298" y="235" fill="#0a0a0a" font-size="9" class="m">90409 Nürnberg · DE</text>
+  <text x="298" y="249" fill="#0a0a0a" fill-opacity="0.65" font-size="8.5" class="m">49.468°N · 11.084°E</text>
+</svg>

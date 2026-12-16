@@ -12,6 +12,17 @@
       '<svg class="pk-mod__icon stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>',
   };
 
+  const DIAGRAM_FOR_SLUG = {
+    crm: "/assets/diagrams/crm.svg",
+    chat: "/assets/diagrams/chat.svg",
+    meet: "/assets/diagrams/meet.svg",
+    service: "/assets/diagrams/platform.svg",
+    monitoring: "/assets/diagrams/platform.svg",
+    geo: "/assets/diagrams/geo.svg",
+    ai: "/assets/diagrams/ai.svg",
+    ui: "/assets/diagrams/ui.svg",
+  };
+
   const ARROW =
     '<svg class="size-4 stroke-[3]" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
@@ -90,7 +101,14 @@
     persistLang(lang);
     document.title = `${c.name} — produktor.io`;
 
-    const icon = ICONS[mod.icon] || ICONS.crm;
+    const diagramUrl = DIAGRAM_FOR_SLUG[mod.slug] || "/assets/diagrams/platform.svg";
+    const isExternalDemo = /^https?:\/\//i.test(mod.liveDemoUrl || "");
+    const demoTarget = isExternalDemo ? ' target="_blank" rel="noopener noreferrer"' : "";
+    const demoLabel = isExternalDemo
+      ? ui.liveDemo
+      : lang === "de"
+        ? "Live-Demo anfragen"
+        : "Request live demo";
     const replaces = (c.replaces || []).map(escapeHtml).join(" · ");
 
     const otherCards = others
@@ -137,7 +155,7 @@
             <p class="mt-6 text-[15px] sm:text-[17px] leading-relaxed text-[#faf5ea]/85 max-w-2xl">${escapeHtml(c.lead)}</p>
             <div class="mt-4 text-[11px] font-black uppercase tracking-[0.16em] text-[#faf5ea]/70">${escapeHtml(ui.replaces)}: ${replaces}</div>
             <div class="mt-8 flex flex-wrap gap-3">
-              <a href="${escapeHtml(mod.liveDemoUrl)}" target="_blank" rel="noopener noreferrer" class="pk-press inline-flex items-center justify-center gap-2 px-5 h-12 border-[3px] border-black bg-[#f2c849] text-[#0a0a0a] font-black uppercase tracking-wide text-sm no-underline shadow-[4px_4px_0_0_#0a0a0a] hover:shadow-[2px_2px_0_0_#0a0a0a] hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-100">${escapeHtml(ui.liveDemo)} ${ARROW}</a>
+              <a href="${escapeHtml(mod.liveDemoUrl)}"${demoTarget} class="pk-press inline-flex items-center justify-center gap-2 px-5 h-12 border-[3px] border-black bg-[#f2c849] text-[#0a0a0a] font-black uppercase tracking-wide text-sm no-underline shadow-[4px_4px_0_0_#0a0a0a] hover:shadow-[2px_2px_0_0_#0a0a0a] hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-100">${escapeHtml(demoLabel)} ${ARROW}</a>
               <a href="/contact/" class="pk-mod__cta-ghost pk-press inline-flex items-center justify-center gap-2 px-5 h-12 border-[3px] border-white bg-transparent text-white font-black uppercase tracking-wide text-sm no-underline shadow-[4px_4px_0_0_#0a0a0a] hover:shadow-[2px_2px_0_0_#0a0a0a] hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-100 hover:bg-[#f2c849] hover:text-[#0a0a0a] hover:border-black">${escapeHtml(ui.contactCta)}</a>
             </div>
           </div>
@@ -147,11 +165,13 @@
 
       <section class="bg-[#faf5ea] border-b-[3px] border-black">
         <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14 sm:py-20 grid lg:grid-cols-12 gap-10">
-          <div class="lg:col-span-4">
-            <div class="border-[3px] border-black ${escapeHtml(mod.accent)} flex items-center justify-center aspect-square max-w-[220px]">${icon}</div>
+          <div class="lg:col-span-5">
+            <div class="border-[3px] border-black ${escapeHtml(mod.accent)} shadow-brutal overflow-hidden aspect-[5/3]">
+              <img src="${escapeHtml(diagramUrl)}" alt="${escapeHtml(c.name)}" class="w-full h-full object-cover block" />
+            </div>
             <p class="mt-5 text-sm font-bold uppercase tracking-[0.1em] text-[#0a0a0a]/65">${escapeHtml(c.tag)}</p>
           </div>
-          <div class="lg:col-span-8">
+          <div class="lg:col-span-7">
             <h2 class="m-0 font-black uppercase tracking-tight text-2xl sm:text-3xl">${escapeHtml(ui.overview)}</h2>
             <p class="mt-4 text-[15px] sm:text-[16px] leading-relaxed text-[#0a0a0a]/85">${escapeHtml(c.overview)}</p>
             ${

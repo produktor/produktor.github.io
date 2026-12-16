@@ -145,7 +145,7 @@
       "code": "02",
       "accent": "bg-[#b6cdec] text-[#0a0a0a]",
       "icon": "chat",
-      "liveDemoUrl": "https://chat.pro-dukt.de?ref=freebuf",
+      "liveDemoUrl": "https://chat.pro-dukt.de",
       "footerLabels": [
         "Stack Chat"
       ],
@@ -263,7 +263,7 @@
       "code": "03",
       "accent": "bg-[#143a6f] text-[#faf5ea]",
       "icon": "meet",
-      "liveDemoUrl": "https://meet.pro-dukt.de",
+      "liveDemoUrl": "https://jitsi.produktor.io/call-eslider",
       "footerLabels": [
         "Stack Meet"
       ],
@@ -282,7 +282,7 @@
           "Self-hosted SFU with WebRTC fall-back",
           "STT after the call: facts into the Company Brain, dialog as an OnlyOffice document",
           "Recordings stay on your object store",
-          "Rooms sized to your hardware — no 1000-person Zoom-clone claim",
+          "Rooms sized to your hardware and concurrent call targets",
           "Screen share, webinars, and waiting rooms",
           "LAN-first routing with controlled WAN peering",
           "Integrates with suite identity and Chat"
@@ -324,7 +324,7 @@
           "Selbstgehostete SFU mit WebRTC-Fallback",
           "STT nach dem Call: Fakten in den Company Brain, Dialog als OnlyOffice-Dokument",
           "Aufzeichnungen bleiben in Ihrem Object-Store",
-          "Räume nach Ihrer Hardware dimensioniert — kein 1000-Teilnehmer-Zoom-Klon",
+          "Räume passend zu Ihrer Hardware und gleichzeitigen Calls dimensioniert",
           "Bildschirmfreigabe, Webinare und Waiting Rooms",
           "LAN-first Routing mit kontrolliertem WAN-Peering",
           "Anbindung an Suite-Identity und Chat"
@@ -419,7 +419,7 @@
             "href": "/modules/monitoring/"
           },
           {
-            "label": "Grafana (live)",
+            "label": "Grafana (auth-protected · demo on request)",
             "href": "https://grafana.produktor.io/"
           }
         ]
@@ -482,7 +482,7 @@
             "href": "/modules/monitoring/"
           },
           {
-            "label": "Grafana (Live)",
+            "label": "Grafana (zugriffsgeschützt · Demo auf Anfrage)",
             "href": "https://grafana.produktor.io/"
           }
         ]
@@ -511,7 +511,7 @@
         "features": [
           "GIS layers and geolocation data storage under your control",
           "Vector tiles + MapLibre rendering (no external map API calls)",
-          "Geo search (Proton) + geocoding + reverse geocoding on your infrastructure",
+          "Geo search (Photon) + geocoding + reverse geocoding on your infrastructure",
           "Routing for field / care / logistics paths without SaaS egress",
           "Fresh OSM-based data pipeline (updates on your schedule)",
           "Works with Stack UI map shell at produktor.io/ui",
@@ -562,7 +562,7 @@
         "features": [
           "GIS-Layer und Speicherung von Geolocation-Daten unter Ihrer Kontrolle",
           "Vektor-Tiles + MapLibre-Rendering (keine externen Map-API-Calls)",
-          "Geo-Suche (Proton) + Geocoding + Reverse-Geocoding auf Ihrer Infrastruktur",
+          "Geo-Suche (Photon) + Geocoding + Reverse-Geocoding auf Ihrer Infrastruktur",
           "Routing für Field-/Care-/Logistik-Pfade ohne SaaS-Egress",
           "Aktuelle OSM-basierte Datenpipeline (Updates nach Ihrem Rhythmus)",
           "Zusammenspiel mit Stack-UI-Map-Shell unter produktor.io/ui",
@@ -754,7 +754,7 @@
         "overview": "Stack UI is the front door for Stack Geo. Operators and integrators get a consistent shell for tiles, search, routing debug, and geolocation display — deployable with the stack or pointed at your own endpoints.",
         "features": [
           "MapLibre-based interactive map shell",
-          "Hooks into on-prem tiles, Proton search, and routing",
+          "Hooks into on-prem tiles, Photon search, and routing",
           "Geocode / reverse helpers for ops workflows",
           "Works with Stack Geo data pipelines and geo storage",
           "Hosted reference at produktor.io/ui",
@@ -799,7 +799,7 @@
         "overview": "Stack UI ist die Haustür zu Stack Geo. Ops und Integratoren bekommen eine konsistente Shell für Tiles, Suche, Routing-Debug und Geolocation-Anzeige — mit dem Stack deploybar oder auf eigene Endpoints gerichtet.",
         "features": [
           "MapLibre-basierte interaktive Map-Shell",
-          "Anbindung an On-Prem-Tiles, Proton-Suche und Routing",
+          "Anbindung an On-Prem-Tiles, Photon-Suche und Routing",
           "Geocode-/Reverse-Hilfen für Ops-Workflows",
           "Zusammenspiel mit Stack-Geo-Datenpipelines und Geo-Storage",
           "Referenz unter produktor.io/ui",
@@ -835,9 +835,9 @@
     {
       "slug": "monitoring",
       "code": "08",
-      "accent": "bg-[#7bfa63] text-[#0a0a0a]",
+      "accent": "bg-[#b6cdec] text-[#0a0a0a]",
       "icon": "monitoring",
-      "liveDemoUrl": "https://grafana.produktor.io/",
+      "liveDemoUrl": "/contact/",
       "footerLabels": [
         "Stack Platform",
         "Observing"
@@ -889,7 +889,7 @@
         ],
         "refs": [
           {
-            "label": "Grafana (live)",
+            "label": "Grafana (auth-protected · demo on request)",
             "href": "https://grafana.produktor.io/"
           },
           {
@@ -918,7 +918,7 @@
           "CloudWatch-only Ops",
           "Ad-hoc Port-Forwards / ISP-DDNS-Gadgets"
         ],
-        "overview": "Observing ist Day-2-Ops und die Install-Edge der Suite. Metriken und Logs landen in einer Grafana-/Prometheus-/Loki-Plane; Alertmanager fannt nach Matrix. Vor jedem Modul sitzt Nginx Proxy Manager: TLS, Host-basiertes Routing und Ihre eigenen DNS-Namen (produktor.io oder Kunden-Zonen) statt nackter Ports. An dynamischen WAN-Links hält ddclient (oder Äquivalent) A/AAAA-Records frisch, damit Cutover und Demos nach DHCP-Renumbering weiterlaufen — DNS + Proxy sind Teil des Standard-Setups, kein Nachgedanke. Wo Windows- / alte Linux-Appliances noch zählen, virtualisieren wir sie unter QEMU/KVM mit expliziten CPU-, Disk- und Netz-Profilen, geplanten Backups und Grafana-Sicht — Legacy und moderne Compose-Stacks teilen eine Site ohne überraschende Kopplung.",
+        "overview": "Observing ist Day-2-Ops und die Install-Edge der Suite. Metriken und Logs landen in einer Grafana-/Prometheus-/Loki-Plane; Alertmanager leitet Alarme an Matrix weiter. Vor jedem Modul sitzt Nginx Proxy Manager: TLS, Host-basiertes Routing und Ihre eigenen DNS-Namen (produktor.io oder Kunden-Zonen) statt nackter Ports. An dynamischen WAN-Links hält ddclient (oder Äquivalent) A/AAAA-Records frisch, damit Cutover und Demos nach DHCP-Renumbering weiterlaufen — DNS + Proxy sind Teil des Standard-Setups, kein Nachgedanke. Wo Windows- / alte Linux-Appliances noch zählen, virtualisieren wir sie unter QEMU/KVM mit expliziten CPU-, Disk- und Netz-Profilen, geplanten Backups und Grafana-Sicht — Legacy und moderne Compose-Stacks teilen eine Site ohne überraschende Kopplung.",
         "features": [
           "Grafana als gemeinsame BI-/Ops-UI (eine Instanz pro Site, keine Nested-Kopien)",
           "Prometheus-Scrape von node-exporter, cAdvisor, SMART, App-Exportern und QEMU-Guests",
@@ -953,7 +953,7 @@
         ],
         "refs": [
           {
-            "label": "Grafana (Live)",
+            "label": "Grafana (zugriffsgeschützt · Demo auf Anfrage)",
             "href": "https://grafana.produktor.io/"
           },
           {

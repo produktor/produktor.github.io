@@ -1,15 +1,4 @@
 (function () {
-  const ICONS = {
-    service:
-      '<svg class="size-12 sm:size-14 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>',
-    geo:
-      '<svg class="size-12 sm:size-14 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
-    ai:
-      '<svg class="size-12 sm:size-14 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4 12H2"/><path d="M22 12h-2"/><path d="M19.78 4.22l-2.83 2.83"/><path d="M7.05 16.95l-2.83 2.83"/><path d="M19.78 19.78l-2.83-2.83"/><path d="M7.05 7.05 4.22 4.22"/><path d="M12 7a5 5 0 1 0 0 10a5 5 0 0 0 0-10Z"/></svg>',
-    monitoring:
-      '<svg class="size-12 sm:size-14 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>',
-  };
-
   const ARROW =
     '<svg class="size-4 stroke-[3]" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
@@ -42,20 +31,74 @@
     });
   }
 
-  function labelsFromSection(section) {
-    const sample = section.querySelector("article a[href='#contact']");
-    const moduleLabel =
-      sample?.closest("article")?.querySelector(".tracking-\\[0\\.2em\\]")?.textContent?.split("·")[0]?.trim() ||
-      "MODULE";
-    const versionLabel =
-      [...section.querySelectorAll("article .tracking-\\[0\\.2em\\]")].find((el) =>
-        /v\d/i.test(el.textContent || ""),
-      )?.textContent?.trim() || "v1";
-    const moduleBrief = sample?.textContent?.replace(/\s+/g, " ").trim() || "Module brief";
-    const liveDemo =
-      section.querySelector("article a[target='_blank']")?.textContent?.replace(/\s+/g, " ").trim() ||
-      "Live demo";
-    return { moduleLabel, versionLabel, moduleBrief, liveDemo };
+  function labelsFor(de) {
+    if (de) {
+      return {
+        moduleLabel: "MODUL",
+        versionLabel: "v1",
+        moduleBrief: "Modul-Brief",
+        liveDemo: "Live-Demo",
+        layer1Label: "EBENE 1 · KOMBINIERBARE MODULE (01–06)",
+      };
+    }
+    return {
+      moduleLabel: "MODULE",
+      versionLabel: "v1",
+      moduleBrief: "Module brief",
+      liveDemo: "Live demo",
+      layer1Label: "LAYER 1 · COMPOSABLE MODULES (01–06)",
+    };
+  }
+
+  function linkifyGit(text) {
+    return String(text || "").replace(
+      /git\.produktor\.io/g,
+      '<a href="https://git.produktor.io/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">git.produktor.io</a>',
+    );
+  }
+
+  function renderPlatformFoundation(platform, labels, de) {
+    if (!platform) return "";
+    const badge = de ? platform.badgeDe : platform.badgeEn;
+    const name = de ? platform.nameDe : platform.nameEn;
+    const tag = de ? platform.tagDe : platform.tagEn;
+    const description = de ? platform.descriptionDe : platform.descriptionEn;
+    const bullets = de ? platform.bulletsDe : platform.bulletsEn;
+    const observingLabel = de ? platform.observingLabelDe : platform.observingLabelEn;
+    const liveLabel = de ? platform.liveDemoLabelDe : platform.liveDemoLabelEn;
+
+    const bulletHtml = (bullets || [])
+      .map(
+        (item) =>
+          `<li class="flex items-start gap-2.5 text-[14px] leading-snug"><span class="mt-1.5 size-2 shrink-0 bg-[#f2c849] border border-black"></span><span>${linkifyGit(item)}</span></li>`,
+      )
+      .join("");
+
+    return `
+      <article class="pk-platform-card border-[3px] border-black bg-[#143a6f] text-[#faf5ea] shadow-brutal-lg p-6 sm:p-7 grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        <div class="lg:col-span-5 border-[3px] border-black bg-[#efe6cf] overflow-hidden aspect-[5/3]">
+          <img src="${platform.diagram || "/assets/diagrams/platform.svg"}" alt="${name}" class="w-full h-full object-cover block" />
+        </div>
+        <div class="lg:col-span-7 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="inline-flex items-center px-2.5 py-1 border-[2px] border-black bg-[#f2c849] text-[#0a0a0a] font-black uppercase tracking-[0.16em] text-[10px] sm:text-[11px]">${badge}</span>
+            <span class="font-black uppercase tracking-[0.2em] text-[11px] text-[#faf5ea]/60">CORE · ${platform.code || "00"}</span>
+          </div>
+          <h3 class="font-black uppercase tracking-tight text-2xl sm:text-3xl mt-3 text-[#faf5ea]">${name}</h3>
+          <p class="mt-1 text-xs sm:text-sm font-bold uppercase tracking-[0.08em] text-[#b6cdec]">${tag}</p>
+          <p class="mt-3 text-[14px] sm:text-[15px] leading-relaxed text-[#faf5ea]/88">${description}</p>
+          <ul class="mt-4 space-y-2 text-[#faf5ea]/90">${bulletHtml}</ul>
+          <div class="mt-5 pt-4 border-t-[3px] border-[#faf5ea]/25 flex flex-wrap items-center gap-4">
+            <a href="${platform.briefUrl || "/modules/service/"}" class="inline-flex items-center gap-2 font-black uppercase text-xs sm:text-sm tracking-[0.12em] text-[#f2c849] hover:underline underline-offset-4">${labels.moduleBrief} ${ARROW}</a>
+            <a href="${platform.observingUrl || "/modules/monitoring/"}" class="inline-flex items-center gap-2 font-black uppercase text-xs sm:text-sm tracking-[0.12em] text-[#faf5ea] hover:text-[#f2c849] hover:underline underline-offset-4">${observingLabel} ${ARROW}</a>
+            <a href="${platform.liveDemoUrl || "https://git.produktor.io/"}" target="_blank" rel="noopener noreferrer" class="ml-auto inline-flex items-center gap-2 px-3 h-9 border-[3px] border-black bg-[#f2c849] text-[#0a0a0a] font-black uppercase text-[11px] sm:text-xs tracking-[0.12em] shadow-[4px_4px_0_0_#0a0a0a] hover:shadow-[2px_2px_0_0_#0a0a0a] hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-100">${liveLabel} ${LIVE_ARROW}</a>
+          </div>
+        </div>
+      </article>
+      <div class="mt-12 mb-5 flex items-center gap-3">
+        <span class="inline-block size-2.5 bg-[#143a6f] border-[2px] border-black"></span>
+        <span class="font-black uppercase tracking-[0.18em] text-[11px] sm:text-xs text-[#0a0a0a]/75">${labels.layer1Label}</span>
+      </div>`;
   }
 
   function renderCard(product, labels, de) {
@@ -63,21 +106,20 @@
     const tag = de ? product.tagDe : product.tagEn;
     const description = de ? product.descriptionDe : product.descriptionEn;
     const bullets = de ? product.bulletsDe : product.bulletsEn;
-    const icon = ICONS[product.icon] || ICONS.service;
+    const diagramSrc = product.diagram || `/assets/diagrams/${product.slug || "platform"}.svg`;
 
     const bulletHtml = bullets
-      .map((item) => {
-        const linked = item.replace(
-          /git\.produktor\.io/g,
-          '<a href="https://git.produktor.io/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">git.produktor.io</a>',
-        );
-        return `<li class="flex items-start gap-2.5 text-[14px] leading-snug"><span class="mt-1.5 size-2 shrink-0 bg-[#143a6f] border border-black"></span><span>${linked}</span></li>`;
-      })
+      .map(
+        (item) =>
+          `<li class="flex items-start gap-2.5 text-[14px] leading-snug"><span class="mt-1.5 size-2 shrink-0 bg-[#143a6f] border border-black"></span><span>${linkifyGit(item)}</span></li>`,
+      )
       .join("");
 
     return `
-      <article class="pk-product__extra border-[3px] border-black bg-white shadow-brutal p-6 flex flex-col" data-code="${product.code}">
-        <div class="border-[3px] border-black ${product.accent} flex items-center justify-center aspect-[5/3]">${icon}</div>
+      <article class="pk-product__extra pk-card-tactile border-[3px] border-black bg-white shadow-brutal p-6 flex flex-col" data-code="${product.code}">
+        <div class="border-[3px] border-black ${product.accent} overflow-hidden aspect-[5/3]">
+          <img src="${diagramSrc}" alt="${name}" class="w-full h-full object-cover block" />
+        </div>
         <div class="pt-5 flex items-center justify-between">
           <span class="font-black uppercase tracking-[0.2em] text-[11px] text-[#0a0a0a]/80">${labels.moduleLabel} · ${product.code}</span>
           <span class="font-black uppercase tracking-[0.2em] text-[11px] text-[#0a0a0a]/40">${labels.versionLabel}</span>
@@ -86,23 +128,21 @@
         <p class="mt-1 text-sm font-bold uppercase tracking-[0.08em] text-[#0a0a0a]/65">${tag}</p>
         <p class="mt-4 text-[14px] sm:text-[15px] leading-relaxed text-[#0a0a0a]/80">${description}</p>
         <ul class="mt-5 space-y-2">${bulletHtml}</ul>
-        <div class="mt-6 pt-5 border-t-[3px] border-black flex flex-wrap items-center justify-between gap-3">
-          <a href="/modules/${product.slug || ""}/" class="inline-flex items-center gap-2 font-black uppercase text-sm tracking-[0.12em] text-[#143a6f] hover:underline underline-offset-4">${labels.moduleBrief} ${ARROW}</a>
-          <a href="${product.liveDemoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 h-9 border-[3px] border-black bg-[#f2c849] text-[#0a0a0a] font-black uppercase text-[11px] sm:text-xs tracking-[0.12em] shadow-[4px_4px_0_0_#0a0a0a] hover:shadow-[2px_2px_0_0_#0a0a0a] hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-100">${labels.liveDemo} ${LIVE_ARROW}</a>
+        <div class="mt-auto pt-6">
+          <div class="pt-5 border-t-[3px] border-black flex flex-wrap items-center justify-between gap-3">
+            <a href="/modules/${product.slug || ""}/" class="inline-flex items-center gap-2 font-black uppercase text-sm tracking-[0.12em] text-[#143a6f] hover:underline underline-offset-4">${labels.moduleBrief} ${ARROW}</a>
+            <a href="${product.liveDemoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 h-9 border-[3px] border-black bg-[#f2c849] text-[#0a0a0a] font-black uppercase text-[11px] sm:text-xs tracking-[0.12em] shadow-[4px_4px_0_0_#0a0a0a] hover:shadow-[2px_2px_0_0_#0a0a0a] hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-100">${labels.liveDemo} ${LIVE_ARROW}</a>
+          </div>
         </div>
       </article>`;
   }
 
-  function isExtrasPatched(section, data, de) {
-    const lang = de ? "de" : "en";
-    if (section.getAttribute("data-pk-products-extra") !== lang) return false;
-    const first = data.products[0]?.nameEn;
-    return Boolean(section.querySelector(".pk-product__extra") && section.textContent.includes(first));
-  }
-
   function findReactGrid(section) {
     return [...section.querySelectorAll(".grid")].find(
-      (el) => !el.classList.contains("pk-products__extra-host"),
+      (el) =>
+        !el.classList.contains("pk-products__extra-host") &&
+        !el.classList.contains("pk-platform-card") &&
+        !el.closest(".pk-products__platform-host"),
     );
   }
 
@@ -124,6 +164,17 @@
       const target = spans.length > 1 ? spans[spans.length - 1] : item;
       if (target.textContent !== text) target.textContent = text;
     });
+  }
+
+  function isExtrasPatched(section, data, de) {
+    const lang = de ? "de" : "en";
+    if (section.getAttribute("data-pk-products-extra") !== lang) return false;
+    const hasPlatform = !data.platform || Boolean(section.querySelector(".pk-platform-card"));
+    const first = data.products[0]?.nameEn;
+    return (
+      hasPlatform &&
+      Boolean(section.querySelector(".pk-product__extra") && section.textContent.includes(first))
+    );
   }
 
   function isCorePatched(section, core, de) {
@@ -172,16 +223,32 @@
     const reactGrid = findReactGrid(section);
     if (!reactGrid) return;
 
-    // Never replace React grid children — host extras in a sibling grid.
+    const labels = labelsFor(de);
+
+    // Layer 0: Stack Platform full-width foundation card (sibling BEFORE React grid)
+    if (data.platform) {
+      let platformHost = section.querySelector(".pk-products__platform-host");
+      if (!platformHost) {
+        platformHost = document.createElement("div");
+        platformHost.className = "pk-products__platform-host mt-10";
+        reactGrid.insertAdjacentElement("beforebegin", platformHost);
+      }
+      const pHolder = document.createElement("div");
+      pHolder.innerHTML = renderPlatformFoundation(data.platform, labels, de);
+      platformHost.replaceChildren(...pHolder.children);
+      reactGrid.classList.remove("mt-12");
+      reactGrid.classList.add("mt-0");
+    }
+
+    // Layer 1 bottom row (04 AI, 05 Geo, 06 UI) in sibling grid AFTER React grid
     let host = section.querySelector(".pk-products__extra-host");
     if (!host) {
       host = document.createElement("div");
       host.className =
-        "pk-products__extra-host grid mt-12 gap-6 sm:grid-cols-2 lg:grid-cols-3";
+        "pk-products__extra-host grid mt-6 gap-6 sm:grid-cols-2 lg:grid-cols-3";
       reactGrid.insertAdjacentElement("afterend", host);
     }
 
-    const labels = labelsFromSection(section);
     const extras = data.products.map((product) => renderCard(product, labels, de)).join("");
     const holder = document.createElement("div");
     holder.innerHTML = extras;

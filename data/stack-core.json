@@ -3,19 +3,19 @@
     {
       "nameEn": "Stack CRM",
       "nameDe": "Stack CRM",
-      "tagEn": "OnlyOffice Workspace · on-premise",
-      "tagDe": "OnlyOffice Workspace · On-Premise",
-      "descriptionEn": "Contacts, deals, documents, mail, and calendar on OnlyOffice Workspace — on hardware you own. Not a HubSpot or Salesforce clone.",
-      "descriptionDe": "Kontakte, Deals, Dokumente, Mail und Kalender in OnlyOffice Workspace — auf Hardware, die Sie besitzen. Kein HubSpot- oder Salesforce-Klon.",
+      "tagEn": "OnlyOffice Workspace · docs · data plane",
+      "tagDe": "OnlyOffice Workspace · Dokumente · Data Plane",
+      "descriptionEn": "Structured accounts, deals, tasks, mail, calendar, and original documents in OnlyOffice Workspace — backed by an on-prem S3/MinIO, SMB, and SSH data plane you control.",
+      "descriptionDe": "Strukturierte Accounts, Deals, Aufgaben, Mail, Kalender und Dokument-Originale in OnlyOffice Workspace — gestützt auf eine eigene S3/MinIO-, SMB- und SSH-Data-Plane.",
       "bulletsEn": [
-        "OnlyOffice Workspace: CRM, docs, mail, calendar",
-        "Runs on your hardware with your IdP",
-        "Same perimeter as Chat, Meet, and Company Brain"
+        "OnlyOffice Workspace: CRM, docs, mail, and calendar",
+        "Unified S3 (MinIO), SMB desktop mounts, and SSH/SFTP drop zones",
+        "Shared IdP and perimeter with Chat, Meet, and Company Brain"
       ],
       "bulletsDe": [
-        "OnlyOffice Workspace: CRM, Docs, Mail, Kalender",
-        "Auf Ihrer Hardware mit Ihrem IdP",
-        "Gleicher Perimeter wie Chat, Meet und Company Brain"
+        "OnlyOffice Workspace: CRM, Dokumente, Mail und Kalender",
+        "Einheitliches S3 (MinIO), SMB-Desktop-Mounts und SSH/SFTP-Dropzones",
+        "Gemeinsamer IdP und Perimeter mit Chat, Meet und Company Brain"
       ]
     },
     {
@@ -23,35 +23,35 @@
       "nameDe": "Stack Chat",
       "tagEn": "Matrix · Element · E2E · on-premise",
       "tagDe": "Matrix · Element · E2E · On-Premise",
-      "descriptionEn": "Element is how the whole team talks to the agent and the stack — ask, get facts, not only collect. Matrix homeserver on your hardware, E2E. Not Slack or Discord.",
-      "descriptionDe": "Element ist die Oberfläche, über die das ganze Team mit Agent und Stack spricht — fragen, Fakten holen, nicht nur sammeln. Matrix-Homeserver auf Ihrer Hardware, E2E. Nicht Slack, nicht Discord.",
+      "descriptionEn": "End-to-end encrypted team communication on your own Matrix homeserver. Element doubles as the daily interface where staff ask the Company Brain and receive cited facts.",
+      "descriptionDe": "Ende-zu-Ende-verschlüsselte Teamkommunikation auf Ihrem eigenen Matrix-Homeserver. Element dient zugleich als Oberfläche, über die das Team das Company Brain fragt und belegte Fakten erhält.",
       "bulletsEn": [
-        "On-prem Matrix homeserver you operate",
-        "Element: the team's interface to the agent and the stack",
-        "Ask in-room for confirmed facts; voice is transcribed into the brain and OnlyOffice"
+        "Self-hosted Matrix homeserver with on-prem key custody",
+        "Native desktop and mobile clients plus optional partner federation",
+        "In-room bot queries against verified facts with source citations"
       ],
       "bulletsDe": [
-        "On-Prem-Matrix-Homeserver, den Sie betreiben",
-        "Element: die Team-Oberfläche zu Agent und Stack",
-        "Im Raum nach bestätigten Fakten fragen; Stimme wird per STT in Brain und OnlyOffice gelegt"
+        "Selbstgehosteter Matrix-Homeserver mit eigener Schlüsselverwaltung",
+        "Native Desktop- und Mobile-Clients plus optionale Partner-Föderation",
+        "Bot-Abfragen im Raum gegen geprüfte Fakten mit Quellenangabe"
       ]
     },
     {
       "nameEn": "Stack Meet",
       "nameDe": "Stack Meet",
-      "tagEn": "Video · STT · OnlyOffice",
-      "tagDe": "Video · STT · OnlyOffice",
-      "descriptionEn": "Video in the same on-prem perimeter as Chat and CRM. After a conversation, STT turns speech into text: facts go into the Company Brain, and the dialog is filed as an OnlyOffice document — the same path as a call-notes upload. Recordings stay with you.",
-      "descriptionDe": "Video im selben On-Prem-Perimeter wie Chat und CRM. Nach dem Gespräch macht STT aus Sprache Text: Fakten in den Company Brain, der Dialog als OnlyOffice-Dokument — derselbe Weg wie ein Call-Notes-Upload. Aufzeichnungen bleiben bei Ihnen.",
+      "tagEn": "Self-hosted SFU · STT · OnlyOffice archive",
+      "tagDe": "Eigene SFU · STT · OnlyOffice-Archiv",
+      "descriptionEn": "LAN-first video conferencing inside your own perimeter. After each call, local speech-to-text extracts key facts into the Company Brain and archives the transcript as an OnlyOffice document.",
+      "descriptionDe": "LAN-first Videokonferenzen im eigenen Perimeter. Nach jedem Termin überträgt lokales Speech-to-Text zentrale Fakten ins Company Brain und archiviert das Protokoll als OnlyOffice-Dokument.",
       "bulletsEn": [
-        "Same perimeter as Matrix and OnlyOffice",
-        "STT: Meet → facts in the brain, dialog as an OO document",
-        "Recordings on storage you control; rooms sized to your hardware"
+        "Self-hosted WebRTC SFU sized to your hardware",
+        "Local STT: facts into Company Brain, dialog filed in OnlyOffice",
+        "Recordings remain on object storage under your retention policy"
       ],
       "bulletsDe": [
-        "Gleicher Perimeter wie Matrix und OnlyOffice",
-        "STT: Meet → Fakten in den Brain, Dialog als OO-Dokument",
-        "Aufzeichnungen unter Ihrer Kontrolle; Räume nach Ihrer Hardware"
+        "Selbstgehostete WebRTC-SFU, passend zu Ihrer Hardware dimensioniert",
+        "Lokales STT: Fakten ins Company Brain, Protokoll in OnlyOffice abgelegt",
+        "Aufzeichnungen bleiben im eigenen Object-Storage unter Ihrer Retention-Policy"
       ]
     }
   ]

@@ -7,14 +7,14 @@
     en: {
       sending: "Sending…",
       successTitle: "Request received",
-      successBody: "We will reply within one business day.",
+      successBody: "We will reply within a few business days.",
       error: "Could not send your request. Please reach us on Telegram @eSIider or WhatsApp +34 643 86 14 71.",
       again: "Send another request",
     },
     de: {
       sending: "Wird gesendet…",
       successTitle: "Anfrage erhalten",
-      successBody: "Wir melden uns innerhalb eines Werktags.",
+      successBody: "Wir melden uns innerhalb weniger Werktage.",
       error: "Anfrage konnte nicht gesendet werden. Bitte Telegram @eSIider oder WhatsApp +34 643 86 14 71.",
       again: "Weitere Anfrage senden",
     },

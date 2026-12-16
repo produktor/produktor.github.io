@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300" role="img" aria-label="Stack Platform architecture: Edge TLS, IdP SSO, Compose Fleet, Gitea Forge, Grafana Observing, and QEMU legacy">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#0a0a0a" stroke-opacity="0.09" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <style>
+    .t { font-family: system-ui, -apple-system, sans-serif; font-weight: 800; letter-spacing: 0.06em; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; }
+    .pk-flow { stroke-dasharray: 6 6; animation: pkFlow 4.2s linear infinite; }
+    .pk-pulse { animation: pkPulse 3.6s ease-in-out infinite; }
+    @keyframes pkFlow { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+    @keyframes pkPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    @media (prefers-reduced-motion: reduce) { .pk-flow, .pk-pulse { animation: none; } }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="500" height="300" fill="#efe6cf"/>
+  <rect width="500" height="300" fill="url(#grid)"/>
+
+  <!-- Header strip -->
+  <rect x="20" y="16" width="460" height="28" fill="#0a0a0a"/>
+  <circle cx="35" cy="30" r="4.5" fill="#f2c849" class="pk-pulse"/>
+  <text x="48" y="34" fill="#faf5ea" font-size="11" class="m">LAYER 0 · STACK PLATFORM CONTROL PLANE</text>
+  <text x="468" y="34" fill="#f2c849" font-size="10" text-anchor="end" class="m">ON-PREM / VPC</text>
+
+  <!-- Row 1: Edge + Identity -->
+  <!-- NPM / TLS / DNS -->
+  <rect x="24" y="62" width="214" height="58" fill="#0a0a0a"/>
+  <rect x="20" y="58" width="214" height="58" fill="#f2c849" stroke="#0a0a0a" stroke-width="3"/>
+  <text x="32" y="79" fill="#0a0a0a" font-size="12" class="t">EDGE · NPM + TLS + DNS</text>
+  <text x="32" y="99" fill="#0a0a0a" font-size="10" class="m">*.yourdomain · ddclient · HTTPS</text>
+
+  <!-- IdP / SSO -->
+  <rect x="270" y="62" width="214" height="58" fill="#0a0a0a"/>
+  <rect x="266" y="58" width="214" height="58" fill="#ffffff" stroke="#0a0a0a" stroke-width="3"/>
+  <text x="278" y="79" fill="#143a6f" font-size="12" class="t">IDENTITY · IDP / SSO</text>
+  <text x="278" y="99" fill="#0a0a0a" font-size="10" class="m">OIDC / LDAP · shared RBAC</text>
+
+  <!-- Connector Edge <-> IdP -->
+  <line x1="234" y1="87" x2="266" y2="87" stroke="#0a0a0a" stroke-width="3"/>
+  <line x1="234" y1="87" x2="266" y2="87" stroke="#143a6f" stroke-width="2" class="pk-flow"/>
+
+  <!-- Vertical data buses into Row 2 -->
+  <path d="M 127 116 L 127 146" fill="none" stroke="#0a0a0a" stroke-width="3"/>
+  <path d="M 127 116 L 127 146" fill="none" stroke="#f2c849" stroke-width="2" class="pk-flow"/>
+  <path d="M 373 116 L 373 146" fill="none" stroke="#0a0a0a" stroke-width="3"/>
+  <path d="M 373 116 L 373 146" fill="none" stroke="#143a6f" stroke-width="2" class="pk-flow"/>
+
+  <!-- Row 2: Compose Fleet + Module Slots -->
+  <rect x="24" y="150" width="460" height="56" fill="#0a0a0a"/>
+  <rect x="20" y="146" width="460" height="56" fill="#143a6f" stroke="#0a0a0a" stroke-width="3"/>
+  <text x="32" y="167" fill="#f2c849" font-size="11" class="m">COMPOSE FLEET · MODULE BUS</text>
+  <!-- Mini module chips -->
+  <rect x="32" y="175" width="60" height="19" fill="#faf5ea" stroke="#0a0a0a" stroke-width="2"/>
+  <text x="62" y="188" fill="#0a0a0a" font-size="9.5" text-anchor="middle" class="m">CRM</text>
+  <rect x="100" y="175" width="60" height="19" fill="#b6cdec" stroke="#0a0a0a" stroke-width="2"/>
+  <text x="130" y="188" fill="#0a0a0a" font-size="9.5" text-anchor="middle" class="m">CHAT</text>
+  <rect x="168" y="175" width="60" height="19" fill="#faf5ea" stroke="#0a0a0a" stroke-width="2"/>
+  <text x="198" y="188" fill="#0a0a0a" font-size="9.5" text-anchor="middle" class="m">MEET</text>
+  <rect x="236" y="175" width="60" height="19" fill="#f2c849" stroke="#0a0a0a" stroke-width="2"/>
+  <text x="266" y="188" fill="#0a0a0a" font-size="9.5" text-anchor="middle" class="m">AI</text>
+  <rect x="304" y="175" width="60" height="19" fill="#faf5ea" stroke="#0a0a0a" stroke-width="2"/>
+  <text x="334" y="188" fill="#0a0a0a" font-size="9.5" text-anchor="middle" class="m">GEO</text>
+  <rect x="372" y="175" width="60" height="19" fill="#efe6cf" stroke="#0a0a0a" stroke-width="2"/>
+  <text x="402" y="188" fill="#0a0a0a" font-size="9.5" text-anchor="middle" class="m">UI</text>
+  <circle cx="458" cy="184" r="5" fill="#f2c849" class="pk-pulse"/>
+
+  <!-- Connectors Row 2 -> Row 3 -->
+  <path d="M 96 202 L 96 228" fill="none" stroke="#0a0a0a" stroke-width="3"/>
+  <path d="M 96 202 L 96 228" fill="none" stroke="#143a6f" stroke-width="2" class="pk-flow"/>
+  <path d="M 250 202 L 250 228" fill="none" stroke="#0a0a0a" stroke-width="3"/>
+  <path d="M 250 202 L 250 228" fill="none" stroke="#f2c849" stroke-width="2" class="pk-flow"/>
+  <path d="M 404 202 L 404 228" fill="none" stroke="#0a0a0a" stroke-width="3"/>
+  <path d="M 404 202 L 404 228" fill="none" stroke="#143a6f" stroke-width="2" class="pk-flow"/>
+
+  <!-- Row 3: Forge | Observing | QEMU & Backups -->
+  <rect x="24" y="232" width="144" height="52" fill="#0a0a0a"/>
+  <rect x="20" y="228" width="144" height="52" fill="#faf5ea" stroke="#0a0a0a" stroke-width="3"/>
+  <text x="30" y="248" fill="#143a6f" font-size="11" class="t">GITEA FORGE</text>
+  <text x="30" y="266" fill="#0a0a0a" font-size="9.5" class="m">Git · OCI · npm</text>
+
+  <rect x="182" y="232" width="144" height="52" fill="#0a0a0a"/>
+  <rect x="178" y="228" width="144" height="52" fill="#b6cdec" stroke="#0a0a0a" stroke-width="3"/>
+  <text x="188" y="248" fill="#0a0a0a" font-size="11" class="t">OBSERVING</text>
+  <text x="188" y="266" fill="#0a0a0a" font-size="9.5" class="m">Grafana · Loki</text>
+
+  <rect x="340" y="232" width="144" height="52" fill="#0a0a0a"/>
+  <rect x="336" y="228" width="144" height="52" fill="#faf5ea" stroke="#0a0a0a" stroke-width="3"/>
+  <text x="346" y="248" fill="#143a6f" font-size="11" class="t">QEMU + BACKUP</text>
+  <text x="346" y="266" fill="#0a0a0a" font-size="9.5" class="m">Legacy VM · S3</text>
+</svg>

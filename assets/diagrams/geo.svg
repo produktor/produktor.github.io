@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300" role="img" aria-label="Stack Geo diagram: On-premise OSM vector tiles, Photon geocoding, and routing">
+  <defs>
+    <pattern id="g" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#faf5ea" stroke-opacity="0.14" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <style>
+    .t { font-family: system-ui, -apple-system, sans-serif; font-weight: 800; letter-spacing: 0.05em; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; }
+    .pk-flow { stroke-dasharray: 8 6; animation: pkFlow 4.2s linear infinite; }
+    .pk-pulse { animation: pkPulse 3.2s ease-in-out infinite; }
+    @keyframes pkFlow { from { stroke-dashoffset: 28; } to { stroke-dashoffset: 0; } }
+    @keyframes pkPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+    @media (prefers-reduced-motion: reduce) { .pk-flow, .pk-pulse { animation: none; } }
+  </style>
+
+  <rect width="500" height="300" fill="#143a6f"/>
+  <rect width="500" height="300" fill="url(#g)"/>
+
+  <!-- Vector map frame -->
+  <rect x="24" y="24" width="456" height="196" fill="#0a0a0a"/>
+  <rect x="20" y="20" width="456" height="196" fill="#faf5ea" stroke="#0a0a0a" stroke-width="3"/>
+
+  <!-- Topographic blocks / vector parcels -->
+  <polygon points="20,90 120,70 165,140 70,185 20,160" fill="#efe6cf" stroke="#0a0a0a" stroke-width="1.5"/>
+  <polygon points="180,20 330,20 300,115 170,100" fill="#b6cdec" fill-opacity="0.55" stroke="#0a0a0a" stroke-width="1.5"/>
+  <polygon points="340,80 476,65 476,185 320,175" fill="#efe6cf" stroke="#0a0a0a" stroke-width="1.5"/>
+
+  <!-- Streets -->
+  <path d="M 20 140 L 175 110 L 315 130 L 476 100" fill="none" stroke="#0a0a0a" stroke-opacity="0.3" stroke-width="5"/>
+  <path d="M 140 20 L 175 110 L 210 216" fill="none" stroke="#0a0a0a" stroke-opacity="0.3" stroke-width="5"/>
+  <path d="M 335 20 L 315 130 L 350 216" fill="none" stroke="#0a0a0a" stroke-opacity="0.3" stroke-width="4"/>
+
+  <!-- Active On-Prem Route -->
+  <path d="M 88 158 L 175 110 L 315 130 L 394 86" fill="none" stroke="#0a0a0a" stroke-width="7" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M 88 158 L 175 110 L 315 130 L 394 86" fill="none" stroke="#f2c849" stroke-width="3.5" stroke-linecap="square" stroke-linejoin="miter" class="pk-flow"/>
+
+  <!-- Start Pin -->
+  <circle cx="88" cy="158" r="10" fill="#143a6f" stroke="#0a0a0a" stroke-width="3"/>
+  <circle cx="88" cy="158" r="4" fill="#f2c849"/>
+
+  <!-- End Pin -->
+  <rect x="380" y="64" width="28" height="28" fill="#f2c849" stroke="#0a0a0a" stroke-width="3"/>
+  <circle cx="394" cy="78" r="5" fill="#143a6f" class="pk-pulse"/>
+
+  <!-- Tile badge overlay -->
+  <rect x="34" y="34" width="166" height="28" fill="#143a6f" stroke="#0a0a0a" stroke-width="2.5"/>
+  <text x="44" y="52" fill="#faf5ea" font-size="10" class="m">VECTOR TILES · Z14</text>
+
+  <!-- Route info overlay -->
+  <rect x="308" y="168" width="154" height="34" fill="#ffffff" stroke="#0a0a0a" stroke-width="2.5"/>
+  <text x="318" y="182" fill="#143a6f" font-size="9.5" class="t">CARE ROUTE · 4.8 KM</text>
+  <text x="318" y="195" fill="#0a0a0a" font-size="8.5" class="m">100% LOCAL · NO API KEY</text>
+
+  <!-- Bottom 3 Pipeline Cards -->
+  <rect x="24" y="236" width="144" height="46" fill="#0a0a0a"/>
+  <rect x="20" y="232" width="144" height="46" fill="#f2c849" stroke="#0a0a0a" stroke-width="3"/>
+  <text x="32" y="252" fill="#0a0a0a" font-size="10.5" class="t">OSM TILES</text>
+  <text x="32" y="268" fill="#0a0a0a" font-size="9" class="m">MapLibre · local</text>
+
+  <rect x="180" y="236" width="144" height="46" fill="#0a0a0a"/>
+  <rect x="176" y="232" width="144" height="46" fill="#faf5ea" stroke="#0a0a0a" stroke-width="3"/>
+  <text x="188" y="252" fill="#143a6f" font-size="10.5" class="t">PHOTON SEARCH</text>
+  <text x="188" y="268" fill="#0a0a0a" font-size="9" class="m">Geo &amp; Reverse</text>
+
+  <rect x="336" y="236" width="144" height="46" fill="#0a0a0a"/>
+  <rect x="332" y="232" width="144" height="46" fill="#b6cdec" stroke="#0a0a0a" stroke-width="3"/>
+  <text x="344" y="252" fill="#0a0a0a" font-size="10.5" class="t">ROUTING + GIS</text>
+  <text x="344" y="268" fill="#0a0a0a" font-size="9" class="m">On-prem store</text>
+</svg>

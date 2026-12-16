@@ -1,87 +1,120 @@
 {
   "uiUrl": "https://produktor.io/ui/#",
+  "platform": {
+    "code": "00",
+    "slug": "service",
+    "diagram": "/assets/diagrams/platform.svg",
+    "badgeEn": "LAYER 0 · FOUNDATION",
+    "badgeDe": "EBENE 0 · FUNDAMENT",
+    "nameEn": "Stack Platform",
+    "nameDe": "Stack Platform",
+    "tagEn": "Control plane · edge TLS/DNS · Gitea forge · Observing · QEMU",
+    "tagDe": "Control Plane · Edge TLS/DNS · Gitea-Forge · Observing · QEMU",
+    "descriptionEn": "Every deployment starts on one shared foundation: Nginx Proxy Manager with TLS and your own DNS, shared IdP/SSO, Gitea forge with OCI/npm registries, Grafana/Prometheus/Loki observability, encrypted backups, and tuned QEMU/KVM for legacy servers.",
+    "descriptionDe": "Jede Installation startet auf demselben Fundament: Nginx Proxy Manager mit TLS und eigenem DNS, gemeinsamer IdP/SSO, Gitea-Forge samt OCI-/npm-Registries, Grafana/Prometheus/Loki-Observability, verschlüsselte Backups und abgestimmtes QEMU/KVM für Legacy-Server.",
+    "bulletsEn": [
+      "Edge & identity: TLS hostnames, dynamic DNS (ddclient), and unified SSO for every module",
+      "Service Produkt: self-hosted Git, CI Actions, and OCI/npm registries at git.produktor.io",
+      "Observing & legacy: Grafana/Prometheus/Loki alerts to Matrix + managed QEMU VMs"
+    ],
+    "bulletsDe": [
+      "Edge & Identity: TLS-Hostnames, dynamisches DNS (ddclient) und einheitliches SSO für alle Module",
+      "Service Produkt: selbstgehostetes Git, CI-Actions und OCI-/npm-Registries unter git.produktor.io",
+      "Observing & Legacy: Grafana/Prometheus/Loki-Alarme nach Matrix + betreute QEMU-VMs"
+    ],
+    "briefUrl": "/modules/service/",
+    "observingUrl": "/modules/monitoring/",
+    "observingLabelEn": "Observing detail",
+    "observingLabelDe": "Observing-Detail",
+    "liveDemoUrl": "https://git.produktor.io/",
+    "liveDemoLabelEn": "Live forge",
+    "liveDemoLabelDe": "Live-Forge"
+  },
   "products": [
     {
       "code": "04",
-      "slug": "service",
-      "accent": "bg-[#efe6cf] text-[#0a0a0a]",
-      "icon": "service",
-      "nameEn": "Stack Platform",
-      "nameDe": "Stack Platform",
-      "tagEn": "Forge · observe · edge · on-premise",
-      "tagDe": "Forge · Observe · Edge · On-Premise",
-      "descriptionEn": "The platform plane for sovereign installs: Service Produkt (Gitea forge + npm/OCI registries) plus Observing (Grafana/Prometheus/Loki, Nginx Proxy Manager, DNS/ddclient, and tuned QEMU for legacy). Build, release, route, and watch the fleet on infrastructure you own.",
-      "descriptionDe": "Die Platform-Ebene für souveräne Installationen: Service Produkt (Gitea-Forge + npm/OCI-Registries) plus Observing (Grafana/Prometheus/Loki, Nginx Proxy Manager, DNS/ddclient und abgestimmtes QEMU für Legacy). Bauen, releasen, routen und die Fleet beobachten — auf eigener Infrastruktur.",
+      "slug": "ai",
+      "accent": "bg-[#b6cdec] text-[#0a0a0a]",
+      "icon": "ai",
+      "diagram": "/assets/diagrams/ai.svg",
+      "nameEn": "Stack AI",
+      "nameDe": "Stack AI",
+      "tagEn": "Company Brain · evidence-first · MCP",
+      "tagDe": "Company Brain · belegbasiert · MCP",
+      "descriptionEn": "Evidence-first Company Brain on your stack. Every claim is linked to its primary sources and marked confirmed or unconfirmed — the agent answers from verified records and never guesses. Local Qwen + PicoClaw reach the graph via MCP (active pilot rollout).",
+      "descriptionDe": "Belegbasiertes Company Brain auf Ihrem Stack. Jede Aussage ist mit Primärquellen verknüpft und als bestätigt oder unbestätigt markiert — der Agent antwortet aus geprüften Fakten und rät nicht. Lokales Qwen + PicoClaw greifen per MCP zu (aktiver Pilotbetrieb).",
       "bulletsEn": [
-        "Service Produkt: Git, issues, PRs, Actions + npm/OCI registries (git.produktor.io)",
-        "Observing: Grafana/Prometheus/Loki, NPM routes + own DNS, ddclient, QEMU legacy",
-        "One install edge for forge, packages, metrics, and front-door TLS"
+        "Verified vs unconfirmed facts with direct source links",
+        "MCP tool bus (search → get → audit) for Element and internal apps",
+        "Local inference path (Qwen + PicoClaw) inside your own perimeter"
       ],
       "bulletsDe": [
-        "Service Produkt: Git, Issues, PRs, Actions + npm/OCI-Registries (git.produktor.io)",
-        "Observing: Grafana/Prometheus/Loki, NPM-Routes + eigene DNS, ddclient, QEMU-Legacy",
-        "Eine Install-Edge für Forge, Packages, Metriken und Front-Door-TLS"
+        "Bestätigte vs. unbestätigte Fakten mit direkten Quellenlinks",
+        "MCP-Schnittstelle (search → get → audit) für Element und interne Tools",
+        "Lokaler Inferenz-Pfad (Qwen + PicoClaw) innerhalb Ihres Perimeters"
       ],
-      "liveDemoUrl": "https://git.produktor.io/"
+      "liveDemoUrl": "https://ai.produktor.io/"
     },
     {
       "code": "05",
       "slug": "geo",
       "accent": "bg-[#143a6f] text-[#faf5ea]",
       "icon": "geo",
+      "diagram": "/assets/diagrams/geo.svg",
       "nameEn": "Stack Geo",
       "nameDe": "Stack Geo",
-      "tagEn": "GIS · search · routing · on-premise",
-      "tagDe": "GIS · Suche · Routing · On-Premise",
-      "descriptionEn": "Full on-premise geo stack: GIS layers, vector tiles, geo search, reverse geocoding, routing, plus display and storage of geolocation data — generated from up-to-date OSM and other datasets, rendered with MapLibre, no commercial map SaaS.",
-      "descriptionDe": "Vollständiger On-Premise-Geo-Stack: GIS-Layer, Vektor-Tiles, Geo-Suche, Reverse-Geocoding, Routing sowie Anzeige und Speicherung von Geolocation-Daten — aus aktuellen OSM- und weiteren Datensätzen, MapLibre-Rendering, ohne kommerzielles Map-SaaS.",
+      "tagEn": "GIS · Photon search · routing · on-premise",
+      "tagDe": "GIS · Photon-Suche · Routing · On-Premise",
+      "descriptionEn": "Sovereign location stack built from fresh OpenStreetMap datasets: vector tiles, Photon geocoding, reverse search, routing, and private geolocation storage — rendered with MapLibre without per-view map SaaS fees.",
+      "descriptionDe": "Souveräner Geo-Stack auf Basis aktueller OpenStreetMap-Daten: Vektor-Tiles, Photon-Geocoding, Reverse-Suche, Routing und eigene Geodaten-Ablage — gerendert mit MapLibre ohne Map-SaaS-Gebühren pro Aufruf.",
       "bulletsEn": [
-        "GIS + vector tiles + MapLibre (no external map API calls)",
-        "Geo search, reverse geocoding, and routing on your infrastructure",
-        "Store and display geolocation data; fresh OSM pipeline on your schedule"
+        "On-prem OSM vector tiles + MapLibre (zero external API calls)",
+        "Photon search, reverse geocoding, and care/field routing",
+        "Scheduled dataset refreshes and private location storage"
       ],
       "bulletsDe": [
-        "GIS + Vektor-Tiles + MapLibre (keine externen Map-API-Calls)",
-        "Geo-Suche, Reverse-Geocoding und Routing auf Ihrer Infrastruktur",
-        "Geolocation-Daten speichern und anzeigen; OSM-Pipeline nach Ihrem Rhythmus"
+        "On-Prem-OSM-Vektor-Tiles + MapLibre (keine externen API-Aufrufe)",
+        "Photon-Suche, Reverse-Geocoding und Touren-/Field-Routing",
+        "Geplante Daten-Updates und eigene Geolocation-Speicherung"
       ],
       "liveDemoUrl": "https://produktor.io/ui/#"
     },
     {
       "code": "06",
-      "slug": "ai",
-      "accent": "bg-[#b6cdec] text-[#0a0a0a]",
-      "icon": "ai",
-      "nameEn": "Stack AI",
-      "nameDe": "Stack AI",
-      "tagEn": "Company Brain · local Qwen · PicoClaw",
-      "tagDe": "Company Brain · lokales Qwen · PicoClaw",
-      "descriptionEn": "Evidence-first Company Brain on your stack. The whole team asks in Element and gets confirmed facts back. Meets and calls are transcribed (STT): facts land in the brain, the dialog is filed as an OnlyOffice document. A thin tool-calling agent — local Qwen + PicoClaw, currently in debug — reaches the brain over MCP: search → get → audit. We do not claim an air-gapped production install at a partner.",
-      "descriptionDe": "Evidence-first Company Brain auf Ihrem Stack. Das ganze Team fragt in Element und bekommt confirmed Fakten zurück. Meets und Calls werden transkribiert (STT): Fakten in den Brain, der Dialog als OnlyOffice-Dokument. Ein dünner Tool-Calling-Agent — lokales Qwen + PicoClaw, derzeit in Debug — erreicht den Brain über MCP: search → get → audit. Kein Air-Gap-Produktivbetrieb beim Partner als Anspruch.",
+      "slug": "ui",
+      "accent": "bg-[#efe6cf] text-[#0a0a0a]",
+      "icon": "ui",
+      "diagram": "/assets/diagrams/ui.svg",
+      "nameEn": "Stack UI",
+      "nameDe": "Stack UI",
+      "tagEn": "Map & ops shell · browser UI · on-premise",
+      "tagDe": "Karten- & Ops-Shell · Browser-UI · On-Premise",
+      "descriptionEn": "Ready-to-deploy browser shell for Stack Geo and internal ops consoles: inspect GIS layers, test geocoding and routes, and embed sovereign map views into your own portals.",
+      "descriptionDe": "Sofort einsetzbare Browser-Shell für Stack Geo und interne Ops-Konsolen: GIS-Layer prüfen, Geocoding und Routen testen und souveräne Kartenansichten in eigene Portale einbetten.",
       "bulletsEn": [
-        "Confirmed vs unconfirmed facts with source links — not RAG-over-PDFs",
-        "Talk in Element; the agent queries the brain via MCP (search → get → audit)",
-        "Meets/calls: STT → facts in the brain, dialog as an OnlyOffice document"
+        "Interactive MapLibre shell wired directly to Stack Geo",
+        "Layer controls, address lookup, and route diagnostics",
+        "Static deployment behind your IdP and reverse proxy"
       ],
       "bulletsDe": [
-        "Confirmed vs unconfirmed Fakten mit Quellen — kein RAG-über-PDFs",
-        "Sprechen in Element; der Agent fragt den Brain über MCP (search → get → audit)",
-        "Meets/Calls: STT → Fakten in den Brain, Dialog als OnlyOffice-Dokument"
+        "Interaktive MapLibre-Shell direkt an Stack Geo angebunden",
+        "Layer-Steuerung, Adresssuche und Routen-Diagnose",
+        "Statisches Deployment hinter Ihrem IdP und Reverse-Proxy"
       ],
-      "liveDemoUrl": "https://ai.produktor.io/"
+      "liveDemoUrl": "https://produktor.io/ui/#"
     }
   ],
   "footerLinks": {
     "modulesEn": [
       "Stack Platform",
-      "Stack Geo",
       "Stack AI",
+      "Stack Geo",
       "Stack UI"
     ],
     "modulesDe": [
       "Stack Platform",
-      "Stack Geo",
       "Stack AI",
+      "Stack Geo",
       "Stack UI"
     ]
   }

@@ -89,3 +89,67 @@ section[id],
 #contact {
   scroll-margin-top: 5.5rem;
 }
+
+/* Tactile neo-brutalist hover/press kinetics (CSS-only, respects reduced motion) */
+#products article,
+#pricing article,
+.pk-card-tactile {
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+#products article:hover,
+#pricing article:hover,
+.pk-card-tactile:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 0 #0a0a0a;
+}
+
+.pk-platform-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 10px 10px 0 0 #f2c849;
+}
+
+a[class*="shadow-"],
+button[class*="shadow-"],
+.pk-press {
+  transition: transform 100ms ease, box-shadow 100ms ease;
+}
+
+a[class*="shadow-"]:active,
+button[class*="shadow-"]:active,
+.pk-press:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 0 #0a0a0a;
+}
+
+/* Hero Server Rack slot LED glow on hover */
+.pk-rack-slot:hover .pk-rack-led,
+a[aria-label*=" · "]:hover span.size-2 {
+  background-color: #f2c849;
+  box-shadow: 0 0 0 2px #0a0a0a;
+}
+
+/* Keep #how-it-works connector arrows neatly centered in the 24px grid gap */
+#how-it-works article > span[aria-hidden="true"] {
+  right: -1.35rem;
+  font-size: 1.35rem;
+  line-height: 1;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #products article,
+  #pricing article,
+  .pk-card-tactile,
+  a[class*="shadow-"],
+  button[class*="shadow-"],
+  .pk-press {
+    transition: none;
+  }
+  #products article:hover,
+  #pricing article:hover,
+  .pk-card-tactile:hover,
+  .pk-platform-card:hover {
+    transform: none;
+  }
+}

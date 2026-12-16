@@ -1,5 +1,5 @@
 (function () {
-  const PLACEHOLDER_LOGOS = /NULSPACE|HELION|ORBIT|ZEPHYR|PARABOLA|ARC LABS|MERIDIAN|GENESIS|WAVERLY/;
+  const TRUST_LOGOS = /NULSPACE|HELION|ORBIT ×|ZEPHYR|PARABOLA|ARC LABS|MERIDIAN|GENESIS|WAVERLY|MEDEX|EDELWEISS|ASESORÍA/;
 
   function isGerman() {
     return window.pkIsGerman ? window.pkIsGerman() : false;
@@ -31,7 +31,13 @@
     const byId = document.getElementById("sovereign-clients");
     if (byId) return byId;
     for (const section of document.querySelectorAll("section")) {
-      if (PLACEHOLDER_LOGOS.test(section.textContent || "")) return section;
+      if (section.id === "products" || section.id === "how-it-works" || section.id === "compare" || section.id === "pricing" || section.id === "faq" || section.id === "contact" || section.id === "team") continue;
+      const grid = [...section.querySelectorAll(".grid")].find(
+        (el) =>
+          !el.classList.contains("pk-sovereign__grid") &&
+          TRUST_LOGOS.test(el.textContent || ""),
+      );
+      if (grid) return section;
     }
     return null;
   }
@@ -40,7 +46,7 @@
     return [...section.querySelectorAll(".grid")].find(
       (el) =>
         !el.classList.contains("pk-sovereign__grid") &&
-        PLACEHOLDER_LOGOS.test(el.textContent || ""),
+        TRUST_LOGOS.test(el.textContent || ""),
     );
   }
 
@@ -132,7 +138,7 @@
 
   async function mount() {
     try {
-      await waitFor("section");
+      await waitFor("#products");
       const [response] = await Promise.all([fetch("data/sovereign-clients.json")]);
       if (!response.ok) throw new Error(`sovereign-clients.json ${response.status}`);
       const data = await response.json();
@@ -148,6 +154,9 @@
           return Boolean(section && isPatched(section, data, isGerman()));
         },
       });
+      if (window.pkOnLanguageChange) {
+        window.pkOnLanguageChange(run);
+      }
     } catch (err) {
       console.warn("[produktor sovereign-clients]", err);
     }
