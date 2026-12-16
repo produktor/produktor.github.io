@@ -3,6 +3,7 @@
 html {
   overflow-x: clip;
   max-width: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -45,6 +46,20 @@ body {
     max-width: 100%;
   }
 
+  /* Never crush or wrap the sticky header brand on mobile; keep Book a demo desktop-only */
+  header a,
+  header span,
+  header button {
+    overflow-wrap: normal;
+    word-break: normal;
+    white-space: nowrap;
+  }
+
+  header > div > a:first-child {
+    flex-shrink: 0;
+    min-width: max-content;
+  }
+
   #compare .overflow-x-auto,
   #compare [class*="overflow-x-auto"] {
     max-width: 100%;
@@ -68,6 +83,92 @@ body {
   }
 }
 
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  header a[href="#contact"] {
+    display: none !important;
+  }
+}
+
+@media (max-width: 379px) {
+  header > div > a:first-child span.text-\[10px\] {
+    display: none;
+  }
+}
+
+/* Explicit styling for SVG diagrams, Layer 0 Platform card, and Hero Server Rack metadata */
+.pk-diagram-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pk-products__grid-tight {
+  margin-top: 0 !important;
+}
+
+.pk-platform-card {
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .pk-platform-card {
+    gap: 2rem;
+  }
+}
+
+.pk-platform-tag {
+  color: #b6cdec;
+}
+
+.pk-platform-desc {
+  color: rgba(250, 245, 234, 0.88);
+}
+
+.pk-platform-bullets {
+  color: rgba(250, 245, 234, 0.92);
+}
+
+.pk-platform-actions {
+  border-top: 3px solid rgba(250, 245, 234, 0.25);
+}
+
+.pk-platform-brief {
+  color: #f2c849;
+}
+
+@media (min-width: 640px) {
+  .pk-platform-live {
+    margin-left: auto;
+  }
+}
+
+.pk-rack-meta {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+}
+
+@media (min-width: 640px) {
+  .pk-rack-meta {
+    font-size: 11px;
+  }
+}
+
+.pk-rack-meta-label {
+  display: block;
+  font-size: 9px;
+  color: rgba(10, 10, 10, 0.55);
+  letter-spacing: 0.12em;
+  margin-bottom: 2px;
+}
+
+@media (max-width: 420px) {
+  .pk-rack-slot span.font-mono {
+    font-size: 9.5px;
+  }
+}
+
 /* Pricing: cadence under price; keep card rhythm */
 #pricing .mt-6.flex.flex-col {
   min-height: 4rem;
@@ -82,12 +183,22 @@ body {
 section[id],
 #team,
 #products,
+#products article[id^="module-"],
 #how-it-works,
 #compare,
 #pricing,
 #faq,
 #contact {
   scroll-margin-top: 5.5rem;
+}
+
+#products article[data-module-href] {
+  cursor: pointer;
+}
+
+#products article[id^="module-"]:target {
+  outline: 4px solid #f2c849;
+  outline-offset: 4px;
 }
 
 /* Tactile neo-brutalist hover/press kinetics (CSS-only, respects reduced motion) */
@@ -138,6 +249,9 @@ a[aria-label*=" · "]:hover span.size-2 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   #products article,
   #pricing article,
   .pk-card-tactile,

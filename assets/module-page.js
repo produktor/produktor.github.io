@@ -148,7 +148,7 @@
               <span class="inline-flex items-center justify-center size-9 border-[3px] border-[#faf5ea] bg-[#f2c849] text-[#0a0a0a] font-black text-sm">${escapeHtml(mod.code)}</span>
               <span class="text-[11px] sm:text-xs font-black uppercase tracking-[0.18em]">${escapeHtml(ui.kicker)}</span>
             </div>
-            <h1 class="font-black uppercase tracking-tight text-[40px] sm:text-[56px] lg:text-[68px] leading-[0.95] m-0">
+            <h1 class="pk-mod-h1 font-black uppercase tracking-tight text-[44px] sm:text-[64px] lg:text-[76px] leading-[0.95]">
               <span class="inline-block bg-[#f2c849] text-[#0a0a0a] px-3 sm:px-4 py-1 border-[3px] border-black">${escapeHtml(c.titleHighlight)}</span>
               ${escapeHtml(c.titleRest)}
             </h1>
@@ -167,7 +167,7 @@
         <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14 sm:py-20 grid lg:grid-cols-12 gap-10">
           <div class="lg:col-span-5">
             <div class="border-[3px] border-black ${escapeHtml(mod.accent)} shadow-brutal overflow-hidden aspect-[5/3]">
-              <img src="${escapeHtml(diagramUrl)}" alt="${escapeHtml(c.name)}" class="w-full h-full object-cover block" />
+              <img src="${escapeHtml(diagramUrl)}" alt="${escapeHtml(c.name)}" class="pk-diagram-img w-full h-full block" />
             </div>
             <p class="mt-5 text-sm font-bold uppercase tracking-[0.1em] text-[#0a0a0a]/65">${escapeHtml(c.tag)}</p>
           </div>

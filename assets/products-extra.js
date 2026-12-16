@@ -66,6 +66,7 @@
     const bullets = de ? platform.bulletsDe : platform.bulletsEn;
     const observingLabel = de ? platform.observingLabelDe : platform.observingLabelEn;
     const liveLabel = de ? platform.liveDemoLabelDe : platform.liveDemoLabelEn;
+    const briefUrl = platform.briefUrl || "/modules/service/";
 
     const bulletHtml = (bullets || [])
       .map(
@@ -75,23 +76,23 @@
       .join("");
 
     return `
-      <article class="pk-platform-card border-[3px] border-black bg-[#143a6f] text-[#faf5ea] shadow-brutal-lg p-6 sm:p-7 grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-        <div class="lg:col-span-5 border-[3px] border-black bg-[#efe6cf] overflow-hidden aspect-[5/3]">
-          <img src="${platform.diagram || "/assets/diagrams/platform.svg"}" alt="${name}" class="w-full h-full object-cover block" />
-        </div>
+      <article id="module-platform" data-module-href="${briefUrl}" class="pk-platform-card border-[3px] border-black bg-[#143a6f] text-[#faf5ea] shadow-brutal-lg p-6 sm:p-7 grid lg:grid-cols-12 gap-6 items-center">
+        <a href="${briefUrl}" class="lg:col-span-5 block border-[3px] border-black bg-[#efe6cf] overflow-hidden aspect-[5/3]">
+          <img src="${platform.diagram || "/assets/diagrams/platform.svg"}" alt="${name}" class="pk-diagram-img w-full h-full block" />
+        </a>
         <div class="lg:col-span-7 flex flex-col">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="inline-flex items-center px-2.5 py-1 border-[2px] border-black bg-[#f2c849] text-[#0a0a0a] font-black uppercase tracking-[0.16em] text-[10px] sm:text-[11px]">${badge}</span>
+            <span class="inline-flex items-center px-2.5 py-1 border-[2px] border-black bg-[#f2c849] text-[#0a0a0a] font-black uppercase tracking-[0.18em] text-[10px] sm:text-[11px]">${badge}</span>
             <span class="font-black uppercase tracking-[0.2em] text-[11px] text-[#faf5ea]/60">CORE · ${platform.code || "00"}</span>
           </div>
-          <h3 class="font-black uppercase tracking-tight text-2xl sm:text-3xl mt-3 text-[#faf5ea]">${name}</h3>
-          <p class="mt-1 text-xs sm:text-sm font-bold uppercase tracking-[0.08em] text-[#b6cdec]">${tag}</p>
-          <p class="mt-3 text-[14px] sm:text-[15px] leading-relaxed text-[#faf5ea]/88">${description}</p>
-          <ul class="mt-4 space-y-2 text-[#faf5ea]/90">${bulletHtml}</ul>
-          <div class="mt-5 pt-4 border-t-[3px] border-[#faf5ea]/25 flex flex-wrap items-center gap-4">
-            <a href="${platform.briefUrl || "/modules/service/"}" class="inline-flex items-center gap-2 font-black uppercase text-xs sm:text-sm tracking-[0.12em] text-[#f2c849] hover:underline underline-offset-4">${labels.moduleBrief} ${ARROW}</a>
+          <h3 class="font-black uppercase tracking-tight text-2xl sm:text-3xl mt-3 text-[#faf5ea]"><a href="${briefUrl}" class="hover:underline underline-offset-4">${name}</a></h3>
+          <p class="pk-platform-tag mt-1 text-xs sm:text-sm font-bold uppercase tracking-[0.08em]">${tag}</p>
+          <p class="pk-platform-desc mt-3 text-[14px] sm:text-[15px] leading-relaxed">${description}</p>
+          <ul class="pk-platform-bullets mt-4 space-y-2">${bulletHtml}</ul>
+          <div class="pk-platform-actions mt-5 pt-4 flex flex-wrap items-center gap-4">
+            <a href="${briefUrl}" class="pk-platform-brief inline-flex items-center gap-2 font-black uppercase text-xs sm:text-sm tracking-[0.12em] hover:underline underline-offset-4">${labels.moduleBrief} ${ARROW}</a>
             <a href="${platform.observingUrl || "/modules/monitoring/"}" class="inline-flex items-center gap-2 font-black uppercase text-xs sm:text-sm tracking-[0.12em] text-[#faf5ea] hover:text-[#f2c849] hover:underline underline-offset-4">${observingLabel} ${ARROW}</a>
-            <a href="${platform.liveDemoUrl || "https://git.produktor.io/"}" target="_blank" rel="noopener noreferrer" class="ml-auto inline-flex items-center gap-2 px-3 h-9 border-[3px] border-black bg-[#f2c849] text-[#0a0a0a] font-black uppercase text-[11px] sm:text-xs tracking-[0.12em] shadow-[4px_4px_0_0_#0a0a0a] hover:shadow-[2px_2px_0_0_#0a0a0a] hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-100">${liveLabel} ${LIVE_ARROW}</a>
+            <a href="${platform.liveDemoUrl || "https://git.produktor.io/"}" target="_blank" rel="noopener noreferrer" class="pk-platform-live inline-flex items-center gap-2 px-3 h-9 border-[3px] border-black bg-[#f2c849] text-[#0a0a0a] font-black uppercase text-[11px] sm:text-xs tracking-[0.12em] shadow-[4px_4px_0_0_#0a0a0a] hover:shadow-[2px_2px_0_0_#0a0a0a] hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-100">${liveLabel} ${LIVE_ARROW}</a>
           </div>
         </div>
       </article>
@@ -106,7 +107,9 @@
     const tag = de ? product.tagDe : product.tagEn;
     const description = de ? product.descriptionDe : product.descriptionEn;
     const bullets = de ? product.bulletsDe : product.bulletsEn;
-    const diagramSrc = product.diagram || `/assets/diagrams/${product.slug || "platform"}.svg`;
+    const slug = product.slug || "";
+    const detailUrl = `/modules/${slug}/`;
+    const diagramSrc = product.diagram || `/assets/diagrams/${slug || "platform"}.svg`;
 
     const bulletHtml = bullets
       .map(
@@ -116,21 +119,21 @@
       .join("");
 
     return `
-      <article class="pk-product__extra pk-card-tactile border-[3px] border-black bg-white shadow-brutal p-6 flex flex-col" data-code="${product.code}">
-        <div class="border-[3px] border-black ${product.accent} overflow-hidden aspect-[5/3]">
-          <img src="${diagramSrc}" alt="${name}" class="w-full h-full object-cover block" />
-        </div>
+      <article id="module-${slug}" data-module-href="${detailUrl}" class="pk-product__extra pk-card-tactile border-[3px] border-black bg-white shadow-brutal p-6 flex flex-col" data-code="${product.code}">
+        <a href="${detailUrl}" class="block border-[3px] border-black ${product.accent} overflow-hidden aspect-[5/3]">
+          <img src="${diagramSrc}" alt="${name}" class="pk-diagram-img w-full h-full block" />
+        </a>
         <div class="pt-5 flex items-center justify-between">
           <span class="font-black uppercase tracking-[0.2em] text-[11px] text-[#0a0a0a]/80">${labels.moduleLabel} · ${product.code}</span>
           <span class="font-black uppercase tracking-[0.2em] text-[11px] text-[#0a0a0a]/40">${labels.versionLabel}</span>
         </div>
-        <h3 class="font-black uppercase tracking-tight text-2xl sm:text-3xl mt-2">${name}</h3>
+        <h3 class="font-black uppercase tracking-tight text-2xl sm:text-3xl mt-2"><a href="${detailUrl}" class="hover:underline underline-offset-4">${name}</a></h3>
         <p class="mt-1 text-sm font-bold uppercase tracking-[0.08em] text-[#0a0a0a]/65">${tag}</p>
         <p class="mt-4 text-[14px] sm:text-[15px] leading-relaxed text-[#0a0a0a]/80">${description}</p>
         <ul class="mt-5 space-y-2">${bulletHtml}</ul>
         <div class="mt-auto pt-6">
           <div class="pt-5 border-t-[3px] border-black flex flex-wrap items-center justify-between gap-3">
-            <a href="/modules/${product.slug || ""}/" class="inline-flex items-center gap-2 font-black uppercase text-sm tracking-[0.12em] text-[#143a6f] hover:underline underline-offset-4">${labels.moduleBrief} ${ARROW}</a>
+            <a href="${detailUrl}" class="inline-flex items-center gap-2 font-black uppercase text-sm tracking-[0.12em] text-[#143a6f] hover:underline underline-offset-4">${labels.moduleBrief} ${ARROW}</a>
             <a href="${product.liveDemoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 h-9 border-[3px] border-black bg-[#f2c849] text-[#0a0a0a] font-black uppercase text-[11px] sm:text-xs tracking-[0.12em] shadow-[4px_4px_0_0_#0a0a0a] hover:shadow-[2px_2px_0_0_#0a0a0a] hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-100">${labels.liveDemo} ${LIVE_ARROW}</a>
           </div>
         </div>
@@ -237,7 +240,7 @@
       pHolder.innerHTML = renderPlatformFoundation(data.platform, labels, de);
       platformHost.replaceChildren(...pHolder.children);
       reactGrid.classList.remove("mt-12");
-      reactGrid.classList.add("mt-0");
+      reactGrid.classList.add("pk-products__grid-tight");
     }
 
     // Layer 1 bottom row (04 AI, 05 Geo, 06 UI) in sibling grid AFTER React grid
@@ -256,10 +259,31 @@
     section.setAttribute("data-pk-products-extra", de ? "de" : "en");
   }
 
+  function bindCardClicks(section) {
+    if (section.dataset.pkCardClickBound === "1") return;
+    section.dataset.pkCardClickBound = "1";
+    section.addEventListener("click", (ev) => {
+      if (ev.defaultPrevented || ev.button !== 0) return;
+      if (ev.target.closest("a, button, input, select, textarea, label")) return;
+      const sel = window.getSelection ? window.getSelection().toString() : "";
+      if (sel && sel.trim().length > 0) return;
+      const card = ev.target.closest("article[data-module-href]");
+      if (!card) return;
+      const href = card.getAttribute("data-module-href");
+      if (!href) return;
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey) {
+        window.open(href, "_blank", "noopener");
+      } else {
+        window.location.assign(href);
+      }
+    });
+  }
+
   function applyProducts(section, extra, core) {
     const de = isGerman();
     patchCoreCards(section, core, de);
     applyExtras(section, extra, de);
+    bindCardClicks(section);
   }
 
   function isPatched(section, extra, core, de) {

@@ -2,7 +2,7 @@
   const EXTRA_SLOTS = [
     {
       code: "04",
-      href: "/modules/ai/",
+      href: "#module-ai",
       title: "Stack AI",
       host: "ai.produktor.io",
       bg: "bg-[#b6cdec] text-[#0a0a0a]",
@@ -10,7 +10,7 @@
     },
     {
       code: "05",
-      href: "/modules/service/",
+      href: "#module-platform",
       title: "Stack Platform",
       host: "git.produktor.io",
       bg: "bg-[#efe6cf] text-[#0a0a0a]",
