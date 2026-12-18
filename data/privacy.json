@@ -1,6 +1,5 @@
 {
-  "email": "kontakt@produktor.io",
-  "phone": "+34 643 861 471",
+  "email": "info@produktor.io",
   "demoUrl": "/#contact",
   "en": {
     "pageTitle": "Privacy policy — produktor.io",
@@ -10,7 +9,7 @@
     "sections": [
       {
         "title": "Controller",
-        "body": "ProProdukt SL, Av. los Pesqueros 9, 30, ES-38390 Santa Úrsula, Santa Cruz de Tenerife, Spain. Email: kontakt@produktor.io, Phone: +34 643 861 471."
+        "body": "ProProdukt SL, Av. los Pesqueros 9, 30, ES-38390 Santa Úrsula, Santa Cruz de Tenerife, Spain. Email: info@produktor.io."
       },
       {
         "title": "Hosting and server logs",
@@ -26,7 +25,7 @@
       },
       {
         "title": "External links",
-        "body": "The site links to external services such as Telegram, WhatsApp and GitHub. When you follow such a link, the respective provider processes data under its own responsibility. Please see the provider's privacy policy before using it."
+        "body": "The site links to external services such as Telegram and GitHub. When you follow such a link, the respective provider processes data under its own responsibility. Please see the provider's privacy policy before using it."
       },
       {
         "title": "Your rights",
@@ -34,7 +33,7 @@
       }
     ],
     "ctaDemo": "Contact us",
-    "ctaEmail": "Email kontakt@produktor.io",
+    "ctaEmail": "Email info@produktor.io",
     "back": "Back to home"
   },
   "de": {
@@ -45,7 +44,7 @@
     "sections": [
       {
         "title": "Verantwortlicher",
-        "body": "ProProdukt SL, Av. los Pesqueros 9, 30, ES-38390 Santa Úrsula, Santa Cruz de Tenerife, Spanien. E-Mail: kontakt@produktor.io, Telefon: +34 643 861 471."
+        "body": "ProProdukt SL, Av. los Pesqueros 9, 30, ES-38390 Santa Úrsula, Santa Cruz de Tenerife, Spanien. E-Mail: info@produktor.io."
       },
       {
         "title": "Hosting und Server-Logs",
@@ -61,7 +60,7 @@
       },
       {
         "title": "Externe Links",
-        "body": "Die Website verlinkt auf externe Dienste wie Telegram, WhatsApp und GitHub. Beim Folgen eines solchen Links verarbeitet der jeweilige Anbieter Daten in eigener Verantwortung. Bitte beachten Sie dessen Datenschutzhinweise."
+        "body": "Die Website verlinkt auf externe Dienste wie Telegram und GitHub. Beim Folgen eines solchen Links verarbeitet der jeweilige Anbieter Daten in eigener Verantwortung. Bitte beachten Sie dessen Datenschutzhinweise."
       },
       {
         "title": "Ihre Rechte",
@@ -69,7 +68,7 @@
       }
     ],
     "ctaDemo": "Kontakt aufnehmen",
-    "ctaEmail": "E-Mail an kontakt@produktor.io",
+    "ctaEmail": "E-Mail an info@produktor.io",
     "back": "Zur Startseite"
   }
 }

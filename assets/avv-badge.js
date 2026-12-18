@@ -64,14 +64,12 @@
       });
 
       const run = () => {
-        apply(document.getElementById("pricing"));
         apply(document.getElementById("compare"));
       };
       const done = () => {
         const lang = isGerman() ? "de" : "en";
-        const pricing = document.getElementById("pricing");
         const compare = document.getElementById("compare");
-        return Boolean((pricing || compare) && isSectionDone(pricing, lang) && isSectionDone(compare, lang));
+        return Boolean(compare && isSectionDone(compare, lang));
       };
       if (window.pkWatchPatch) window.pkWatchPatch(run, { done });
       else run();

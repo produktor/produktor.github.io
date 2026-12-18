@@ -66,11 +66,20 @@
       ? `<dt>${escapeHtml(labels.phone)}</dt><dd><a href="${escapeHtml(data.phoneHref || `tel:${data.phoneDe.replace(/\s+/g, "")}`)}">${escapeHtml(data.phoneDe)}</a></dd>`
       : "";
 
-    const registerDetails = `
-      <dt>${escapeHtml(labels.registerCourt)}</dt><dd>${escapeHtml(data.registerCourt || "—")}</dd>
-      <dt>${escapeHtml(labels.registerNumber)}</dt><dd>${escapeHtml(data.registerNumber || "—")}</dd>
-      <dt>${escapeHtml(labels.vatId)}</dt><dd>${escapeHtml(data.vatId || "—")}</dd>
-    `;
+    const registerRows = [
+      data.registerCourt
+        ? `<dt>${escapeHtml(labels.registerCourt)}</dt><dd>${escapeHtml(data.registerCourt)}</dd>`
+        : "",
+      data.registerNumber
+        ? `<dt>${escapeHtml(labels.registerNumber)}</dt><dd>${escapeHtml(data.registerNumber)}</dd>`
+        : "",
+      data.vatId
+        ? `<dt>${escapeHtml(labels.vatId)}</dt><dd>${escapeHtml(data.vatId)}</dd>`
+        : "",
+    ]
+      .filter(Boolean)
+      .join("");
+    const registerDetails = registerRows ? `<dl class="mt-4">${registerRows}</dl>` : "";
 
     const team = (data.team || [])
       .map((member) => {
@@ -109,8 +118,6 @@
             ${phone}
             <dt>${escapeHtml(labels.telegram)}</dt>
             <dd><a href="${escapeHtml(data.telegram)}" target="_blank" rel="noopener noreferrer">${escapeHtml(data.telegramHandle)}</a></dd>
-            <dt>${escapeHtml(labels.whatsapp)}</dt>
-            <dd><a href="${escapeHtml(data.whatsapp)}" target="_blank" rel="noopener noreferrer">${escapeHtml(data.whatsappLabel)}</a></dd>
             <dt>${escapeHtml(labels.web)}</dt>
             <dd><a href="${escapeHtml(data.website)}">${escapeHtml(String(data.website || "").replace(/^https?:\/\//, ""))}</a></dd>
           </dl>
@@ -123,7 +130,7 @@
 
         <section>
           <h2 class="pk-imprint__heading font-black uppercase tracking-tight text-xl">${escapeHtml(s.register)}</h2>
-          <dl class="mt-4">${registerDetails}</dl>
+          ${registerDetails}
           <p class="pk-imprint__p mt-4 text-[15px] leading-relaxed text-[#0a0a0a]/85">${escapeHtml(s.registerBody)}</p>
         </section>
 

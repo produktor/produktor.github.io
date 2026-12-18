@@ -86,7 +86,7 @@
 
     grid = document.createElement("div");
     grid.className =
-      "pk-sovereign__grid flex-1 grid grid-cols-2 lg:grid-cols-3 gap-3";
+      "pk-sovereign__grid flex-1 grid grid-cols-2 gap-3";
 
     const reactGrid = findReactLogoGrid(section);
     if (reactGrid) {

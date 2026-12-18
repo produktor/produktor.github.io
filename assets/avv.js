@@ -56,7 +56,7 @@
       <div class="mt-10 border-[3px] border-black bg-white shadow-[6px_6px_0_0_#0a0a0a] p-6 sm:p-8">${sections}</div>
       <div class="mt-8 flex flex-wrap gap-3">
         <a href="${escapeHtml(data.demoUrl || "/#contact")}" class="pk-imprint__cta pk-press inline-flex items-center justify-center gap-2 px-5 h-12 border-[3px] border-black bg-[#143a6f] text-[#faf5ea] font-black uppercase tracking-wide text-sm no-underline shadow-[4px_4px_0_0_#0a0a0a]">${escapeHtml(c.ctaDemo)}</a>
-        <a href="mailto:${escapeHtml(data.email || "kontakt@produktor.io")}" class="pk-press inline-flex items-center justify-center gap-2 px-5 h-12 border-[3px] border-black bg-[#f2c849] text-[#0a0a0a] font-black uppercase tracking-wide text-sm no-underline shadow-[4px_4px_0_0_#0a0a0a]">${escapeHtml(c.ctaEmail)}</a>
+        <a href="mailto:${escapeHtml(data.email || "info@produktor.io")}" class="pk-press inline-flex items-center justify-center gap-2 px-5 h-12 border-[3px] border-black bg-[#f2c849] text-[#0a0a0a] font-black uppercase tracking-wide text-sm no-underline shadow-[4px_4px_0_0_#0a0a0a]">${escapeHtml(c.ctaEmail)}</a>
       </div>
       <p class="mt-10">
         <a href="/" class="inline-flex items-center justify-center gap-2 px-5 h-12 border-[3px] border-black bg-transparent text-[#0a0a0a] font-black uppercase tracking-wide text-sm no-underline">${escapeHtml(c.back)}</a>

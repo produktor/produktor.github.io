@@ -8,14 +8,14 @@
       sending: "Sending…",
       successTitle: "Request received",
       successBody: "We will reply within a few business days.",
-      error: "Could not send your request. Please email kontakt@produktor.io, Telegram @eSIider, or WhatsApp +34 643 86 14 71.",
+      error: "Could not send your request. Please email info@produktor.io or Telegram @eSIider.",
       again: "Send another request",
     },
     de: {
       sending: "Wird gesendet…",
       successTitle: "Anfrage erhalten",
       successBody: "Wir melden uns innerhalb weniger Werktage.",
-      error: "Anfrage konnte nicht gesendet werden. Bitte E-Mail kontakt@produktor.io, Telegram @eSIider oder WhatsApp +34 643 86 14 71.",
+      error: "Anfrage konnte nicht gesendet werden. Bitte per E-Mail an info@produktor.io oder Telegram @eSIider.",
       again: "Weitere Anfrage senden",
     },
   };

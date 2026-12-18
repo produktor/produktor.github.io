@@ -27,7 +27,7 @@
       }
     ],
     "ctaDemo": "Book a demo",
-    "ctaEmail": "Email kontakt@produktor.io",
+    "ctaEmail": "Email info@produktor.io",
     "back": "Back to home"
   },
   "de": {
@@ -58,9 +58,9 @@
       }
     ],
     "ctaDemo": "Demo buchen",
-    "ctaEmail": "E-Mail an kontakt@produktor.io",
+    "ctaEmail": "E-Mail an info@produktor.io",
     "back": "Zur Startseite"
   },
-  "email": "kontakt@produktor.io",
+  "email": "info@produktor.io",
   "demoUrl": "/#contact"
 }

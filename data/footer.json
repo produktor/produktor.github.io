@@ -1,10 +1,7 @@
 {
   "brand": "produktor.io",
   "telegram": "https://t.me/eSIider",
-  "whatsapp": "https://wa.me/34643861471",
-  "email": "kontakt@produktor.io",
-  "phone": "+34 643 861 471",
-  "phoneHref": "tel:+34643861471",
+  "email": "info@produktor.io",
   "en": {
     "brandTagline": "On-prem stack + Company Brain",
     "lead": "Your data stays with you. AI answers from your documents. Fixed project price — no per-user fees.",
@@ -15,36 +12,88 @@
       {
         "title": "Modules",
         "items": [
-          { "label": "Stack CRM", "href": "/modules/crm/" },
-          { "label": "Stack Chat", "href": "/modules/chat/" },
-          { "label": "Stack Meet", "href": "/modules/meet/" },
-          { "label": "Stack Platform", "href": "/modules/service/" },
-          { "label": "Stack Geo", "href": "/modules/geo/" },
-          { "label": "Stack AI", "href": "/modules/ai/" },
-          { "label": "Stack UI", "href": "/modules/ui/" }
+          {
+            "label": "Stack CRM",
+            "href": "/modules/crm/"
+          },
+          {
+            "label": "Stack Chat",
+            "href": "/modules/chat/"
+          },
+          {
+            "label": "Stack Meet",
+            "href": "/modules/meet/"
+          },
+          {
+            "label": "Stack Platform",
+            "href": "/modules/service/"
+          },
+          {
+            "label": "Stack Geo",
+            "href": "/modules/geo/"
+          },
+          {
+            "label": "Stack AI",
+            "href": "/modules/ai/"
+          },
+          {
+            "label": "Stack UI",
+            "href": "/modules/ui/"
+          }
         ]
       },
       {
         "title": "Company",
         "items": [
-          { "label": "Install method", "href": "/#how-it-works" },
-          { "label": "Pricing", "href": "/#pricing" },
-          { "label": "Compliance", "href": "/#compare" },
-          { "label": "Team", "href": "/#team" },
-          { "label": "Careers", "href": "/careers/" },
-          { "label": "Imprint", "href": "/impressum/" },
-          { "label": "Privacy", "href": "/datenschutz/" },
-          { "label": "DSGVO AVV", "href": "/avv/" }
+          {
+            "label": "Install method",
+            "href": "/#how-it-works"
+          },
+          {
+            "label": "Pricing",
+            "href": "/#pricing"
+          },
+          {
+            "label": "Compliance",
+            "href": "/#compare"
+          },
+          {
+            "label": "Team",
+            "href": "/#team"
+          },
+          {
+            "label": "Careers",
+            "href": "/careers/"
+          },
+          {
+            "label": "Imprint",
+            "href": "/impressum/"
+          },
+          {
+            "label": "Privacy",
+            "href": "/datenschutz/"
+          },
+          {
+            "label": "DSGVO AVV",
+            "href": "/avv/"
+          }
         ]
       },
       {
         "title": "Contact",
         "items": [
-          { "label": "Book a demo", "href": "/contact/" },
-          { "label": "kontakt@produktor.io", "href": "mailto:kontakt@produktor.io" },
-          { "label": "+34 643 861 471", "href": "tel:+34643861471" },
-          { "label": "Telegram @eSIider", "href": "https://t.me/eSIider" },
-          { "label": "WhatsApp +34 643 86 14 71", "href": "https://wa.me/34643861471" }
+          {
+            "label": "Book a demo",
+            "href": "/contact/"
+          },
+          {
+            "label": "info@produktor.io",
+            "href": "mailto:info@produktor.io"
+          },
+          {
+            "label": "Telegram @eSIider",
+            "href": "https://t.me/eSIider"
+          }
         ]
       }
     ]
@@ -59,36 +108,88 @@
       {
         "title": "Module",
         "items": [
-          { "label": "Stack CRM", "href": "/modules/crm/" },
-          { "label": "Stack Chat", "href": "/modules/chat/" },
-          { "label": "Stack Meet", "href": "/modules/meet/" },
-          { "label": "Stack Platform", "href": "/modules/service/" },
-          { "label": "Stack Geo", "href": "/modules/geo/" },
-          { "label": "Stack AI", "href": "/modules/ai/" },
-          { "label": "Stack UI", "href": "/modules/ui/" }
+          {
+            "label": "Stack CRM",
+            "href": "/modules/crm/"
+          },
+          {
+            "label": "Stack Chat",
+            "href": "/modules/chat/"
+          },
+          {
+            "label": "Stack Meet",
+            "href": "/modules/meet/"
+          },
+          {
+            "label": "Stack Platform",
+            "href": "/modules/service/"
+          },
+          {
+            "label": "Stack Geo",
+            "href": "/modules/geo/"
+          },
+          {
+            "label": "Stack AI",
+            "href": "/modules/ai/"
+          },
+          {
+            "label": "Stack UI",
+            "href": "/modules/ui/"
+          }
         ]
       },
       {
         "title": "Unternehmen",
         "items": [
-          { "label": "Installationsmethode", "href": "/#how-it-works" },
-          { "label": "Preise", "href": "/#pricing" },
-          { "label": "Compliance", "href": "/#compare" },
-          { "label": "Team", "href": "/#team" },
-          { "label": "Karriere", "href": "/careers/" },
-          { "label": "Impressum", "href": "/impressum/" },
-          { "label": "Datenschutz", "href": "/datenschutz/" },
-          { "label": "DSGVO-AVV", "href": "/avv/" }
+          {
+            "label": "Installationsmethode",
+            "href": "/#how-it-works"
+          },
+          {
+            "label": "Preise",
+            "href": "/#pricing"
+          },
+          {
+            "label": "Compliance",
+            "href": "/#compare"
+          },
+          {
+            "label": "Team",
+            "href": "/#team"
+          },
+          {
+            "label": "Karriere",
+            "href": "/careers/"
+          },
+          {
+            "label": "Impressum",
+            "href": "/impressum/"
+          },
+          {
+            "label": "Datenschutz",
+            "href": "/datenschutz/"
+          },
+          {
+            "label": "DSGVO-AVV",
+            "href": "/avv/"
+          }
         ]
       },
       {
         "title": "Kontakt",
         "items": [
-          { "label": "Demo buchen", "href": "/contact/" },
-          { "label": "kontakt@produktor.io", "href": "mailto:kontakt@produktor.io" },
-          { "label": "+34 643 861 471", "href": "tel:+34643861471" },
-          { "label": "Telegram @eSIider", "href": "https://t.me/eSIider" },
-          { "label": "WhatsApp +34 643 86 14 71", "href": "https://wa.me/34643861471" }
+          {
+            "label": "Demo buchen",
+            "href": "/contact/"
+          },
+          {
+            "label": "info@produktor.io",
+            "href": "mailto:info@produktor.io"
+          },
+          {
+            "label": "Telegram @eSIider",
+            "href": "https://t.me/eSIider"
+          }
         ]
       }
     ]

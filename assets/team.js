@@ -97,12 +97,14 @@
         const wrapStyle = member.avatarBackground
           ? ` style="background:${member.avatarBackground}"`
           : "";
+        const external = /^https?:\/\//i.test(member.url || "");
+        const targetAttrs = external ? ' target="_blank" rel="noopener noreferrer"' : "";
+        const cta =
+          (isGerman() ? member.ctaDe : member.ctaEn) || c.viewProfile;
         return `
           <a
             class="pk-team__card group border-[3px] border-black bg-white shadow-brutal p-6 sm:p-7 flex flex-col text-[#0a0a0a] no-underline transition-shadow duration-200 hover:shadow-[8px_8px_0_0_#f2c849]"
-            href="${member.url}"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="${member.url}"${targetAttrs}
           >
             <div class="flex items-center gap-4">
               <div class="pk-team__avatar-wrap"${wrapStyle} data-initials="${ini}">
@@ -120,7 +122,7 @@
               </div>
             </div>
             <span class="pk-team__link mt-6 inline-flex items-center gap-2 font-black uppercase tracking-[0.12em] text-[11px] sm:text-xs text-[#143a6f]">
-              ${c.viewProfile} ${ARROW}
+              ${cta} ${ARROW}
             </span>
           </a>`;
       })
