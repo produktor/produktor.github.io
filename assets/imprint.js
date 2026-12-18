@@ -10,8 +10,7 @@
         if (stored === "en" || stored === "de") return stored;
       }
     } catch (e) {}
-    const nav = (navigator.language || "en").slice(0, 2).toLowerCase();
-    return nav === "de" ? "de" : "en";
+    return "en";
   }
 
   function persistLang(lang) {
@@ -49,7 +48,6 @@
     const s = c.sections;
     persistLang(lang);
     document.title = c.pageTitle;
-    // sync after DOM updated below
     const syncFooter = () => {
       setLangButtons(lang);
       if (window.pkSyncBrandTaglines) window.pkSyncBrandTaglines(lang);
@@ -61,6 +59,19 @@
       ? `<dt>${escapeHtml(labels.address)}</dt><dd>${addressLines.map((line) => escapeHtml(line)).join("<br />")}</dd>`
       : "";
 
+    const email = data.email
+      ? `<dt>${escapeHtml(labels.email)}</dt><dd><a href="mailto:${escapeHtml(data.email)}">${escapeHtml(data.email)}</a></dd>`
+      : "";
+    const phone = data.phoneDe
+      ? `<dt>${escapeHtml(labels.phone)}</dt><dd><a href="${escapeHtml(data.phoneHref || `tel:${data.phoneDe.replace(/\s+/g, "")}`)}">${escapeHtml(data.phoneDe)}</a></dd>`
+      : "";
+
+    const registerDetails = `
+      <dt>${escapeHtml(labels.registerCourt)}</dt><dd>${escapeHtml(data.registerCourt || "—")}</dd>
+      <dt>${escapeHtml(labels.registerNumber)}</dt><dd>${escapeHtml(data.registerNumber || "—")}</dd>
+      <dt>${escapeHtml(labels.vatId)}</dt><dd>${escapeHtml(data.vatId || "—")}</dd>
+    `;
+
     const team = (data.team || [])
       .map((member) => {
         const memberRole = lang === "de" ? member.roleDe : member.roleEn;
@@ -68,17 +79,19 @@
       })
       .join("");
 
+    const avvUrl = data.avvUrl || "/avv/";
+
     ROOT.innerHTML = `
       <div class="inline-flex items-center gap-3 mb-6">
         <span class="inline-flex items-center justify-center size-9 border-[3px] border-black bg-[#f2c849] text-[#0a0a0a] font-black text-sm">§</span>
         <span class="text-[11px] sm:text-xs font-black uppercase tracking-[0.18em]">${escapeHtml(c.kicker)}</span>
       </div>
-      <h1 class="font-black uppercase tracking-tight text-4xl sm:text-5xl leading-[1.02] m-0">${escapeHtml(c.title)}</h1>
+      <h1 class="font-black uppercase tracking-tight text-4xl sm:text-5xl leading-[1.02]">${escapeHtml(c.title)}</h1>
       <p class="mt-5 text-[15px] sm:text-[17px] leading-relaxed text-[#0a0a0a]/80 max-w-2xl">${escapeHtml(c.lead)}</p>
 
-      <div class="mt-10 border-[3px] border-black bg-white shadow-[6px_6px_0_0_#0a0a0a] p-6 sm:p-8 space-y-0">
+      <div class="mt-10 border-[3px] border-black bg-white shadow-[6px_6px_0_0_#0a0a0a] p-6 sm:p-8">
         <section>
-          <h2 class="m-0 font-black uppercase tracking-tight text-xl sm:text-2xl">${escapeHtml(s.provider)}</h2>
+          <h2 class="pk-imprint__heading font-black uppercase tracking-tight text-xl">${escapeHtml(s.provider)}</h2>
           <dl class="mt-4">
             <dt>${escapeHtml(labels.legalName)}</dt>
             <dd>${escapeHtml(data.legalName)}</dd>
@@ -89,8 +102,10 @@
         </section>
 
         <section>
-          <h2 class="m-0 font-black uppercase tracking-tight text-xl sm:text-2xl">${escapeHtml(s.contact)}</h2>
+          <h2 class="pk-imprint__heading font-black uppercase tracking-tight text-xl">${escapeHtml(s.contact)}</h2>
           <dl class="mt-4">
+            ${email}
+            ${phone}
             <dt>${escapeHtml(labels.telegram)}</dt>
             <dd><a href="${escapeHtml(data.telegram)}" target="_blank" rel="noopener noreferrer">${escapeHtml(data.telegramHandle)}</a></dd>
             <dt>${escapeHtml(labels.whatsapp)}</dt>
@@ -101,30 +116,37 @@
         </section>
 
         <section>
-          <h2 class="m-0 font-black uppercase tracking-tight text-xl sm:text-2xl">${escapeHtml(s.team)}</h2>
-          <ul class="mt-4 mb-0 pl-0 list-none space-y-4">${team}</ul>
+          <h2 class="pk-imprint__heading font-black uppercase tracking-tight text-xl">${escapeHtml(s.team)}</h2>
+          <ul class="pk-imprint__list mt-4 list-none space-y-4">${team}</ul>
         </section>
 
         <section>
-          <h2 class="m-0 font-black uppercase tracking-tight text-xl sm:text-2xl">${escapeHtml(s.register)}</h2>
-          <p class="mt-4 mb-0 text-[15px] leading-relaxed text-[#0a0a0a]/85">${escapeHtml(s.registerBody)}</p>
+          <h2 class="pk-imprint__heading font-black uppercase tracking-tight text-xl">${escapeHtml(s.register)}</h2>
+          <dl class="mt-4">${registerDetails}</dl>
+          <p class="pk-imprint__p mt-4 text-[15px] leading-relaxed text-[#0a0a0a]/85">${escapeHtml(s.registerBody)}</p>
         </section>
 
         <section>
-          <h2 class="m-0 font-black uppercase tracking-tight text-xl sm:text-2xl">${escapeHtml(s.dispute)}</h2>
+          <h2 class="pk-imprint__heading font-black uppercase tracking-tight text-xl">${escapeHtml(s.avv)}</h2>
+          <p class="mt-4 mb-3 text-[15px] leading-relaxed text-[#0a0a0a]/85">${escapeHtml(s.avvBody)}</p>
+          <p class="pk-imprint__p"><a href="${escapeHtml(avvUrl)}">${escapeHtml(labels.avv)}</a></p>
+        </section>
+
+        <section>
+          <h2 class="pk-imprint__heading font-black uppercase tracking-tight text-xl">${escapeHtml(s.dispute)}</h2>
           <p class="mt-4 mb-2 text-[15px] leading-relaxed text-[#0a0a0a]/85">${escapeHtml(s.disputeBody)}</p>
-          <p class="m-0"><a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener noreferrer">ec.europa.eu/consumers/odr</a></p>
-          <p class="mt-3 mb-0 text-[14px] leading-relaxed text-[#0a0a0a]/75">${escapeHtml(s.disputeNote)}</p>
+          <p class="pk-imprint__p"><a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener noreferrer">ec.europa.eu/consumers/odr</a></p>
+          <p class="pk-imprint__p mt-3 text-[14px] leading-relaxed text-[#0a0a0a]/75">${escapeHtml(s.disputeNote)}</p>
         </section>
 
         <section>
-          <h2 class="m-0 font-black uppercase tracking-tight text-xl sm:text-2xl">${escapeHtml(s.liability)}</h2>
-          <p class="mt-4 mb-0 text-[15px] leading-relaxed text-[#0a0a0a]/85">${escapeHtml(s.liabilityBody)}</p>
+          <h2 class="pk-imprint__heading font-black uppercase tracking-tight text-xl">${escapeHtml(s.liability)}</h2>
+          <p class="pk-imprint__p mt-4 text-[15px] leading-relaxed text-[#0a0a0a]/85">${escapeHtml(s.liabilityBody)}</p>
         </section>
 
         <section>
-          <h2 class="m-0 font-black uppercase tracking-tight text-xl sm:text-2xl">${escapeHtml(s.copyright)}</h2>
-          <p class="mt-4 mb-0 text-[15px] leading-relaxed text-[#0a0a0a]/85">${escapeHtml(s.copyrightBody)}</p>
+          <h2 class="pk-imprint__heading font-black uppercase tracking-tight text-xl">${escapeHtml(s.copyright)}</h2>
+          <p class="pk-imprint__p mt-4 text-[15px] leading-relaxed text-[#0a0a0a]/85">${escapeHtml(s.copyrightBody)}</p>
         </section>
       </div>
 
@@ -156,7 +178,7 @@
         window.pkOnLanguageChange(applyLang);
       }
     } catch (err) {
-      if (ROOT) ROOT.innerHTML = `<p class="font-bold text-red-800">Failed to load imprint.</p>`;
+      if (ROOT) ROOT.innerHTML = `<p class="font-bold pk-imprint__error">Failed to load imprint.</p>`;
       console.warn("[produktor imprint]", err);
     }
   }

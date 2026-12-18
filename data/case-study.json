@@ -1,0 +1,45 @@
+{
+  "section": "CS",
+  "placeholder": true,
+  "clientKey": "medex-edelweiss",
+  "en": {
+    "kicker": "Case study",
+    "title": "<1>Result</1> in ambulatory care.",
+    "subtitle": "Draft case based on our Nürnberg healthcare installs — replace quote and metrics in data/case-study.json after client approval.",
+    "client": "Pflegedienst · Nürnberg (Medex / Edelweiss)",
+    "challengeLabel": "Challenge",
+    "challenge": "Care teams needed CRM, documents, and internal chat without sending patient-related data to foreign SaaS — and a way to ask the stack for confirmed facts instead of hunting folders.",
+    "solutionLabel": "What we installed",
+    "solution": "On-premise OnlyOffice workspace, Matrix/Element chat, and a Company Brain that answers from the organisation’s own documents with source citations. Fixed project scope — no per-user SaaS bill.",
+    "resultLabel": "Result",
+    "result": "Teams work on hardware they control; knowledge stays inside the perimeter; AI answers are evidence-linked. Replace this line with the approved KPI once cleared with the client.",
+    "metrics": [
+      { "value": "ON-PREM", "label": "Data residency" },
+      { "value": "0", "label": "Per-user SaaS seats" },
+      { "value": "AVV", "label": "DSGVO Art. 28 ready" }
+    ],
+    "quote": "Replace this quote with an approved client statement after review.",
+    "quoteAuthor": "Client name / role — PLACEHOLDER",
+    "quoteOrg": "Pflegedienst · Nürnberg"
+  },
+  "de": {
+    "kicker": "Fallbeispiel",
+    "title": "<1>Ergebnis</1> in der ambulanten Pflege.",
+    "subtitle": "Entwurf auf Basis unserer Installationen im Nürnberger Gesundheitswesen — Zitat und Kennzahlen in data/case-study.json nach Kundenfreigabe ersetzen.",
+    "client": "Pflegedienst · Nürnberg (Medex / Edelweiss)",
+    "challengeLabel": "Ausgangslage",
+    "challenge": "Pflegeteams brauchten CRM, Dokumente und internen Chat, ohne patientenbezogene Daten an fremdes SaaS zu geben — und eine Möglichkeit, den Stack nach bestätigten Fakten zu fragen statt Ordner zu durchsuchen.",
+    "solutionLabel": "Was wir installiert haben",
+    "solution": "On-Premise OnlyOffice-Workspace, Matrix/Element-Chat und ein Company Brain, das aus den eigenen Dokumenten der Organisation mit Quellenangabe antwortet. Fester Projektumfang — keine Pro-Nutzer-SaaS-Rechnung.",
+    "resultLabel": "Ergebnis",
+    "result": "Teams arbeiten auf Hardware unter eigener Kontrolle; Wissen bleibt im Perimeter; KI-Antworten sind beleggebunden. Diese Zeile nach Freigabe durch den Kunden durch die genehmigte Kennzahl ersetzen.",
+    "metrics": [
+      { "value": "ON-PREM", "label": "Datenresidenz" },
+      { "value": "0", "label": "Pro-Nutzer-SaaS-Sitze" },
+      { "value": "AVV", "label": "DSGVO Art. 28 bereit" }
+    ],
+    "quote": "Dieses Zitat nach Review durch eine freigegebene Kundenaussage ersetzen.",
+    "quoteAuthor": "Name / Rolle — PLATZHALTER",
+    "quoteOrg": "Pflegedienst · Nürnberg"
+  }
+}

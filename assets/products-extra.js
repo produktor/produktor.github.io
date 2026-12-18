@@ -38,7 +38,8 @@
         versionLabel: "v1",
         moduleBrief: "Modul-Brief",
         liveDemo: "Live-Demo",
-        layer1Label: "EBENE 1 · KOMBINIERBARE MODULE (01–06)",
+        layer1Label: "MODULE (01–06)",
+        foundationLabel: "UNTER DER HAUBE · TECHNISCHES FUNDAMENT",
       };
     }
     return {
@@ -46,7 +47,8 @@
       versionLabel: "v1",
       moduleBrief: "Module brief",
       liveDemo: "Live demo",
-      layer1Label: "LAYER 1 · COMPOSABLE MODULES (01–06)",
+      layer1Label: "MODULES (01–06)",
+      foundationLabel: "UNDER THE HOOD · TECHNICAL FOUNDATION",
     };
   }
 
@@ -76,6 +78,10 @@
       .join("");
 
     return `
+      <div class="mb-5 flex items-center gap-3">
+        <span class="inline-block size-2.5 bg-[#f2c849] border-[2px] border-black"></span>
+        <span class="font-black uppercase tracking-[0.18em] text-[11px] sm:text-xs text-[#0a0a0a]/75">${labels.foundationLabel}</span>
+      </div>
       <article id="module-platform" data-module-href="${briefUrl}" class="pk-platform-card border-[3px] border-black bg-[#143a6f] text-[#faf5ea] shadow-brutal-lg p-6 sm:p-7 grid lg:grid-cols-12 gap-6 items-center">
         <a href="${briefUrl}" class="lg:col-span-5 block border-[3px] border-black bg-[#efe6cf] overflow-hidden aspect-[5/3]">
           <img src="${platform.diagram || "/assets/diagrams/platform.svg"}" alt="${name}" class="pk-diagram-img w-full h-full block" />
@@ -95,11 +101,7 @@
             <a href="${platform.liveDemoUrl || "https://git.produktor.io/"}" target="_blank" rel="noopener noreferrer" class="pk-platform-live inline-flex items-center gap-2 px-3 h-9 border-[3px] border-black bg-[#f2c849] text-[#0a0a0a] font-black uppercase text-[11px] sm:text-xs tracking-[0.12em] shadow-[4px_4px_0_0_#0a0a0a] hover:shadow-[2px_2px_0_0_#0a0a0a] hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-100">${liveLabel} ${LIVE_ARROW}</a>
           </div>
         </div>
-      </article>
-      <div class="mt-12 mb-5 flex items-center gap-3">
-        <span class="inline-block size-2.5 bg-[#143a6f] border-[2px] border-black"></span>
-        <span class="font-black uppercase tracking-[0.18em] text-[11px] sm:text-xs text-[#0a0a0a]/75">${labels.layer1Label}</span>
-      </div>`;
+      </article>`;
   }
 
   function renderCard(product, labels, de) {
@@ -228,22 +230,19 @@
 
     const labels = labelsFor(de);
 
-    // Layer 0: Stack Platform full-width foundation card (sibling BEFORE React grid)
-    if (data.platform) {
-      let platformHost = section.querySelector(".pk-products__platform-host");
-      if (!platformHost) {
-        platformHost = document.createElement("div");
-        platformHost.className = "pk-products__platform-host mt-10";
-        reactGrid.insertAdjacentElement("beforebegin", platformHost);
-      }
-      const pHolder = document.createElement("div");
-      pHolder.innerHTML = renderPlatformFoundation(data.platform, labels, de);
-      platformHost.replaceChildren(...pHolder.children);
-      reactGrid.classList.remove("mt-12");
-      reactGrid.classList.add("pk-products__grid-tight");
+    // Modules first: optional layer label above React grid, then extras after it.
+    let modulesLabel = section.querySelector(".pk-products__modules-label");
+    if (!modulesLabel) {
+      modulesLabel = document.createElement("div");
+      modulesLabel.className = "pk-products__modules-label mt-10 mb-5 flex items-center gap-3";
+      reactGrid.insertAdjacentElement("beforebegin", modulesLabel);
     }
+    modulesLabel.innerHTML = `
+      <span class="inline-block size-2.5 bg-[#143a6f] border-[2px] border-black"></span>
+      <span class="font-black uppercase tracking-[0.18em] text-[11px] sm:text-xs text-[#0a0a0a]/75">${labels.layer1Label}</span>`;
+    reactGrid.classList.remove("mt-12");
+    reactGrid.classList.add("pk-products__grid-tight");
 
-    // Layer 1 bottom row (04 AI, 05 Geo, 06 UI) in sibling grid AFTER React grid
     let host = section.querySelector(".pk-products__extra-host");
     if (!host) {
       host = document.createElement("div");
@@ -256,6 +255,20 @@
     const holder = document.createElement("div");
     holder.innerHTML = extras;
     host.replaceChildren(...holder.children);
+
+    // Technical foundation AFTER module cards (Nginx / QEMU / Gitea / ddclient live here).
+    if (data.platform) {
+      let platformHost = section.querySelector(".pk-products__platform-host");
+      if (!platformHost) {
+        platformHost = document.createElement("div");
+        platformHost.className = "pk-products__platform-host mt-12";
+        host.insertAdjacentElement("afterend", platformHost);
+      }
+      const pHolder = document.createElement("div");
+      pHolder.innerHTML = renderPlatformFoundation(data.platform, labels, de);
+      platformHost.replaceChildren(...pHolder.children);
+    }
+
     section.setAttribute("data-pk-products-extra", de ? "de" : "en");
   }
 

@@ -1,0 +1,66 @@
+{
+  "en": {
+    "pageTitle": "DSGVO AVV — produktor.io",
+    "kicker": "DSGVO · Art. 28",
+    "title": "Data processing agreement (AVV)",
+    "lead": "Where produktor processes personal data on behalf of a customer, we provide a data processing agreement under Art. 28 GDPR (DSGVO). On-premise installs keep primary data on the customer’s infrastructure.",
+    "sections": [
+      {
+        "title": "Where processing happens",
+        "body": "Default delivery is on-premise or in the customer’s own cloud tenancy. Customer documents, CRM records, chat, and recordings stay under the customer’s control. Any optional hosted demo or relay is scoped separately in the AVV annex."
+      },
+      {
+        "title": "Roles",
+        "body": "The customer is the controller. produktor / ProProdukt SL acts as processor only for the services listed in the signed AVV (install, migration, support, or agreed remote operations)."
+      },
+      {
+        "title": "Technical and organisational measures (TOMs)",
+        "body": "Access control and least privilege; encrypted transport; customer-held keys where agreed; audit logging; backup and restore drills; no transfer of customer corpora to public LLM SaaS as the product path; sub-processors only with prior written approval."
+      },
+      {
+        "title": "International transfers",
+        "body": "We do not rely on uncontrolled third-country SaaS for the core stack. Any transfer outside the EEA is documented in the AVV with appropriate safeguards."
+      },
+      {
+        "title": "Request a signed AVV",
+        "body": "Book a demo or email us — we send the AVV template with the Architecture Audit / pilot paperwork."
+      }
+    ],
+    "ctaDemo": "Book a demo",
+    "ctaEmail": "Email kontakt@produktor.io",
+    "back": "Back to home"
+  },
+  "de": {
+    "pageTitle": "DSGVO-AVV — produktor.io",
+    "kicker": "DSGVO · Art. 28",
+    "title": "Auftragsverarbeitung (AVV)",
+    "lead": "Soweit produktor personenbezogene Daten im Auftrag eines Kunden verarbeitet, stellen wir eine Auftragsverarbeitungsvereinbarung nach Art. 28 DSGVO bereit. Bei On-Premise-Installationen verbleiben die Primärdaten auf der Infrastruktur des Kunden.",
+    "sections": [
+      {
+        "title": "Wo die Verarbeitung stattfindet",
+        "body": "Standardlieferung ist On-Premise oder in der eigenen Cloud-Tenancy des Kunden. Kundendokumente, CRM, Chat und Aufzeichnungen bleiben unter Kontrolle des Kunden. Optionale gehostete Demos oder Relays werden gesondert im AVV-Anhang beschrieben."
+      },
+      {
+        "title": "Rollen",
+        "body": "Der Kunde ist Verantwortlicher. produktor / ProProdukt SL ist Auftragsverarbeiter nur für die im unterzeichneten AVV genannten Leistungen (Installation, Migration, Support oder vereinbarter Remote-Betrieb)."
+      },
+      {
+        "title": "Technische und organisatorische Maßnahmen (TOMs)",
+        "body": "Zugriffskontrolle und Least Privilege; verschlüsselter Transport; kundenseitige Schlüssel wo vereinbart; Audit-Logging; Backup- und Restore-Drills; kein Versand von Kundenkorpora an öffentliche LLM-SaaS als Produktpfad; Unterauftragsverarbeiter nur mit vorheriger schriftlicher Zustimmung."
+      },
+      {
+        "title": "Internationale Übermittlungen",
+        "body": "Der Kernstack stützt sich nicht auf unkontrolliertes Drittland-SaaS. Jede Übermittlung außerhalb des EWR wird im AVV mit geeigneten Garantien dokumentiert."
+      },
+      {
+        "title": "Unterzeichnetes AVV anfordern",
+        "body": "Demo buchen oder per E-Mail anfragen — wir senden die AVV-Vorlage mit den Unterlagen zum Architektur-Audit / Pilot."
+      }
+    ],
+    "ctaDemo": "Demo buchen",
+    "ctaEmail": "E-Mail an kontakt@produktor.io",
+    "back": "Zur Startseite"
+  },
+  "email": "kontakt@produktor.io",
+  "demoUrl": "/#contact"
+}

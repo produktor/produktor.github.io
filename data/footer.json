@@ -2,9 +2,12 @@
   "brand": "produktor.io",
   "telegram": "https://t.me/eSIider",
   "whatsapp": "https://wa.me/34643861471",
+  "email": "kontakt@produktor.io",
+  "phoneDe": "+49 XXX XXXXXXX",
+  "phoneHref": "tel:+49XXXXXXXXX",
   "en": {
     "brandTagline": "On-prem stack + Company Brain",
-    "lead": "On-premise stack plus Company Brain — install, migration, and support for the suite your team is too busy building to operate itself.",
+    "lead": "Your data stays with you. AI answers from your documents. Fixed project price — no per-user fees.",
     "systemsOk": "Systems OK",
     "copyright": "© {{year}} produktor.io",
     "tagline": "ProProdukt SL · On-premise install & support.",
@@ -68,6 +71,10 @@
           {
             "label": "Imprint",
             "href": "/impressum/"
+          },
+          {
+            "label": "DSGVO AVV",
+            "href": "/avv/"
           }
         ]
       },
@@ -77,6 +84,14 @@
           {
             "label": "Book a demo",
             "href": "/contact/"
+          },
+          {
+            "label": "kontakt@produktor.io",
+            "href": "mailto:kontakt@produktor.io"
+          },
+          {
+            "label": "+49 XXX XXXXXXX",
+            "href": "tel:+49XXXXXXXXX"
           },
           {
             "label": "Telegram @eSIider",
@@ -92,7 +107,7 @@
   },
   "de": {
     "brandTagline": "On-Prem-Stack + Company Brain",
-    "lead": "On-Prem-Stack plus Company Brain — Installation, Migration und Support für die Suite, die Ihr Team zu beschäftigt ist, selbst zu betreiben.",
+    "lead": "Ihre Daten bleiben bei Ihnen. KI antwortet aus Ihren Dokumenten. Festpreis — ohne Nutzergebühr.",
     "systemsOk": "Systeme OK",
     "copyright": "© {{year}} produktor.io",
     "tagline": "ProProdukt SL · On-Premise-Installation & Support.",
@@ -156,6 +171,10 @@
           {
             "label": "Impressum",
             "href": "/impressum/"
+          },
+          {
+            "label": "DSGVO-AVV",
+            "href": "/avv/"
           }
         ]
       },
@@ -165,6 +184,14 @@
           {
             "label": "Demo buchen",
             "href": "/contact/"
+          },
+          {
+            "label": "kontakt@produktor.io",
+            "href": "mailto:kontakt@produktor.io"
+          },
+          {
+            "label": "+49 XXX XXXXXXX",
+            "href": "tel:+49XXXXXXXXX"
           },
           {
             "label": "Telegram @eSIider",

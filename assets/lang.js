@@ -1,6 +1,7 @@
 (function () {
   const SUPPORTED = new Set(["en", "de"]);
   const KEYS = window.pkLangKeys || [
+    "lang",
     "pk-lang",
     "i18nextLng",
     "pk-module-lang",
@@ -74,6 +75,9 @@
     if (bootPreferred) return bootPreferred();
     return fromQuery() || fromStorage() || fromHtml() || "en";
   }
+
+  // Keep getLanguage aligned with boot preference (incl. DACH auto-detect)
+  // until React/html lang settles.
 
   function getLanguage() {
     // After boot / switch: html[lang] + storage stay in sync.

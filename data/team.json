@@ -17,8 +17,8 @@
       "name": "Artem Maltschenko",
       "roleEn": "Dipl.-Ing. (FH) · Managing Director · Sovereign IT for Healthcare",
       "roleDe": "Dipl.-Ing. (FH) · Geschäftsführer · Souveräne IT für das Gesundheitswesen",
-      "url": "https://produktor.github.io/artem-maltschenko/",
-      "avatar": "https://produktor.github.io/artem-maltschenko/assets/img/avatar.jpg",
+      "url": "/artem-maltschenko/",
+      "avatar": "/artem-maltschenko/assets/img/avatar.jpg",
       "avatarScale": 1,
       "avatarObjectPosition": "center 8%",
       "avatarTransformOrigin": "center 0",
@@ -26,10 +26,10 @@
     },
     {
       "name": "Andriy Oblivantsev",
-      "roleEn": "Senior Software Engineer · Platform & Data",
-      "roleDe": "Senior Software Engineer · Plattform & Daten",
-      "url": "https://eslider.github.io",
-      "avatar": "https://eslider.github.io/assets/img/avatar.jpg"
+      "roleEn": "Co-Founder & CTO · Platform & Data",
+      "roleDe": "Mitgründer & CTO · Plattform & Daten",
+      "url": "/#contact",
+      "avatar": "/assets/team/andriy-oblivantsev.jpg"
     }
   ]
 }

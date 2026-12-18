@@ -58,3 +58,31 @@
   color: #f2c849;
   font-weight: 900;
 }
+
+.pk-imprint h1,
+.pk-imprint h2 {
+  margin: 0;
+}
+
+.pk-imprint__heading {
+  font-size: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .pk-imprint__heading {
+    font-size: 1.5rem;
+  }
+}
+
+.pk-imprint__p {
+  margin-bottom: 0;
+}
+
+.pk-imprint__list {
+  margin-bottom: 0;
+  padding-left: 0;
+}
+
+.pk-imprint__error {
+  color: #991b1b;
+}

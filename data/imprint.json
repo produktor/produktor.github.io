@@ -1,11 +1,29 @@
 {
   "legalName": "ProProdukt SL",
+  "legalNamePlaceholder": true,
   "tradeName": "produktor.io",
+  "email": "kontakt@produktor.io",
+  "emailPlaceholder": true,
+  "phoneDe": "+49 XXX XXXXXXX",
+  "phoneDePlaceholder": true,
+  "phoneHref": "tel:+49XXXXXXXXX",
   "telegram": "https://t.me/eSIider",
   "telegramHandle": "@eSIider",
   "whatsapp": "https://wa.me/34643861471",
   "whatsappLabel": "+34 643 86 14 71",
   "website": "https://produktor.io",
+  "avvUrl": "/avv/",
+  "correspondence": {
+    "lines": [
+      "YOUR STREET / PLACEHOLDER",
+      "XXXXX City, Germany"
+    ],
+    "placeholder": true
+  },
+  "registerCourt": "REGISTER COURT / PLACEHOLDER",
+  "registerNumber": "REGISTER NUMBER / PLACEHOLDER",
+  "vatId": "VAT / USt-IdNr. / PLACEHOLDER",
+  "registerPlaceholder": true,
   "team": [
     {
       "name": "Artem Maltschenko",
@@ -14,21 +32,23 @@
     },
     {
       "name": "Andriy Oblivantsev",
-      "roleEn": "Senior Software Engineer · Platform & Data",
-      "roleDe": "Senior Software Engineer · Plattform & Daten"
+      "roleEn": "Co-Founder & CTO · Platform & Data",
+      "roleDe": "Mitgründer & CTO · Plattform & Daten"
     }
   ],
   "en": {
     "pageTitle": "Imprint — produktor.io",
     "kicker": "Legal",
     "title": "Imprint",
-    "lead": "Statutory provider identification for the produktor.io website and related services.",
+    "lead": "Statutory provider identification for the produktor.io website and related services. Replace placeholder fields in data/imprint.json with confirmed legal details before production use.",
     "sections": {
       "provider": "Service provider",
       "contact": "Contact",
       "team": "Management & contacts",
       "register": "Commercial register",
-      "registerBody": "ProProdukt SL is a Spanish limited company (Sociedad Limitada). Commercial-register number, registered seat, and VAT ID are available on request via Telegram or WhatsApp below and will be published here once confirmed for this domain.",
+      "registerBody": "Replace registerCourt, registerNumber, and vatId in data/imprint.json with the confirmed commercial-register details for the legal entity operating this site.",
+      "avv": "Data processing agreement (AVV)",
+      "avvBody": "Where we process personal data on behalf of customers, we provide a DSGVO Art. 28 data processing agreement (AVV).",
       "dispute": "EU dispute resolution",
       "disputeBody": "The European Commission provides a platform for online dispute resolution (ODR):",
       "disputeNote": "We are neither obliged nor willing to participate in dispute-resolution proceedings before a consumer arbitration board.",
@@ -41,23 +61,31 @@
     "labels": {
       "legalName": "Legal name",
       "tradeName": "Brand / trade name",
+      "email": "Email",
+      "phone": "Phone",
       "telegram": "Telegram",
       "whatsapp": "WhatsApp",
       "web": "Website",
-      "address": "Correspondence address"
+      "address": "Correspondence address",
+      "registerCourt": "Register court",
+      "registerNumber": "Register number",
+      "vatId": "VAT ID",
+      "avv": "AVV / DPA"
     }
   },
   "de": {
     "pageTitle": "Impressum — produktor.io",
     "kicker": "Rechtliches",
     "title": "Impressum",
-    "lead": "Anbieterkennzeichnung gemäß § 5 DDG / LSSI-CE für die Website produktor.io und zugehörige Dienste.",
+    "lead": "Anbieterkennzeichnung gemäß § 5 DDG für die Website produktor.io und zugehörige Dienste. Platzhalterfelder in data/imprint.json vor dem Produktivbetrieb durch bestätigte Angaben ersetzen.",
     "sections": {
       "provider": "Anbieter",
       "contact": "Kontakt",
       "team": "Leitung & Ansprechpartner",
       "register": "Handelsregister",
-      "registerBody": "ProProdukt SL ist eine spanische Sociedad Limitada (SL). Handelsregisternummer, Sitz und USt-IdNr. sind auf Anfrage per Telegram oder WhatsApp erhältlich und werden hier veröffentlicht, sobald sie für diese Domain bestätigt sind.",
+      "registerBody": "Ersetzen Sie registerCourt, registerNumber und vatId in data/imprint.json durch die bestätigten Handelsregisterangaben der betreibenden Gesellschaft.",
+      "avv": "Auftragsverarbeitung (AVV)",
+      "avvBody": "Soweit wir personenbezogene Daten im Auftrag von Kunden verarbeiten, stellen wir eine Auftragsverarbeitungsvereinbarung nach Art. 28 DSGVO (AVV) bereit.",
       "dispute": "EU-Streitschlichtung",
       "disputeBody": "Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:",
       "disputeNote": "Wir sind nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.",
@@ -70,10 +98,16 @@
     "labels": {
       "legalName": "Firma",
       "tradeName": "Marke / Auftreten",
+      "email": "E-Mail",
+      "phone": "Telefon",
       "telegram": "Telegram",
       "whatsapp": "WhatsApp",
       "web": "Website",
-      "address": "Korrespondenzadresse"
+      "address": "Korrespondenzadresse",
+      "registerCourt": "Registergericht",
+      "registerNumber": "Registernummer",
+      "vatId": "USt-IdNr.",
+      "avv": "AVV"
     }
   }
 }

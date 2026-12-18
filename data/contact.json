@@ -1,0 +1,42 @@
+{
+  "email": "kontakt@produktor.io",
+  "emailPlaceholder": true,
+  "phoneDe": "+49 XXX XXXXXXX",
+  "phoneDePlaceholder": true,
+  "phoneHref": "tel:+49XXXXXXXXX",
+  "addressLines": [
+    "YOUR STREET / PLACEHOLDER",
+    "XXXXX City, Germany"
+  ],
+  "addressPlaceholder": true,
+  "telegram": "https://t.me/eSIider",
+  "telegramHandle": "@eSIider",
+  "whatsapp": "https://wa.me/34643861471",
+  "whatsappLabel": "+34 643 86 14 71",
+  "hoursEn": "Mon–Fri · 09:00–18:00 CET",
+  "hoursDe": "Mo–Fr · 09:00–18:00 CET",
+  "impressumUrl": "/impressum/",
+  "avvUrl": "/avv/",
+  "en": {
+    "emailLabel": "Email",
+    "phoneLabel": "Phone (DE)",
+    "addressLabel": "Address",
+    "hoursLabel": "Hours",
+    "telegramLabel": "Telegram",
+    "whatsappLabel": "WhatsApp",
+    "impressumLabel": "Imprint",
+    "avvLabel": "DSGVO AVV",
+    "placeholderNote": "Replace placeholder contact fields in data/contact.json"
+  },
+  "de": {
+    "emailLabel": "E-Mail",
+    "phoneLabel": "Telefon (DE)",
+    "addressLabel": "Adresse",
+    "hoursLabel": "Erreichbarkeit",
+    "telegramLabel": "Telegram",
+    "whatsappLabel": "WhatsApp",
+    "impressumLabel": "Impressum",
+    "avvLabel": "DSGVO-AVV",
+    "placeholderNote": "Platzhalter in data/contact.json durch reale Kontaktdaten ersetzen"
+  }
+}
