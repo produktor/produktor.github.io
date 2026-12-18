@@ -1,14 +1,13 @@
 {
   "email": "kontakt@produktor.io",
-  "emailPlaceholder": true,
-  "phoneDe": "+49 XXX XXXXXXX",
-  "phoneDePlaceholder": true,
-  "phoneHref": "tel:+49XXXXXXXXX",
+  "phoneDe": "+34 643 861 471",
+  "phoneHref": "tel:+34643861471",
   "addressLines": [
-    "YOUR STREET / PLACEHOLDER",
-    "XXXXX City, Germany"
+    "ProProdukt SL",
+    "Av. los Pesqueros 9, 30",
+    "ES-38390 Santa Úrsula",
+    "Santa Cruz de Tenerife, Spanien"
   ],
-  "addressPlaceholder": true,
   "telegram": "https://t.me/eSIider",
   "telegramHandle": "@eSIider",
   "whatsapp": "https://wa.me/34643861471",
@@ -16,27 +15,28 @@
   "hoursEn": "Mon–Fri · 09:00–18:00 CET",
   "hoursDe": "Mo–Fr · 09:00–18:00 CET",
   "impressumUrl": "/impressum/",
+  "privacyUrl": "/datenschutz/",
   "avvUrl": "/avv/",
   "en": {
     "emailLabel": "Email",
-    "phoneLabel": "Phone (DE)",
+    "phoneLabel": "Phone",
     "addressLabel": "Address",
     "hoursLabel": "Hours",
     "telegramLabel": "Telegram",
     "whatsappLabel": "WhatsApp",
     "impressumLabel": "Imprint",
-    "avvLabel": "DSGVO AVV",
-    "placeholderNote": "Replace placeholder contact fields in data/contact.json"
+    "privacyLabel": "Privacy",
+    "avvLabel": "DSGVO AVV"
   },
   "de": {
     "emailLabel": "E-Mail",
-    "phoneLabel": "Telefon (DE)",
+    "phoneLabel": "Telefon",
     "addressLabel": "Adresse",
     "hoursLabel": "Erreichbarkeit",
     "telegramLabel": "Telegram",
     "whatsappLabel": "WhatsApp",
     "impressumLabel": "Impressum",
-    "avvLabel": "DSGVO-AVV",
-    "placeholderNote": "Platzhalter in data/contact.json durch reale Kontaktdaten ersetzen"
+    "privacyLabel": "Datenschutz",
+    "avvLabel": "DSGVO-AVV"
   }
 }

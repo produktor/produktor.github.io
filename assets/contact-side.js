@@ -59,6 +59,7 @@
         </div>
         <div class="flex flex-wrap gap-4">
           <a class="font-black uppercase text-[11px] tracking-[0.12em] text-[#143a6f] underline underline-offset-2" href="${escapeHtml(data.impressumUrl || "/impressum/")}">${escapeHtml(labels.impressumLabel)}</a>
+          <a class="font-black uppercase text-[11px] tracking-[0.12em] text-[#143a6f] underline underline-offset-2" href="${escapeHtml(data.privacyUrl || "/datenschutz/")}">${escapeHtml(labels.privacyLabel || "Privacy")}</a>
           <a class="font-black uppercase text-[11px] tracking-[0.12em] text-[#143a6f] underline underline-offset-2" href="${escapeHtml(data.avvUrl || "/avv/")}">${escapeHtml(labels.avvLabel)}</a>
         </div>
       </div>`;

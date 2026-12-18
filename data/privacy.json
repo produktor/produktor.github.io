@@ -1,0 +1,75 @@
+{
+  "email": "kontakt@produktor.io",
+  "phone": "+34 643 861 471",
+  "demoUrl": "/#contact",
+  "en": {
+    "pageTitle": "Privacy policy — produktor.io",
+    "kicker": "DSGVO · Privacy",
+    "title": "Privacy policy",
+    "lead": "This policy explains which personal data is processed when you visit produktor.io or contact us.",
+    "sections": [
+      {
+        "title": "Controller",
+        "body": "ProProdukt SL, Av. los Pesqueros 9, 30, ES-38390 Santa Úrsula, Santa Cruz de Tenerife, Spain. Email: kontakt@produktor.io, Phone: +34 643 861 471."
+      },
+      {
+        "title": "Hosting and server logs",
+        "body": "This website is hosted via GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). When you open a page, GitHub processes technical connection data such as your IP address, time, requested URL, browser type and operating system in server logs. Processing is based on Art. 6 (1) (f) GDPR (secure and reliable operation). A transfer to the USA may occur; GitHub states that it relies on appropriate safeguards. See GitHub's privacy statement: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+      },
+      {
+        "title": "Requests by form or email",
+        "body": "If you send us a request via the contact form or email, we process the details you provide (name, company, email, phone if given, topic and message) to answer your request and prepare a contract. Legal basis: Art. 6 (1) (b) and (f) GDPR. The form is transmitted to our own contact endpoint and forwarded by email; there is no transfer to third parties for advertising. We delete the request once it is resolved and no statutory retention obligations apply."
+      },
+      {
+        "title": "Cookies, local storage and analytics",
+        "body": "We do not set tracking cookies and do not use third-party analytics on this website. Your browser may store your chosen language in local storage so the site remembers it; this is technically necessary for the language selection you requested (Art. 6 (1) (f) GDPR, § 25 (2) TDDDG)."
+      },
+      {
+        "title": "External links",
+        "body": "The site links to external services such as Telegram, WhatsApp and GitHub. When you follow such a link, the respective provider processes data under its own responsibility. Please see the provider's privacy policy before using it."
+      },
+      {
+        "title": "Your rights",
+        "body": "You have the right to access (Art. 15 GDPR), rectification (Art. 16 GDPR), erasure (Art. 17 GDPR), restriction (Art. 18 GDPR), data portability (Art. 20 GDPR) and objection (Art. 21 GDPR). You may withdraw consent at any time with effect for the future. You also have the right to lodge a complaint with a supervisory authority; for ProProdukt SL this is the Spanish Agencia Española de Protección de Datos (AEPD), or the authority at your place of residence."
+      }
+    ],
+    "ctaDemo": "Contact us",
+    "ctaEmail": "Email kontakt@produktor.io",
+    "back": "Back to home"
+  },
+  "de": {
+    "pageTitle": "Datenschutzerklärung — produktor.io",
+    "kicker": "DSGVO · Datenschutz",
+    "title": "Datenschutzerklärung",
+    "lead": "Diese Erklärung beschreibt, welche personenbezogenen Daten beim Besuch von produktor.io und bei einer Kontaktaufnahme verarbeitet werden.",
+    "sections": [
+      {
+        "title": "Verantwortlicher",
+        "body": "ProProdukt SL, Av. los Pesqueros 9, 30, ES-38390 Santa Úrsula, Santa Cruz de Tenerife, Spanien. E-Mail: kontakt@produktor.io, Telefon: +34 643 861 471."
+      },
+      {
+        "title": "Hosting und Server-Logs",
+        "body": "Diese Website wird über GitHub Pages bereitgestellt (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Beim Aufruf einer Seite verarbeitet GitHub technische Verbindungsdaten wie IP-Adresse, Zeitpunkt, aufgerufene Adresse, Browsertyp und Betriebssystem in Server-Logs. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (sicherer und zuverlässiger Betrieb). Eine Übermittlung in die USA ist möglich; GitHub nennt dafür geeignete Garantien. Datenschutzhinweise von GitHub: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+      },
+      {
+        "title": "Anfragen über Formular oder E-Mail",
+        "body": "Wenn Sie uns über das Kontaktformular oder per E-Mail kontaktieren, verarbeiten wir die von Ihnen angegebenen Daten (Name, Unternehmen, E-Mail, ggf. Telefon, Thema und Nachricht), um Ihre Anfrage zu beantworten und einen Vertrag vorzubereiten. Rechtsgrundlage: Art. 6 Abs. 1 lit. b und lit. f DSGVO. Das Formular wird an unseren eigenen Kontakt-Endpunkt übermittelt und per E-Mail weitergeleitet; eine Weitergabe an Dritte zu Werbezwecken findet nicht statt. Wir löschen die Anfrage, sobald sie erledigt ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen."
+      },
+      {
+        "title": "Cookies, lokaler Speicher und Statistik",
+        "body": "Wir setzen keine Tracking-Cookies ein und verwenden auf dieser Website keine Statistikdienste Dritter. Ihr Browser kann die gewählte Sprache im lokalen Speicher ablegen, damit die Website diese Einstellung behält; dies ist für die von Ihnen gewünschte Sprachwahl technisch erforderlich (Art. 6 Abs. 1 lit. f DSGVO, § 25 Abs. 2 TDDDG)."
+      },
+      {
+        "title": "Externe Links",
+        "body": "Die Website verlinkt auf externe Dienste wie Telegram, WhatsApp und GitHub. Beim Folgen eines solchen Links verarbeitet der jeweilige Anbieter Daten in eigener Verantwortung. Bitte beachten Sie dessen Datenschutzhinweise."
+      },
+      {
+        "title": "Ihre Rechte",
+        "body": "Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO) und Widerspruch (Art. 21 DSGVO). Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen. Sie können sich bei einer Aufsichtsbehörde beschweren; für ProProdukt SL ist dies die Agencia Española de Protección de Datos (AEPD) in Spanien, alternativ die Behörde Ihres Wohnsitzes."
+      }
+    ],
+    "ctaDemo": "Kontakt aufnehmen",
+    "ctaEmail": "E-Mail an kontakt@produktor.io",
+    "back": "Zur Startseite"
+  }
+}

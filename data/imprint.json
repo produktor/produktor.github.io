@@ -1,52 +1,50 @@
 {
   "legalName": "ProProdukt SL",
-  "legalNamePlaceholder": true,
   "tradeName": "produktor.io",
   "email": "kontakt@produktor.io",
-  "emailPlaceholder": true,
-  "phoneDe": "+49 XXX XXXXXXX",
-  "phoneDePlaceholder": true,
-  "phoneHref": "tel:+49XXXXXXXXX",
+  "phoneDe": "+34 643 861 471",
+  "phoneHref": "tel:+34643861471",
   "telegram": "https://t.me/eSIider",
   "telegramHandle": "@eSIider",
   "whatsapp": "https://wa.me/34643861471",
   "whatsappLabel": "+34 643 86 14 71",
   "website": "https://produktor.io",
   "avvUrl": "/avv/",
+  "privacyUrl": "/datenschutz/",
   "correspondence": {
     "lines": [
-      "YOUR STREET / PLACEHOLDER",
-      "XXXXX City, Germany"
-    ],
-    "placeholder": true
+      "Av. los Pesqueros 9, 30",
+      "ES-38390 Santa Úrsula",
+      "Santa Cruz de Tenerife",
+      "Spanien"
+    ]
   },
-  "registerCourt": "REGISTER COURT / PLACEHOLDER",
-  "registerNumber": "REGISTER NUMBER / PLACEHOLDER",
-  "vatId": "VAT / USt-IdNr. / PLACEHOLDER",
-  "registerPlaceholder": true,
+  "registerCourt": "Registro Mercantil Central",
+  "registerNumber": "Handelsnamen-Reservierung Nr. 24140277",
+  "vatId": "CIF/NIF Y8746730M",
   "team": [
     {
       "name": "Artem Maltschenko",
-      "roleEn": "Dipl.-Ing. (FH) · Managing Director · Sovereign IT for Healthcare",
-      "roleDe": "Dipl.-Ing. (FH) · Geschäftsführer · Souveräne IT für das Gesundheitswesen"
+      "roleEn": "Partner · Sovereign IT for Healthcare",
+      "roleDe": "Partner · Souveräne IT für das Gesundheitswesen"
     },
     {
       "name": "Andriy Oblivantsev",
-      "roleEn": "Co-Founder & CTO · Platform & Data",
-      "roleDe": "Mitgründer & CTO · Plattform & Daten"
+      "roleEn": "CTO · Platform & Data",
+      "roleDe": "CTO · Plattform & Daten"
     }
   ],
   "en": {
     "pageTitle": "Imprint — produktor.io",
     "kicker": "Legal",
     "title": "Imprint",
-    "lead": "Statutory provider identification for the produktor.io website and related services. Replace placeholder fields in data/imprint.json with confirmed legal details before production use.",
+    "lead": "Statutory provider identification for the produktor.io website and related services.",
     "sections": {
       "provider": "Service provider",
       "contact": "Contact",
       "team": "Management & contacts",
       "register": "Commercial register",
-      "registerBody": "Replace registerCourt, registerNumber, and vatId in data/imprint.json with the confirmed commercial-register details for the legal entity operating this site.",
+      "registerBody": "Legal entity: ProProdukt SL, Spain. Commercial name reservation and tax identification number as stated above. A German VAT identification number is not available; the Spanish CIF/NIF applies.",
       "avv": "Data processing agreement (AVV)",
       "avvBody": "Where we process personal data on behalf of customers, we provide a DSGVO Art. 28 data processing agreement (AVV).",
       "dispute": "EU dispute resolution",
@@ -66,10 +64,11 @@
       "telegram": "Telegram",
       "whatsapp": "WhatsApp",
       "web": "Website",
-      "address": "Correspondence address",
+      "address": "Address",
       "registerCourt": "Register court",
       "registerNumber": "Register number",
       "vatId": "VAT ID",
+      "privacy": "Privacy",
       "avv": "AVV / DPA"
     }
   },
@@ -77,13 +76,13 @@
     "pageTitle": "Impressum — produktor.io",
     "kicker": "Rechtliches",
     "title": "Impressum",
-    "lead": "Anbieterkennzeichnung gemäß § 5 DDG für die Website produktor.io und zugehörige Dienste. Platzhalterfelder in data/imprint.json vor dem Produktivbetrieb durch bestätigte Angaben ersetzen.",
+    "lead": "Anbieterkennzeichnung gemäß § 5 DDG für die Website produktor.io und zugehörige Dienste.",
     "sections": {
       "provider": "Anbieter",
       "contact": "Kontakt",
       "team": "Leitung & Ansprechpartner",
       "register": "Handelsregister",
-      "registerBody": "Ersetzen Sie registerCourt, registerNumber und vatId in data/imprint.json durch die bestätigten Handelsregisterangaben der betreibenden Gesellschaft.",
+      "registerBody": "Rechtsträger: ProProdukt SL, Spanien. Handelsnamen-Reservierung und Steuerliche Identifikationsnummer wie oben angegeben. Eine deutsche Umsatzsteuer-Identifikationsnummer liegt nicht vor; es gilt die spanische CIF/NIF.",
       "avv": "Auftragsverarbeitung (AVV)",
       "avvBody": "Soweit wir personenbezogene Daten im Auftrag von Kunden verarbeiten, stellen wir eine Auftragsverarbeitungsvereinbarung nach Art. 28 DSGVO (AVV) bereit.",
       "dispute": "EU-Streitschlichtung",
@@ -103,10 +102,11 @@
       "telegram": "Telegram",
       "whatsapp": "WhatsApp",
       "web": "Website",
-      "address": "Korrespondenzadresse",
+      "address": "Anschrift",
       "registerCourt": "Registergericht",
       "registerNumber": "Registernummer",
       "vatId": "USt-IdNr.",
+      "privacy": "Datenschutz",
       "avv": "AVV"
     }
   }

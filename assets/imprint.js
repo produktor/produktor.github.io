@@ -80,6 +80,7 @@
       .join("");
 
     const avvUrl = data.avvUrl || "/avv/";
+    const privacyUrl = data.privacyUrl || "/datenschutz/";
 
     ROOT.innerHTML = `
       <div class="inline-flex items-center gap-3 mb-6">
@@ -129,7 +130,7 @@
         <section>
           <h2 class="pk-imprint__heading font-black uppercase tracking-tight text-xl">${escapeHtml(s.avv)}</h2>
           <p class="mt-4 mb-3 text-[15px] leading-relaxed text-[#0a0a0a]/85">${escapeHtml(s.avvBody)}</p>
-          <p class="pk-imprint__p"><a href="${escapeHtml(avvUrl)}">${escapeHtml(labels.avv)}</a></p>
+          <p class="pk-imprint__p"><a href="${escapeHtml(avvUrl)}">${escapeHtml(labels.avv)}</a> · <a href="${escapeHtml(privacyUrl)}">${escapeHtml(labels.privacy || "Privacy")}</a></p>
         </section>
 
         <section>
