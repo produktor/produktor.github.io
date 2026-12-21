@@ -39,19 +39,19 @@
       "diagram": "/assets/diagrams/ai.svg",
       "nameEn": "Stack AI",
       "nameDe": "Stack AI",
-      "tagEn": "Company Brain · evidence-first · MCP",
-      "tagDe": "Company Brain · belegbasiert · MCP",
-      "descriptionEn": "Evidence-first Company Brain on your stack. Every claim is linked to its primary sources and marked confirmed or unconfirmed — the agent answers from verified records and never guesses. Local Qwen + PicoClaw reach the graph via MCP (active pilot rollout).",
-      "descriptionDe": "Belegbasiertes Company Brain auf Ihrem Stack. Jede Aussage ist mit Primärquellen verknüpft und als bestätigt oder unbestätigt markiert — der Agent antwortet aus geprüften Fakten und rät nicht. Lokales Qwen + PicoClaw greifen per MCP zu (aktiver Pilotbetrieb).",
+      "tagEn": "Company Brain · arc-engine · MCP",
+      "tagDe": "Company Brain · arc-engine · MCP",
+      "descriptionEn": "Evidence-first Company Brain on your stack. Every claim is linked to its primary sources and marked confirmed or unconfirmed — the agent answers from verified records and never guesses. Local Qwen runs on Intel Arc B580 with arc-engine; xe-serve can expose the same cards as an OpenAI-compatible endpoint.",
+      "descriptionDe": "Belegbasiertes Company Brain auf Ihrem Stack. Jede Aussage ist mit Primärquellen verknüpft und als bestätigt oder unbestätigt markiert — der Agent antwortet aus geprüften Fakten und rät nicht. Lokales Qwen läuft mit arc-engine auf Intel Arc B580; xe-serve kann dieselben Karten als OpenAI-kompatiblen Endpoint bereitstellen.",
       "bulletsEn": [
         "Verified vs unconfirmed facts with direct source links",
         "MCP tool bus (search → get → audit) for Element and internal apps",
-        "Local inference path (Qwen + PicoClaw) inside your own perimeter"
+        "Local Arc B580 inference (arc-engine) inside your own perimeter"
       ],
       "bulletsDe": [
         "Bestätigte vs. unbestätigte Fakten mit direkten Quellenlinks",
         "MCP-Schnittstelle (search → get → audit) für Element und interne Tools",
-        "Lokaler Inferenz-Pfad (Qwen + PicoClaw) innerhalb Ihres Perimeters"
+        "Lokale Arc-B580-Inferenz (arc-engine) innerhalb Ihres Perimeters"
       ],
       "liveDemoUrl": "https://ai.produktor.io/"
     },

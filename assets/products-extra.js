@@ -307,8 +307,8 @@
     try {
       const [section, extraRes, coreRes] = await Promise.all([
         waitFor("#products"),
-        fetch("data/products-extra.json"),
-        fetch("data/stack-core.json"),
+        fetch("data/products-extra.json", { cache: "no-store" }),
+        fetch("data/stack-core.json", { cache: "no-store" }),
       ]);
       if (!extraRes.ok) throw new Error(`products-extra.json ${extraRes.status}`);
       const extra = await extraRes.json();

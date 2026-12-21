@@ -611,58 +611,58 @@
       ],
       "en": {
         "name": "Stack AI",
-        "tag": "Company Brain · evidence-first · on-premise",
+        "tag": "Company Brain · arc-engine · on-premise",
         "titleHighlight": "Company Brain",
-        "titleRest": "on your stack.",
-        "lead": "The whole team speaks in Element and gets facts from the Company Brain. Meets and calls are transcribed: facts into the brain, the dialog filed as an OnlyOffice document. The agent answers from verified facts, it does not guess.",
+        "titleRest": "and local Arc inference.",
+        "lead": "The whole team speaks in Element and gets facts from the Company Brain. Local Qwen models run on Intel Arc B580 with arc-engine — documents and weights stay on hardware you own. The agent answers from verified facts, it does not guess.",
         "replaces": [
           "Cloud RAG chatbots",
           "Enterprise search that cannot say “unconfirmed”",
           "Managed inference SaaS as the system of record"
         ],
-        "overview": "Stack AI is the Company Brain layer of the suite, not a chatbot over PDFs. OnlyOffice is the relationship skeleton; Matrix is the live conversation layer. Claims are confirmed only with independent evidence; everything else is marked unconfirmed. A thin tool-calling agent — local Qwen + PicoClaw, currently in debug — calls search → get → audit over MCP. Inference stays on-prem. We do not claim an air-gapped production install at a partner.",
+        "overview": "Stack AI is two layers, not a chatbot over PDFs. 2dph is the evidence-first Company Brain: a fact needs two independent sources, otherwise it is marked unconfirmed. arc-engine is native inference for Intel Arc B580 — one C++/SYCL binary that loads GGUF or XeBit weights and does not wrap llama.cpp. The agent still calls the brain over MCP (search → get → audit). xe-serve can front Arc Xe2 cards as an OpenAI-compatible HTTP/SSE server. Inference and documents stay on-prem. We do not claim an air-gapped production install at a partner, and we do not claim 1M-token context.",
         "features": [
-          "Evidence-first graph: confirmed vs unconfirmed, with source links",
+          "2dph evidence gate: confirmed vs unconfirmed, with source links",
+          "Deduction search: facts first, supporting notes second, web as the independent second source",
           "OnlyOffice CRM + docs as the relationship skeleton",
           "Matrix / Element: the whole team asks the agent and gets facts back",
           "Meets/calls: STT → facts in the brain, dialog filed as an OnlyOffice document",
-          "Continuous ingest from mail, chat, documents (the other direction — not collect-only)",
-          "Thin tool-calling agent — local Qwen + PicoClaw (in debug), no giant in-model corpus",
+          "arc-engine on Intel Arc B580: AOT Battlemage kernels, GGUF and XeBit, no llama.cpp wrap",
+          "Production profile: two B580s, Qwen4-35B, 262K context; 512K stays an experimental opt-in",
+          "xe-serve: OpenAI-compatible HTTP/SSE for Arc Xe2 (B580 and sibling Battlemage cards)",
           "MCP / HTTP so other internal tools query the same verified layer (search → get → audit)",
-          "On-prem by design; data stays inside the perimeter",
-          "Local inference on your hardware — not a hosted-cost compromise pitched as the product"
+          "On-prem by design; data and model weights stay inside the perimeter"
         ],
         "useCases": [
           "Regulated teams that cannot send company knowledge to a cloud LLM",
           "Operators asking who / with whom / when / what — with evidence",
-          "Agents that must refuse to invent facts when sources disagree"
+          "Agents that must refuse to invent facts when sources disagree",
+          "Sites that want Qwen4 on local Arc GPUs instead of a hosted inference bill"
         ],
         "deploy": [
-          "Stand up beside Stack CRM and Stack Chat on the same IdP",
+          "Stand up 2dph beside Stack CRM and Stack Chat on the same IdP",
           "Point the agent at the brain MCP (search → get → audit)",
-          "Run local Qwen + PicoClaw on-prem (currently in debug) — do not pitch hosted inference as the product",
-          "Do not treat the model weights as the Source of Truth"
+          "Run arc-engine on 2× Arc B580 for the Qwen4 production profile (262K, q8_0)",
+          "Use xe-serve when an internal app needs an OpenAI-compatible local endpoint",
+          "Do not treat the model weights as the Source of Truth",
+          "Do not pitch 1M context or air-gapped partner production as shipped"
         ],
         "refs": [
           {
-            "label": "2dph — evidence-first Company Brain (current)",
+            "label": "2dph — evidence-first Company Brain",
             "href": "https://github.com/eSlider/2dph"
           },
           {
-            "label": "PicoClaw — agent gateway (search → get → audit over MCP)",
-            "href": "https://github.com/sipeed/picoclaw"
+            "label": "arc-engine — native Intel Arc B580 inference",
+            "href": "https://github.com/eSlider/arc-engine"
           },
           {
-            "label": "go-second-brain — Neo4j + Qdrant GraphRAG predecessor",
-            "href": "https://github.com/eSlider/go-second-brain"
+            "label": "xe-serve — OpenAI HTTP/SSE for Intel Arc Xe2",
+            "href": "https://github.com/eSlider/xe-serve"
           },
           {
             "label": "ai-fabric — agent delivery on Gitea",
             "href": "https://github.com/eSlider/ai-fabric"
-          },
-          {
-            "label": "Post — go-second-brain",
-            "href": "https://eslider.github.io/posts/go-second-brain-knowledge-graph-rag/"
           },
           {
             "label": "Post — produktor self-hosted stack",
@@ -672,58 +672,58 @@
       },
       "de": {
         "name": "Stack AI",
-        "tag": "Company Brain · evidence-first · On-Premise",
+        "tag": "Company Brain · arc-engine · On-Premise",
         "titleHighlight": "Company Brain",
-        "titleRest": "auf Ihrem Stack.",
-        "lead": "Das ganze Team spricht in Element und holt Fakten aus dem Company Brain. Meets und Calls werden transkribiert: Fakten in den Brain, der Dialog als OnlyOffice-Dokument. Der Agent antwortet aus geprüften Fakten, er rät nicht.",
+        "titleRest": "und lokale Arc-Inferenz.",
+        "lead": "Das ganze Team spricht in Element und holt Fakten aus dem Company Brain. Lokale Qwen-Modelle laufen mit arc-engine auf Intel Arc B580 — Dokumente und Gewichte bleiben auf Ihrer Hardware. Der Agent antwortet aus geprüften Fakten, er rät nicht.",
         "replaces": [
           "Cloud-RAG-Chatbots",
           "Enterprise-Suche, die nicht „unbestätigt“ sagen kann",
           "Managed-Inference-SaaS als System of Record"
         ],
-        "overview": "Stack AI ist die Company-Brain-Schicht der Suite, kein Chatbot über PDFs. OnlyOffice ist das Beziehungsskelett; Matrix die lebende Gesprächsebene. Behauptungen gelten nur mit unabhängigen Belegen; sonst unconfirmed. Ein dünner Tool-Calling-Agent — lokales Qwen + PicoClaw, derzeit in Debug — ruft search → get → audit über MCP. Inferenz bleibt on-prem. Kein Air-Gap-Produktivbetrieb beim Partner als Anspruch.",
+        "overview": "Stack AI hat zwei Schichten, kein Chatbot über PDFs. 2dph ist das belegbasierte Company Brain: ein Fakt braucht zwei unabhängige Quellen, sonst gilt er als unconfirmed. arc-engine ist native Inferenz für Intel Arc B580 — ein C++/SYCL-Binary, das GGUF- oder XeBit-Gewichte lädt und llama.cpp nicht umhüllt. Der Agent ruft den Brain weiter über MCP (search → get → audit). xe-serve kann Arc-Xe2-Karten als OpenAI-kompatiblen HTTP/SSE-Server bereitstellen. Inferenz und Dokumente bleiben on-prem. Kein Air-Gap-Produktivbetrieb beim Partner und kein 1M-Token-Kontext als Anspruch.",
         "features": [
-          "Evidence-first Graph: confirmed vs unconfirmed, mit Quellen",
+          "2dph-Beleggate: confirmed vs unconfirmed, mit Quellenlinks",
+          "Deduktionssuche: zuerst Fakten, dann Notizen, Web als unabhängige zweite Quelle",
           "OnlyOffice CRM + Docs als Beziehungsskelett",
           "Matrix / Element: das ganze Team fragt den Agent und holt Fakten",
           "Meets/Calls: STT → Fakten in den Brain, Dialog als OnlyOffice-Dokument",
-          "Kontinuierlicher Ingest aus Mail, Chat, Dokumenten (die andere Richtung — nicht nur Sammeln)",
-          "Dünner Tool-Calling-Agent — lokales Qwen + PicoClaw (in Debug), kein riesiges Modell-Corpus",
+          "arc-engine auf Intel Arc B580: AOT-Battlemage-Kernel, GGUF und XeBit, ohne llama.cpp-Hülle",
+          "Produktivprofil: zwei B580, Qwen4-35B, 262K Kontext; 512K bleibt experimentelles Opt-in",
+          "xe-serve: OpenAI-kompatibles HTTP/SSE für Arc Xe2 (B580 und verwandte Battlemage-Karten)",
           "MCP / HTTP, damit interne Tools dieselbe geprüfte Schicht nutzen (search → get → audit)",
-          "On-Prem by design; Daten bleiben im Perimeter",
-          "Lokale Inferenz auf Ihrer Hardware — hosted inference ist kein Produkt-Pitch"
+          "On-Prem by design; Daten und Modellgewichte bleiben im Perimeter"
         ],
         "useCases": [
           "Regulierte Teams, die Firmenwissen nicht an eine Cloud-LLM geben dürfen",
           "Ops-Fragen wer / mit wem / wann / was — mit Beleg",
-          "Agenten, die nichts erfinden dürfen, wenn Quellen widersprechen"
+          "Agenten, die nichts erfinden dürfen, wenn Quellen widersprechen",
+          "Standorte, die Qwen4 auf lokalen Arc-GPUs statt auf einer Hosted-Inference-Rechnung wollen"
         ],
         "deploy": [
-          "Neben Stack CRM und Stack Chat mit derselben IdP aufsetzen",
+          "2dph neben Stack CRM und Stack Chat mit derselben IdP aufsetzen",
           "Agent auf Brain-MCP zeigen (search → get → audit)",
-          "Lokales Qwen + PicoClaw on-prem (derzeit in Debug) — hosted inference nicht als Produkt pitchen",
-          "Modellgewichte nicht als Source of Truth behandeln"
+          "arc-engine auf 2× Arc B580 für das Qwen4-Produktivprofil (262K, q8_0) betreiben",
+          "xe-serve nutzen, wenn eine interne App einen OpenAI-kompatiblen lokalen Endpoint braucht",
+          "Modellgewichte nicht als Source of Truth behandeln",
+          "1M-Kontext oder Air-Gap-Produktivbetrieb beim Partner nicht als geliefert pitchen"
         ],
         "refs": [
           {
-            "label": "2dph — evidence-first Company Brain (aktuell)",
+            "label": "2dph — belegbasiertes Company Brain",
             "href": "https://github.com/eSlider/2dph"
           },
           {
-            "label": "PicoClaw — Agent-Gateway (search → get → audit über MCP)",
-            "href": "https://github.com/sipeed/picoclaw"
+            "label": "arc-engine — native Intel-Arc-B580-Inferenz",
+            "href": "https://github.com/eSlider/arc-engine"
           },
           {
-            "label": "go-second-brain — Neo4j + Qdrant GraphRAG-Vorgänger",
-            "href": "https://github.com/eSlider/go-second-brain"
+            "label": "xe-serve — OpenAI HTTP/SSE für Intel Arc Xe2",
+            "href": "https://github.com/eSlider/xe-serve"
           },
           {
             "label": "ai-fabric — Agent Delivery auf Gitea",
             "href": "https://github.com/eSlider/ai-fabric"
-          },
-          {
-            "label": "Post — go-second-brain",
-            "href": "https://eslider.github.io/posts/go-second-brain-knowledge-graph-rag/"
           },
           {
             "label": "Post — produktor Self-Hosted-Stack",
