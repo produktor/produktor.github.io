@@ -1,0 +1,98 @@
+{
+  "homeSlugs": [
+    "crm",
+    "chat",
+    "meet",
+    "ai",
+    "geo",
+    "ui",
+    "service"
+  ],
+  "rack": [
+    {
+      "slug": "crm",
+      "code": "01",
+      "href": "#module-crm",
+      "title": "Stack CRM",
+      "host": "office.produktor.io",
+      "bg": "bg-[#f2c849]",
+      "icon": "crm"
+    },
+    {
+      "slug": "chat",
+      "code": "02",
+      "href": "#module-chat",
+      "title": "Stack Chat",
+      "host": "chat.produktor.io",
+      "bg": "bg-[#b6cdec]",
+      "icon": "chat"
+    },
+    {
+      "slug": "meet",
+      "code": "03",
+      "href": "#module-meet",
+      "title": "Stack Meet",
+      "host": "jitsi.produktor.io",
+      "bg": "bg-[#143a6f] text-[#faf5ea]",
+      "icon": "meet"
+    },
+    {
+      "slug": "ai",
+      "code": "04",
+      "href": "#module-ai",
+      "title": "Stack AI",
+      "host": "ai.produktor.io",
+      "bg": "bg-[#b6cdec] text-[#0a0a0a]",
+      "icon": "ai"
+    },
+    {
+      "slug": "geo",
+      "code": "05",
+      "href": "#module-geo",
+      "title": "Stack Geo",
+      "host": "produktor.io/ui",
+      "bg": "bg-[#143a6f] text-[#faf5ea]",
+      "icon": "geo"
+    },
+    {
+      "slug": "ui",
+      "code": "06",
+      "href": "#module-ui",
+      "title": "Stack UI",
+      "host": "produktor.io/ui",
+      "bg": "bg-[#efe6cf] text-[#0a0a0a]",
+      "icon": "ui"
+    },
+    {
+      "slug": "service",
+      "code": "00",
+      "href": "#module-platform",
+      "title": "Stack Platform",
+      "host": "git.produktor.io",
+      "bg": "bg-[#faf5ea] text-[#0a0a0a]",
+      "icon": "service"
+    }
+  ],
+  "contact": {
+    "en": [
+      "Full suite",
+      "Stack CRM",
+      "Stack Chat",
+      "Stack Meet",
+      "Stack AI",
+      "Stack Geo",
+      "Stack UI",
+      "Stack Platform"
+    ],
+    "de": [
+      "Volle Suite",
+      "Stack CRM",
+      "Stack Chat",
+      "Stack Meet",
+      "Stack AI",
+      "Stack Geo",
+      "Stack UI",
+      "Stack Platform"
+    ]
+  }
+}

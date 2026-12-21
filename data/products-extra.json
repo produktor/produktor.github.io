@@ -4,8 +4,6 @@
     "code": "00",
     "slug": "service",
     "diagram": "/assets/diagrams/platform.svg",
-    "badgeEn": "FOUNDATION · UNDER THE HOOD",
-    "badgeDe": "FUNDAMENT · UNTER DER HAUBE",
     "nameEn": "Stack Platform",
     "nameDe": "Stack Platform",
     "tagEn": "Edge · identity · forge · observing · legacy VMs",
@@ -106,16 +104,22 @@
   ],
   "footerLinks": {
     "modulesEn": [
-      "Stack Platform",
+      "Stack CRM",
+      "Stack Chat",
+      "Stack Meet",
       "Stack AI",
       "Stack Geo",
-      "Stack UI"
+      "Stack UI",
+      "Stack Platform"
     ],
     "modulesDe": [
-      "Stack Platform",
+      "Stack CRM",
+      "Stack Chat",
+      "Stack Meet",
       "Stack AI",
       "Stack Geo",
-      "Stack UI"
+      "Stack UI",
+      "Stack Platform"
     ]
   }
 }

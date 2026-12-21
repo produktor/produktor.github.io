@@ -27,16 +27,23 @@
       "refs": "Repos & Weiterlesen"
     }
   },
+  "homeSlugs": [
+    "crm",
+    "chat",
+    "meet",
+    "ai",
+    "geo",
+    "ui",
+    "service"
+  ],
   "modules": [
     {
       "slug": "crm",
       "code": "01",
       "accent": "bg-[#f2c849] text-[#0a0a0a]",
       "icon": "crm",
+      "diagram": "/assets/diagrams/crm.svg",
       "liveDemoUrl": "https://office.produktor.io/sh/Zn4fTxkXJQ",
-      "footerLabels": [
-        "Stack CRM"
-      ],
       "en": {
         "name": "Stack CRM",
         "tag": "OnlyOffice Workspace · CRM · documents · data plane",
@@ -145,10 +152,8 @@
       "code": "02",
       "accent": "bg-[#b6cdec] text-[#0a0a0a]",
       "icon": "chat",
+      "diagram": "/assets/diagrams/chat.svg",
       "liveDemoUrl": "https://chat.produktor.io",
-      "footerLabels": [
-        "Stack Chat"
-      ],
       "en": {
         "name": "Stack Chat",
         "tag": "Matrix · Element · E2E · on-premise",
@@ -263,10 +268,8 @@
       "code": "03",
       "accent": "bg-[#143a6f] text-[#faf5ea]",
       "icon": "meet",
+      "diagram": "/assets/diagrams/meet.svg",
       "liveDemoUrl": "https://jitsi.produktor.io/call-eslider",
-      "footerLabels": [
-        "Stack Meet"
-      ],
       "en": {
         "name": "Stack Meet",
         "tag": "Video · STT · OnlyOffice",
@@ -357,10 +360,8 @@
       "code": "04",
       "accent": "bg-[#b6cdec] text-[#0a0a0a]",
       "icon": "ai",
+      "diagram": "/assets/diagrams/ai.svg",
       "liveDemoUrl": "https://ai.produktor.io/",
-      "footerLabels": [
-        "Stack AI"
-      ],
       "en": {
         "name": "Stack AI",
         "tag": "Company Brain · arc-engine · on-premise",
@@ -489,10 +490,8 @@
       "code": "05",
       "accent": "bg-[#143a6f] text-[#faf5ea]",
       "icon": "geo",
+      "diagram": "/assets/diagrams/geo.svg",
       "liveDemoUrl": "https://produktor.io/ui/#",
-      "footerLabels": [
-        "Stack Geo"
-      ],
       "en": {
         "name": "Stack Geo",
         "tag": "GIS · search · routing · on-premise",
@@ -601,10 +600,8 @@
       "code": "06",
       "accent": "bg-[#efe6cf] text-[#0a0a0a]",
       "icon": "ui",
+      "diagram": "/assets/diagrams/ui.svg",
       "liveDemoUrl": "https://produktor.io/ui/#",
-      "footerLabels": [
-        "Stack UI"
-      ],
       "en": {
         "name": "Stack UI",
         "tag": "Map & ops shell · on-premise",
@@ -701,10 +698,8 @@
       "code": "00",
       "accent": "bg-[#efe6cf] text-[#0a0a0a]",
       "icon": "service",
+      "diagram": "/assets/diagrams/platform.svg",
       "liveDemoUrl": "https://git.produktor.io/",
-      "footerLabels": [
-        "Stack Platform"
-      ],
       "en": {
         "name": "Stack Platform",
         "tag": "Forge · observe · edge · on-premise",
@@ -837,11 +832,8 @@
       "code": "",
       "accent": "bg-[#b6cdec] text-[#0a0a0a]",
       "icon": "monitoring",
+      "diagram": "/assets/diagrams/platform.svg",
       "liveDemoUrl": "/contact/",
-      "footerLabels": [
-        "Stack Platform",
-        "Observing"
-      ],
       "en": {
         "name": "Observing",
         "tag": "Part of Stack Platform · monitoring · edge · DNS · QEMU",

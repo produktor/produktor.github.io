@@ -1,0 +1,1056 @@
+uiUrl: https://produktor.io/ui/#
+contact:
+  suiteEn: Full suite
+  suiteDe: Volle Suite
+ui:
+  en:
+    backHome: Back to stack
+    kicker: Module
+    overview: Overview
+    features: Capabilities
+    useCases: Use cases
+    deploy: Deploy & operate
+    liveDemo: Live demo
+    contactCta: Talk install
+    otherModules: Other modules
+    replaces: Replaces
+    refs: Repos & reading
+  de:
+    backHome: Zurück zum Stack
+    kicker: Modul
+    overview: Überblick
+    features: Funktionen
+    useCases: Use Cases
+    deploy: Bereitstellung & Betrieb
+    liveDemo: Live-Demo
+    contactCta: Installation besprechen
+    otherModules: Andere Module
+    replaces: Ersetzt
+    refs: Repos & Weiterlesen
+entries:
+- slug: crm
+  code: '01'
+  catalog: true
+  icon: crm
+  accent: bg-[#f2c849] text-[#0a0a0a]
+  diagram: /assets/diagrams/crm.svg
+  liveDemoUrl: https://office.produktor.io/sh/Zn4fTxkXJQ
+  metaDescription: Pipeline, accounts, contacts, and forecasting on Postgres — with SSO against your IdP
+    and webhooks for every state change. Built for teams that cannot put pipel
+  detail:
+    en:
+      name: Stack CRM
+      tag: OnlyOffice Workspace · CRM · documents · data plane
+      titleHighlight: CRM
+      titleRest: and the office data plane.
+      lead: Pipeline, accounts, contacts, tasks, and document originals on your OnlyOffice / Postgres
+        plane — plus a file data plane (S3, SMB, SSH) so desks, agents, and backups share one corpus without
+        SaaS egress.
+      replaces:
+      - HubSpot
+      - Salesforce
+      - Google Drive / Dropbox for ops files
+      overview: 'Stack CRM is the structured office system of record for sovereign installs: deals and
+        contacts live next to document originals in OnlyOffice. Underneath sits a data plane you control
+        — S3-compatible object storage (MinIO) for docs, media, and backups; SMB for Windows/desktop mounts;
+        SSH/SFTP for ops sync and air-gapped drop zones. Same IdP and observability plane as Chat and
+        Meet — adding modules later is wiring, not a re-platform.'
+      features:
+      - Self-hosted Postgres or your existing database
+      - OnlyOffice documents and tasks as structured business SSOT
+      - S3-compatible object storage (MinIO) for originals, attachments, and backups
+      - SMB shares for desktop workflows against the same corpora
+      - SSH / SFTP paths for agent drop zones and controlled file transfer
+      - Custom fields, stages, roles; REST + GraphQL; SSO / IdP
+      - Webhooks on deal and contact state changes
+      - Air-gap capable — no mandatory cloud phone-home
+      useCases:
+      - Healthcare and advisory firms that need CRM + docs inside their compliance boundary
+      - Teams that mount the same project files via SMB while CRM holds pipeline state
+      - Ops that push dumps and agent artifacts over SSH/SFTP into MinIO without public cloud
+      - Operators replacing HubSpot/Salesforce while keeping historical deals and document trees
+      deploy:
+      - Install beside Stack Chat / Meet on bare metal, VM, or your cloud tenancy
+      - Provision MinIO (or your S3) buckets for office docs and backup prefixes
+      - Expose SMB and/or SSH endpoints with IdP-aligned access policy
+      - Connect IdP and map roles before cutover
+      - Migrate accounts, opportunities, and file trees; dry-run then zero-downtime switch
+      - Operate with quarterly upgrades and EU business-hours support under the same contract
+      refs:
+      - label: go-onlyoffice — OnlyOffice CLI (oo)
+        href: https://github.com/eSlider/go-onlyoffice
+      - label: Post — oo CLI
+        href: https://eslider.github.io/posts/go-onlyoffice-oo-cli/
+      - label: Post — OnlyOffice association graph
+        href: https://eslider.github.io/posts/onlyoffice-association-graph/
+    de:
+      name: Stack CRM
+      tag: OnlyOffice Workspace · CRM · Dokumente · Data Plane
+      titleHighlight: CRM
+      titleRest: und die Office-Data-Plane.
+      lead: Pipeline, Accounts, Kontakte, Tasks und Dokument-Originale auf Ihrer OnlyOffice-/Postgres-Ebene
+        — plus File-Data-Plane (S3, SMB, SSH), damit Desks, Agents und Backups ein Corpus teilen ohne
+        SaaS-Egress.
+      replaces:
+      - HubSpot
+      - Salesforce
+      - Google Drive / Dropbox für Ops-Dateien
+      overview: 'Stack CRM ist das strukturierte Office-System der Wahrheit für souveräne Installationen:
+        Deals und Kontakte liegen neben Dokument-Originalen in OnlyOffice. Darunter eine Data Plane unter
+        Ihrer Kontrolle — S3-kompatibler Object Storage (MinIO) für Docs, Media und Backups; SMB für Windows-/Desktop-Mounts;
+        SSH/SFTP für Ops-Sync und Air-Gap-Dropzones. Gleiche IdP- und Observability-Plane wie Chat und
+        Meet — spätere Module sind Verkabelung, kein Re-Platforming.'
+      features:
+      - Selbstgehostetes Postgres oder Ihre bestehende Datenbank
+      - OnlyOffice-Dokumente und Tasks als strukturierte Business-SSOT
+      - S3-kompatibler Object Storage (MinIO) für Originale, Anhänge und Backups
+      - SMB-Shares für Desktop-Workflows gegen dieselben Corpora
+      - SSH-/SFTP-Pfade für Agent-Dropzones und kontrollierten File-Transfer
+      - Eigene Felder, Stages, Rollen; REST + GraphQL; SSO / IdP
+      - Webhooks bei Deal- und Kontakt-Statusänderungen
+      - Air-Gap-fähig — kein verpflichtendes Cloud-Phone-Home
+      useCases:
+      - Healthcare- und Advisory-Firmen mit CRM + Docs innerhalb der Compliance-Grenze
+      - Teams, die dieselben Projektdateien per SMB mounten, während CRM den Pipeline-State hält
+      - Ops, die Dumps und Agent-Artefakte per SSH/SFTP nach MinIO schieben ohne Public Cloud
+      - Ablösung von HubSpot/Salesforce unter Beibehalt von Deal-Historie und Dokumentbäumen
+      deploy:
+      - Installation neben Stack Chat / Meet auf Bare Metal, VM oder Ihrer Cloud-Tenancy
+      - MinIO- (oder Ihr S3-) Buckets für Office-Docs und Backup-Prefixes provisionieren
+      - SMB- und/oder SSH-Endpoints mit IdP-abgestimmter Access-Policy freigeben
+      - IdP anbinden und Rollen vor dem Cutover mappen
+      - Accounts, Opportunities und File-Trees migrieren; Dry-Run, dann Zero-Downtime
+      - Betrieb mit Quartals-Upgrades und Support zu EU-Geschäftszeiten im gleichen Vertrag
+      refs:
+      - label: go-onlyoffice — OnlyOffice-CLI (oo)
+        href: https://github.com/eSlider/go-onlyoffice
+      - label: Post — oo CLI
+        href: https://eslider.github.io/posts/go-onlyoffice-oo-cli/
+      - label: Post — OnlyOffice Association Graph
+        href: https://eslider.github.io/posts/onlyoffice-association-graph/
+  rack:
+    host: office.produktor.io
+    href: '#module-crm'
+    bg: bg-[#f2c849]
+  ihk:
+    name: Stack CRM / Office
+    blurb: 'OnlyOffice-Datenplane: Kontakte, Deals, Tasks, Dokument-Originale — plus S3/SMB/SSH unter
+      Ihrer Kontrolle.'
+  home:
+    en:
+      name: Stack CRM
+      tag: OnlyOffice Workspace · docs · data plane
+      description: Structured accounts, deals, tasks, mail, calendar, and original documents in OnlyOffice
+        Workspace — backed by an on-prem S3/MinIO, SMB, and SSH data plane you control.
+      bullets:
+      - 'OnlyOffice Workspace: CRM, docs, mail, and calendar'
+      - Unified S3 (MinIO), SMB desktop mounts, and SSH/SFTP drop zones
+      - Shared IdP and perimeter with Chat, Meet, and Company Brain
+    de:
+      name: Stack CRM
+      tag: OnlyOffice Workspace · Dokumente · Data Plane
+      description: Strukturierte Accounts, Deals, Aufgaben, Mail, Kalender und Dokument-Originale in OnlyOffice
+        Workspace — gestützt auf eine eigene S3/MinIO-, SMB- und SSH-Data-Plane.
+      bullets:
+      - 'OnlyOffice Workspace: CRM, Dokumente, Mail und Kalender'
+      - Einheitliches S3 (MinIO), SMB-Desktop-Mounts und SSH/SFTP-Dropzones
+      - Gemeinsamer IdP und Perimeter mit Chat, Meet und Company Brain
+- slug: chat
+  code: '02'
+  catalog: true
+  icon: chat
+  accent: bg-[#b6cdec] text-[#0a0a0a]
+  diagram: /assets/diagrams/chat.svg
+  liveDemoUrl: https://chat.produktor.io
+  metaDescription: Channels, threads, DMs, voice notes, and file sharing — end-to-end encrypted with keys
+    you hold. Air-gapped option. Slack/Discord features without the data leav
+  detail:
+    en:
+      name: Stack Chat
+      tag: Matrix · Element · E2E · on-premise
+      titleHighlight: Chat
+      titleRest: without SaaS egress.
+      lead: 'Element is how the whole team talks to the agent and the stack: ask, get facts — not only
+        dump channels in. Channels, threads, DMs, voice, files stay E2E with keys you hold.'
+      replaces:
+      - Slack
+      - Discord
+      overview: 'Stack Chat is the collaboration spine of the suite. Search, files, and presence stay
+        on infrastructure you control. Beyond human rooms, the same Matrix plane hosts knowledge bots
+        that act as agents: they hear text or voice, retrieve durable context via GraphRAG (Neo4j associations
+        + Qdrant vectors), answer with a local LLM, and can reply as text or TTS — with the room timeline
+        as the audit trail. Positive feedback can be written back into long-term memory. Native clients
+        cover desk and mobile so field and office share one secure plane.'
+      features:
+      - E2E encryption with on-prem key custody
+      - Full search index with no SaaS backhaul
+      - Native iOS / Android / desktop clients
+      - Channels, threads, DMs, voice notes, file sharing
+      - Agent bots in rooms — tools, history, and durable GraphRAG memory (Neo4j + Qdrant)
+      - 'Voice turns: STT (Faster-Whisper / Vosk) → RAG → local LLM → optional TTS (Piper / Coqui)'
+      - Optional Element Call / LiveKit join for voice agents; feedback loop refines the knowledge store
+      - Air-gap deployment path for closed networks
+      - Same identity model as CRM and Meet
+      useCases:
+      - Regulated orgs that forbid Slack/Teams cloud tenancies
+      - Ops bridges between ward, clinic, and back-office without public chat SaaS
+      - On-prem knowledge assistants in Element — text, voice message, or call — grounded in your Markdown
+        KB
+      - Incident rooms that must stay on LAN during WAN outages
+      deploy:
+      - Stand up with the shared control plane and IdP
+      - Import channel history where connectors exist; otherwise phased cutover
+      - Roll out desktop and mobile clients with MDM if required
+      - 'Optional: attach go-second-brain / GraphRAG bot + STT/TTS workers on the same LAN'
+      - Patch and upgrade on the suite cadence
+      refs:
+      - label: go-matrix-bot — Matrix bots / E2E / AI
+        href: https://github.com/eSlider/go-matrix-bot
+      - label: go-second-brain — GraphRAG predecessor
+        href: https://github.com/eSlider/go-second-brain
+      - label: Post — go-matrix-bot
+        href: https://eslider.github.io/posts/go-matrix-bot-matrix-integrations/
+      - label: Edelweiss — Video Assistant MVP (Matrix + GraphRAG)
+        href: https://eslider.github.io/posts/edelweiss-video-assistant-mvp/
+    de:
+      name: Stack Chat
+      tag: Matrix · Element · E2E · On-Premise
+      titleHighlight: Chat
+      titleRest: ohne SaaS-Egress.
+      lead: 'Element ist die Oberfläche: das ganze Team spricht mit Agent und Stack, holt Fakten — nicht
+        nur Kanäle abliefern. Channels, Threads, DMs, Sprache, Files bleiben E2E, Schlüssel in Ihrer Custody.'
+      replaces:
+      - Slack
+      - Discord
+      overview: 'Stack Chat ist die Kollaborations-Wirbelsäule der Suite. Suche, Dateien und Presence
+        bleiben auf Infrastruktur unter Ihrer Kontrolle. Über menschliche Räume hinaus hostet dieselbe
+        Matrix-Ebene Knowledge-Bots als Agenten: Text oder Stimme, Abruf dauerhaften Kontexts per GraphRAG
+        (Neo4j-Assoziationen + Qdrant-Vektoren), Antwort mit lokalem LLM, Reply als Text oder TTS — Timeline
+        bleibt Audit-Trail. Positives Feedback kann zurück ins Langzeitgedächtnis geschrieben werden.
+        Native Clients für Desk und Mobile halten Field und Office auf einer sicheren Ebene.'
+      features:
+      - Ende-zu-Ende-Verschlüsselung mit On-Prem-Schlüsselverwaltung
+      - Vollständiger Suchindex ohne SaaS-Backhaul
+      - Native iOS-, Android- und Desktop-Clients
+      - Channels, Threads, DMs, Sprachnachrichten, Filesharing
+      - Agent-Bots in Räumen — Tools, Historie und dauerhaftes GraphRAG-Gedächtnis (Neo4j + Qdrant)
+      - 'Voice-Turns: STT (Faster-Whisper / Vosk) → RAG → lokales LLM → optional TTS (Piper / Coqui)'
+      - Optionaler Element-Call- / LiveKit-Join für Voice-Agents; Feedback-Loop verfeinert den Knowledge
+        Store
+      - Air-Gap-Pfad für geschlossene Netze
+      - Gleiches Identity-Modell wie CRM und Meet
+      useCases:
+      - Regulierte Orgs ohne Slack-/Teams-Cloud-Tenancy
+      - Ops-Brücken zwischen Station, Klinik und Backoffice ohne Public-Chat-SaaS
+      - On-Prem-Wissensassistenten in Element — Text, Sprachnachricht oder Call — grounded in Ihrer Markdown-KB
+      - Incident-Räume, die bei WAN-Ausfall im LAN bleiben müssen
+      deploy:
+      - Mit gemeinsamer Control Plane und IdP aufsetzen
+      - Channel-Historie importieren, wo Konnektoren existieren; sonst gestufter Cutover
+      - Desktop- und Mobile-Clients ausrollen — mit MDM falls nötig
+      - 'Optional: go-second-brain / GraphRAG-Bot + STT/TTS-Worker im gleichen LAN anbinden'
+      - Patch und Upgrade im Suite-Rhythmus
+      refs:
+      - label: go-matrix-bot — Matrix-Bots / E2E / AI
+        href: https://github.com/eSlider/go-matrix-bot
+      - label: go-second-brain — GraphRAG-Vorgänger
+        href: https://github.com/eSlider/go-second-brain
+      - label: Post — go-matrix-bot
+        href: https://eslider.github.io/posts/go-matrix-bot-matrix-integrations/
+      - label: Edelweiss — Video Assistant MVP (Matrix + GraphRAG)
+        href: https://eslider.github.io/posts/edelweiss-video-assistant-mvp/
+  rack:
+    host: chat.produktor.io
+    href: '#module-chat'
+    bg: bg-[#b6cdec]
+  ihk:
+    name: Stack Chat
+    blurb: Matrix-Chat für Teams und Partner — Föderation möglich, Hosting bei Ihnen.
+  home:
+    en:
+      name: Stack Chat
+      tag: Matrix · Element · E2E · on-premise
+      description: End-to-end encrypted team communication on your own Matrix homeserver. Element doubles
+        as the daily interface where staff ask the Company Brain and receive cited facts.
+      bullets:
+      - Self-hosted Matrix homeserver with on-prem key custody
+      - Native desktop and mobile clients plus optional partner federation
+      - In-room bot queries against verified facts with source citations
+    de:
+      name: Stack Chat
+      tag: Matrix · Element · E2E · On-Premise
+      description: Ende-zu-Ende-verschlüsselte Teamkommunikation auf Ihrem eigenen Matrix-Homeserver.
+        Element dient zugleich als Oberfläche, über die das Team das Company Brain fragt und belegte Fakten
+        erhält.
+      bullets:
+      - Selbstgehosteter Matrix-Homeserver mit eigener Schlüsselverwaltung
+      - Native Desktop- und Mobile-Clients plus optionale Partner-Föderation
+      - Bot-Abfragen im Raum gegen geprüfte Fakten mit Quellenangabe
+- slug: meet
+  code: '03'
+  catalog: true
+  icon: meet
+  accent: bg-[#143a6f] text-[#faf5ea]
+  diagram: /assets/diagrams/meet.svg
+  liveDemoUrl: https://jitsi.produktor.io/call-eslider
+  metaDescription: Low-latency video, screen share, recording, and webinars — routed on your LAN and peered
+    through your own SFU cluster. Recordings land in your object store, not
+  detail:
+    en:
+      name: Stack Meet
+      tag: Video · STT · OnlyOffice
+      titleHighlight: Meet
+      titleRest: on your SFU.
+      lead: 'Video in your perimeter. After the meeting, STT turns speech into text: facts go into the
+        Company Brain, the dialog is filed as an OnlyOffice document — same path as a call-notes upload.
+        Recordings stay on storage you control.'
+      replaces:
+      - Zoom
+      - Google Meet
+      overview: 'Stack Meet closes the loop for sovereign collaboration: the same people who chat and
+        work deals can meet without a third-party media path. Scale rooms on hardware you size; keep recordings
+        under your retention policy.'
+      features:
+      - Self-hosted SFU with WebRTC fall-back
+      - 'STT after the call: facts into the Company Brain, dialog as an OnlyOffice document'
+      - Recordings stay on your object store
+      - Rooms sized to your hardware and concurrent call targets
+      - Screen share, webinars, and waiting rooms
+      - LAN-first routing with controlled WAN peering
+      - Integrates with suite identity and Chat
+      useCases:
+      - Board and clinical reviews that must not use Zoom cloud
+      - All-hands and training webinars inside the corporate network
+      - Hybrid sites that prefer LAN media with optional WAN bridges
+      deploy:
+      - Size SFU nodes for concurrent rooms and peak participants
+      - Point recordings at S3-compatible storage you control
+      - Join the suite SSO and calendar hooks as needed
+      - Load-test before cutover; keep Zoom as fall-back only if policy allows
+      refs:
+      - label: Post — Matrix / WebRTC / LiveKit in production
+        href: https://eslider.github.io/posts/matrix-webrtc-voip-production/
+      - label: go-matrix-bot — call / voice agent hooks
+        href: https://github.com/eSlider/go-matrix-bot
+    de:
+      name: Stack Meet
+      tag: Video · STT · OnlyOffice
+      titleHighlight: Meet
+      titleRest: auf Ihrer SFU.
+      lead: 'Video in Ihrem Perimeter. Nach dem Meeting macht STT aus Sprache Text: Fakten in den Company
+        Brain, der Dialog als OnlyOffice-Dokument — derselbe Weg wie ein Call-Notes-Upload. Aufzeichnungen
+        bleiben auf Storage unter Ihrer Kontrolle.'
+      replaces:
+      - Zoom
+      - Google Meet
+      overview: 'Stack Meet schließt den Kreis souveräner Kollaboration: dieselben Personen, die chatten
+        und Deals führen, treffen sich ohne Third-Party-Medienpfad. Räume auf Hardware dimensionieren,
+        die Sie wählen; Aufzeichnungen unter Ihrer Retention-Policy.'
+      features:
+      - Selbstgehostete SFU mit WebRTC-Fallback
+      - 'STT nach dem Call: Fakten in den Company Brain, Dialog als OnlyOffice-Dokument'
+      - Aufzeichnungen bleiben in Ihrem Object-Store
+      - Räume passend zu Ihrer Hardware und gleichzeitigen Calls dimensioniert
+      - Bildschirmfreigabe, Webinare und Waiting Rooms
+      - LAN-first Routing mit kontrolliertem WAN-Peering
+      - Anbindung an Suite-Identity und Chat
+      useCases:
+      - Board- und Clinical Reviews ohne Zoom-Cloud
+      - All-Hands und Trainings-Webinare im Unternehmensnetz
+      - Hybrid-Standorte mit LAN-Medien und optionalen WAN-Bridges
+      deploy:
+      - SFU-Nodes nach parallelen Räumen und Peak-Teilnehmern dimensionieren
+      - Recordings auf S3-kompatiblen Storage unter Ihrer Kontrolle legen
+      - Suite-SSO und Kalender-Hooks nach Bedarf anbinden
+      - Vor Cutover Last testen; Zoom nur als Policy-Fallback behalten
+      refs:
+      - label: Post — Matrix / WebRTC / LiveKit in Produktion
+        href: https://eslider.github.io/posts/matrix-webrtc-voip-production/
+      - label: go-matrix-bot — Call- / Voice-Agent-Hooks
+        href: https://github.com/eSlider/go-matrix-bot
+  rack:
+    host: jitsi.produktor.io
+    href: '#module-meet'
+    bg: bg-[#143a6f] text-[#faf5ea]
+  ihk:
+    name: Stack Meet
+    blurb: Videokonferenz ohne Pflicht-Cloud-Meet — an IdP und Observability angebunden.
+  home:
+    en:
+      name: Stack Meet
+      tag: Self-hosted SFU · STT · OnlyOffice archive
+      description: LAN-first video conferencing inside your own perimeter. After each call, local speech-to-text
+        extracts key facts into the Company Brain and archives the transcript as an OnlyOffice document.
+      bullets:
+      - Self-hosted WebRTC SFU sized to your hardware
+      - 'Local STT: facts into Company Brain, dialog filed in OnlyOffice'
+      - Recordings remain on object storage under your retention policy
+    de:
+      name: Stack Meet
+      tag: Eigene SFU · STT · OnlyOffice-Archiv
+      description: LAN-first Videokonferenzen im eigenen Perimeter. Nach jedem Termin überträgt lokales
+        Speech-to-Text zentrale Fakten ins Company Brain und archiviert das Protokoll als OnlyOffice-Dokument.
+      bullets:
+      - Selbstgehostete WebRTC-SFU, passend zu Ihrer Hardware dimensioniert
+      - 'Lokales STT: Fakten ins Company Brain, Protokoll in OnlyOffice abgelegt'
+      - Aufzeichnungen bleiben im eigenen Object-Storage unter Ihrer Retention-Policy
+- slug: ai
+  code: '04'
+  catalog: true
+  icon: ai
+  accent: bg-[#b6cdec] text-[#0a0a0a]
+  diagram: /assets/diagrams/ai.svg
+  liveDemoUrl: https://ai.produktor.io/
+  metaDescription: Company Brain (2dph) plus native Intel Arc B580 inference (arc-engine). Evidence-first
+    facts, local Qwen, OpenAI-compatible xe-serve. Data stays on your hardware.
+  detail:
+    en:
+      name: Stack AI
+      tag: Company Brain · arc-engine · on-premise
+      titleHighlight: Company Brain
+      titleRest: and local Arc inference.
+      lead: The whole team speaks in Element and gets facts from the Company Brain. Local Qwen models
+        run on Intel Arc B580 with arc-engine — documents and weights stay on hardware you own. The agent
+        answers from verified facts, it does not guess.
+      replaces:
+      - Cloud RAG chatbots
+      - Enterprise search that cannot say “unconfirmed”
+      - Managed inference SaaS as the system of record
+      overview: 'Stack AI is two layers, not a chatbot over PDFs. 2dph is the evidence-first Company Brain:
+        a fact needs two independent sources, otherwise it is marked unconfirmed. arc-engine is native
+        inference for Intel Arc B580 — one C++/SYCL binary that loads GGUF or XeBit weights and does not
+        wrap llama.cpp. The agent still calls the brain over MCP (search → get → audit). xe-serve can
+        front Arc Xe2 cards as an OpenAI-compatible HTTP/SSE server. Inference and documents stay on-prem.
+        We do not claim an air-gapped production install at a partner, and we do not claim 1M-token context.'
+      features:
+      - '2dph evidence gate: confirmed vs unconfirmed, with source links'
+      - 'Deduction search: facts first, supporting notes second, web as the independent second source'
+      - OnlyOffice CRM + docs as the relationship skeleton
+      - 'Matrix / Element: the whole team asks the agent and gets facts back'
+      - 'Meets/calls: STT → facts in the brain, dialog filed as an OnlyOffice document'
+      - 'arc-engine on Intel Arc B580: AOT Battlemage kernels, GGUF and XeBit, no llama.cpp wrap'
+      - 'Production profile: two B580s, Qwen4-35B, 262K context; 512K stays an experimental opt-in'
+      - 'xe-serve: OpenAI-compatible HTTP/SSE for Arc Xe2 (B580 and sibling Battlemage cards)'
+      - MCP / HTTP so other internal tools query the same verified layer (search → get → audit)
+      - On-prem by design; data and model weights stay inside the perimeter
+      useCases:
+      - Regulated teams that cannot send company knowledge to a cloud LLM
+      - Operators asking who / with whom / when / what — with evidence
+      - Agents that must refuse to invent facts when sources disagree
+      - Sites that want Qwen4 on local Arc GPUs instead of a hosted inference bill
+      deploy:
+      - Stand up 2dph beside Stack CRM and Stack Chat on the same IdP
+      - Point the agent at the brain MCP (search → get → audit)
+      - Run arc-engine on 2× Arc B580 for the Qwen4 production profile (262K, q8_0)
+      - Use xe-serve when an internal app needs an OpenAI-compatible local endpoint
+      - Do not treat the model weights as the Source of Truth
+      - Do not pitch 1M context or air-gapped partner production as shipped
+      refs:
+      - label: 2dph — evidence-first Company Brain
+        href: https://github.com/eSlider/2dph
+      - label: arc-engine — native Intel Arc B580 inference
+        href: https://github.com/eSlider/arc-engine
+      - label: xe-serve — OpenAI HTTP/SSE for Intel Arc Xe2
+        href: https://github.com/eSlider/xe-serve
+      - label: ai-fabric — agent delivery on Gitea
+        href: https://github.com/eSlider/ai-fabric
+      - label: Post — produktor self-hosted stack
+        href: https://eslider.github.io/posts/produktor-platform-self-hosted-stack/
+    de:
+      name: Stack AI
+      tag: Company Brain · arc-engine · On-Premise
+      titleHighlight: Company Brain
+      titleRest: und lokale Arc-Inferenz.
+      lead: Das ganze Team spricht in Element und holt Fakten aus dem Company Brain. Lokale Qwen-Modelle
+        laufen mit arc-engine auf Intel Arc B580 — Dokumente und Gewichte bleiben auf Ihrer Hardware.
+        Der Agent antwortet aus geprüften Fakten, er rät nicht.
+      replaces:
+      - Cloud-RAG-Chatbots
+      - Enterprise-Suche, die nicht „unbestätigt“ sagen kann
+      - Managed-Inference-SaaS als System of Record
+      overview: 'Stack AI hat zwei Schichten, kein Chatbot über PDFs. 2dph ist das belegbasierte Company
+        Brain: ein Fakt braucht zwei unabhängige Quellen, sonst gilt er als unconfirmed. arc-engine ist
+        native Inferenz für Intel Arc B580 — ein C++/SYCL-Binary, das GGUF- oder XeBit-Gewichte lädt und
+        llama.cpp nicht umhüllt. Der Agent ruft den Brain weiter über MCP (search → get → audit). xe-serve
+        kann Arc-Xe2-Karten als OpenAI-kompatiblen HTTP/SSE-Server bereitstellen. Inferenz und Dokumente
+        bleiben on-prem. Kein Air-Gap-Produktivbetrieb beim Partner und kein 1M-Token-Kontext als Anspruch.'
+      features:
+      - '2dph-Beleggate: confirmed vs unconfirmed, mit Quellenlinks'
+      - 'Deduktionssuche: zuerst Fakten, dann Notizen, Web als unabhängige zweite Quelle'
+      - OnlyOffice CRM + Docs als Beziehungsskelett
+      - 'Matrix / Element: das ganze Team fragt den Agent und holt Fakten'
+      - 'Meets/Calls: STT → Fakten in den Brain, Dialog als OnlyOffice-Dokument'
+      - 'arc-engine auf Intel Arc B580: AOT-Battlemage-Kernel, GGUF und XeBit, ohne llama.cpp-Hülle'
+      - 'Produktivprofil: zwei B580, Qwen4-35B, 262K Kontext; 512K bleibt experimentelles Opt-in'
+      - 'xe-serve: OpenAI-kompatibles HTTP/SSE für Arc Xe2 (B580 und verwandte Battlemage-Karten)'
+      - MCP / HTTP, damit interne Tools dieselbe geprüfte Schicht nutzen (search → get → audit)
+      - On-Prem by design; Daten und Modellgewichte bleiben im Perimeter
+      useCases:
+      - Regulierte Teams, die Firmenwissen nicht an eine Cloud-LLM geben dürfen
+      - Ops-Fragen wer / mit wem / wann / was — mit Beleg
+      - Agenten, die nichts erfinden dürfen, wenn Quellen widersprechen
+      - Standorte, die Qwen4 auf lokalen Arc-GPUs statt auf einer Hosted-Inference-Rechnung wollen
+      deploy:
+      - 2dph neben Stack CRM und Stack Chat mit derselben IdP aufsetzen
+      - Agent auf Brain-MCP zeigen (search → get → audit)
+      - arc-engine auf 2× Arc B580 für das Qwen4-Produktivprofil (262K, q8_0) betreiben
+      - xe-serve nutzen, wenn eine interne App einen OpenAI-kompatiblen lokalen Endpoint braucht
+      - Modellgewichte nicht als Source of Truth behandeln
+      - 1M-Kontext oder Air-Gap-Produktivbetrieb beim Partner nicht als geliefert pitchen
+      refs:
+      - label: 2dph — belegbasiertes Company Brain
+        href: https://github.com/eSlider/2dph
+      - label: arc-engine — native Intel-Arc-B580-Inferenz
+        href: https://github.com/eSlider/arc-engine
+      - label: xe-serve — OpenAI HTTP/SSE für Intel Arc Xe2
+        href: https://github.com/eSlider/xe-serve
+      - label: ai-fabric — Agent Delivery auf Gitea
+        href: https://github.com/eSlider/ai-fabric
+      - label: Post — produktor Self-Hosted-Stack
+        href: https://eslider.github.io/posts/produktor-platform-self-hosted-stack/
+  rack:
+    host: ai.produktor.io
+    href: '#module-ai'
+    bg: bg-[#b6cdec] text-[#0a0a0a]
+  ihk:
+    name: Stack AI
+    blurb: Company Brain (2dph) plus native Arc-B580-Inferenz (arc-engine) — Daten und Modelle im eigenen
+      Haus.
+  home:
+    en:
+      name: Stack AI
+      tag: Company Brain · arc-engine · MCP
+      description: Evidence-first Company Brain on your stack. Every claim is linked to its primary sources
+        and marked confirmed or unconfirmed — the agent answers from verified records and never guesses.
+        Local Qwen runs on Intel Arc B580 with arc-engine; xe-serve can expose the same cards as an OpenAI-compatible
+        endpoint.
+      bullets:
+      - Verified vs unconfirmed facts with direct source links
+      - MCP tool bus (search → get → audit) for Element and internal apps
+      - Local Arc B580 inference (arc-engine) inside your own perimeter
+    de:
+      name: Stack AI
+      tag: Company Brain · arc-engine · MCP
+      description: Belegbasiertes Company Brain auf Ihrem Stack. Jede Aussage ist mit Primärquellen verknüpft
+        und als bestätigt oder unbestätigt markiert — der Agent antwortet aus geprüften Fakten und rät
+        nicht. Lokales Qwen läuft mit arc-engine auf Intel Arc B580; xe-serve kann dieselben Karten als
+        OpenAI-kompatiblen Endpoint bereitstellen.
+      bullets:
+      - Bestätigte vs. unbestätigte Fakten mit direkten Quellenlinks
+      - MCP-Schnittstelle (search → get → audit) für Element und interne Tools
+      - Lokale Arc-B580-Inferenz (arc-engine) innerhalb Ihres Perimeters
+    diagram: /assets/diagrams/ai.svg
+- slug: geo
+  code: '05'
+  catalog: true
+  icon: geo
+  accent: bg-[#143a6f] text-[#faf5ea]
+  diagram: /assets/diagrams/geo.svg
+  liveDemoUrl: https://produktor.io/ui/#
+  metaDescription: 'Stack Geo: GIS, geo search, reverse geocoding, routing, and geolocation storage —
+    on-premise OSM/MapLibre without commercial map SaaS.'
+  detail:
+    en:
+      name: Stack Geo
+      tag: GIS · search · routing · on-premise
+      titleHighlight: Geo
+      titleRest: without map SaaS.
+      lead: 'On-premise GIS and location stack: vector maps, geo search, reverse geocoding, routing, plus
+        display and storage of geolocation data — fully generated from up-to-date OSM and other datasets,
+        MapLibre rendering, no commercial-license tax on every view.'
+      replaces:
+      - Google Maps Platform
+      - Mapbox SaaS
+      overview: Stack Geo keeps location intelligence inside your boundary. GIS layers, tile generation,
+        geo search, reverse geocoding, and routing run on your schedule against datasets you host. Geolocation
+        records stay in storage you control and render in the produktor UI shell — for logistics, care
+        routing, and field ops that cannot call out to commercial map APIs.
+      features:
+      - GIS layers and geolocation data storage under your control
+      - Vector tiles + MapLibre rendering (no external map API calls)
+      - Geo search (Photon) + geocoding + reverse geocoding on your infrastructure
+      - Routing for field / care / logistics paths without SaaS egress
+      - Fresh OSM-based data pipeline (updates on your schedule)
+      - Works with Stack UI map shell at produktor.io/ui
+      - No per-request commercial license metering
+      - Deployable beside the rest of the stack
+      useCases:
+      - Care and field routing with patient/site addresses kept on-prem
+      - Internal ops dashboards that embed maps and store location history without Google keys
+      - Sovereign apps that need GIS + geocode + reverse + routing without egress
+      deploy:
+      - Size disk/CPU for tile builds, search indexes, and geo storage
+      - Schedule OSM (and other) refresh jobs
+      - Point UI / apps at your tile, search, geocode, and routing endpoints
+      - Monitor build lag vs your freshness SLO
+      refs:
+      - label: geo-tools — fast geo data tools
+        href: https://github.com/eSlider/geo-tools
+      - label: go-spatialite
+        href: https://github.com/eSlider/go-spatialite
+      - label: Post — Immowelt geospatial search (80M+)
+        href: https://eslider.github.io/posts/immowelt-geospatial-search/
+      - label: Post — Nominatim geocoder deploy
+        href: https://eslider.github.io/posts/nominatim-geocoder-deploy/
+    de:
+      name: Stack Geo
+      tag: GIS · Suche · Routing · On-Premise
+      titleHighlight: Geo
+      titleRest: ohne Map-SaaS.
+      lead: 'On-Premise-GIS- und Location-Stack: Vektor-Karten, Geo-Suche, Reverse-Geocoding, Routing
+        sowie Anzeige und Speicherung von Geolocation-Daten — vollständig aus aktuellen OSM- und weiteren
+        Datensätzen, MapLibre-Rendering, ohne kommerzielle Lizenzgebühr pro View.'
+      replaces:
+      - Google Maps Platform
+      - Mapbox SaaS
+      overview: Stack Geo hält Location-Intelligence innerhalb Ihrer Grenze. GIS-Layer, Tile-Generierung,
+        Geo-Suche, Reverse-Geocoding und Routing laufen nach Ihrem Rhythmus gegen Datasets, die Sie hosten.
+        Geolocation-Records bleiben in Storage unter Ihrer Kontrolle und rendern in der produktor-UI-Shell
+        — für Logistik, Care-Routing und Field-Ops ohne Commercial-Map-APIs.
+      features:
+      - GIS-Layer und Speicherung von Geolocation-Daten unter Ihrer Kontrolle
+      - Vektor-Tiles + MapLibre-Rendering (keine externen Map-API-Calls)
+      - Geo-Suche (Photon) + Geocoding + Reverse-Geocoding auf Ihrer Infrastruktur
+      - Routing für Field-/Care-/Logistik-Pfade ohne SaaS-Egress
+      - Aktuelle OSM-basierte Datenpipeline (Updates nach Ihrem Rhythmus)
+      - Zusammenspiel mit Stack-UI-Map-Shell unter produktor.io/ui
+      - Kein Commercial-License-Metering pro Request
+      - Deploybar neben dem Rest des Stacks
+      useCases:
+      - Care- und Field-Routing mit Patienten-/Standortadressen On-Prem
+      - Interne Ops-Dashboards mit Karten und Location-Historie ohne Google-Keys
+      - Souveräne Apps mit GIS + Geocode + Reverse + Routing ohne Egress
+      deploy:
+      - Disk/CPU für Tile-Builds, Search-Indexes und Geo-Storage dimensionieren
+      - OSM- (und weitere) Refresh-Jobs planen
+      - UI / Apps auf Tile-, Search-, Geocode- und Routing-Endpoints zeigen
+      - Build-Lag gegen Ihr Freshness-SLO monitoren
+      refs:
+      - label: geo-tools — schnelle Geo-Tools
+        href: https://github.com/eSlider/geo-tools
+      - label: go-spatialite
+        href: https://github.com/eSlider/go-spatialite
+      - label: Post — Immowelt Geo-Suche (80M+)
+        href: https://eslider.github.io/posts/immowelt-geospatial-search/
+      - label: Post — Nominatim-Geocoder Deploy
+        href: https://eslider.github.io/posts/nominatim-geocoder-deploy/
+  rack:
+    host: produktor.io/ui
+    href: '#module-geo'
+    bg: bg-[#143a6f] text-[#faf5ea]
+  ihk:
+    name: Stack Geo
+    blurb: Karten und Routing ohne kommerzielles Map-SaaS als Zwangsmodell — GIS-fähig für Kommunen und
+      Betriebe.
+  home:
+    en:
+      name: Stack Geo
+      tag: GIS · Photon search · routing · on-premise
+      description: 'Sovereign location stack built from fresh OpenStreetMap datasets: vector tiles, Photon
+        geocoding, reverse search, routing, and private geolocation storage — rendered with MapLibre without
+        per-view map SaaS fees.'
+      bullets:
+      - On-prem OSM vector tiles + MapLibre (zero external API calls)
+      - Photon search, reverse geocoding, and care/field routing
+      - Scheduled dataset refreshes and private location storage
+    de:
+      name: Stack Geo
+      tag: GIS · Photon-Suche · Routing · On-Premise
+      description: 'Souveräner Geo-Stack auf Basis aktueller OpenStreetMap-Daten: Vektor-Tiles, Photon-Geocoding,
+        Reverse-Suche, Routing und eigene Geodaten-Ablage — gerendert mit MapLibre ohne Map-SaaS-Gebühren
+        pro Aufruf.'
+      bullets:
+      - On-Prem-OSM-Vektor-Tiles + MapLibre (keine externen API-Aufrufe)
+      - Photon-Suche, Reverse-Geocoding und Touren-/Field-Routing
+      - Geplante Daten-Updates und eigene Geolocation-Speicherung
+    diagram: /assets/diagrams/geo.svg
+- slug: ui
+  code: '06'
+  catalog: true
+  icon: ui
+  accent: bg-[#efe6cf] text-[#0a0a0a]
+  diagram: /assets/diagrams/ui.svg
+  liveDemoUrl: https://produktor.io/ui/#
+  metaDescription: 'Stack UI: map and ops shell on Stack Geo tiles, search, and routing — without commercial
+    map SaaS.'
+  detail:
+    en:
+      name: Stack UI
+      tag: Map & ops shell · on-premise
+      titleHighlight: UI
+      titleRest: for sovereign maps.
+      lead: The produktor map and ops shell on Stack Geo tiles and search — a browser UI for exploring
+        layers, geocoding, routing views, and stored geolocation without shipping queries to a commercial
+        map vendor.
+      replaces:
+      - Vendor map consoles
+      - Ad-hoc Leaflet demos
+      overview: Stack UI is the front door for Stack Geo. Operators and integrators get a consistent shell
+        for tiles, search, routing debug, and geolocation display — deployable with the stack or pointed
+        at your own endpoints.
+      features:
+      - MapLibre-based interactive map shell
+      - Hooks into on-prem tiles, Photon search, and routing
+      - Geocode / reverse helpers for ops workflows
+      - Works with Stack Geo data pipelines and geo storage
+      - Hosted reference at produktor.io/ui
+      - Embeddable patterns for your own apps
+      useCases:
+      - Internal ops desks validating geocode and routing quality
+      - Demo and acceptance environments for Stack Geo installs
+      - Starter shell for product teams building location features
+      deploy:
+      - Serve static UI behind your reverse proxy
+      - Configure tile, search, and routing base URLs to Stack Geo
+      - Lock down access with the suite IdP if exposed beyond LAN
+      - Keep in sync with Stack Geo dataset refreshes
+      refs:
+      - label: vis-ui.js — Mapbender / OSGeo (1M+ users)
+        href: https://github.com/mapbender/vis-ui.js
+      - label: eSlider fork — vis-ui.js
+        href: https://github.com/eSlider/vis-ui.js
+      - label: Post — vis-ui.js / Mapbender
+        href: https://eslider.github.io/posts/vis-ui-js-mapbender/
+    de:
+      name: Stack UI
+      tag: Karten- & Ops-Shell · On-Premise
+      titleHighlight: UI
+      titleRest: für souveräne Karten.
+      lead: Die produktor Map- und Ops-Shell auf Stack-Geo-Tiles und -Suche — Browser-UI für Layer, Geocoding,
+        Routing-Views und gespeicherte Geolocation, ohne Queries an einen kommerziellen Map-Vendor zu
+        schicken.
+      replaces:
+      - Vendor-Map-Consoles
+      - Ad-hoc-Leaflet-Demos
+      overview: Stack UI ist die Haustür zu Stack Geo. Ops und Integratoren bekommen eine konsistente
+        Shell für Tiles, Suche, Routing-Debug und Geolocation-Anzeige — mit dem Stack deploybar oder auf
+        eigene Endpoints gerichtet.
+      features:
+      - MapLibre-basierte interaktive Map-Shell
+      - Anbindung an On-Prem-Tiles, Photon-Suche und Routing
+      - Geocode-/Reverse-Hilfen für Ops-Workflows
+      - Zusammenspiel mit Stack-Geo-Datenpipelines und Geo-Storage
+      - Referenz unter produktor.io/ui
+      - Einbettbare Patterns für eigene Apps
+      useCases:
+      - Interne Ops-Desks zur Geocode- und Routing-Qualitätsprüfung
+      - Demo- und Abnahme-Umgebungen für Stack-Geo-Installs
+      - Starter-Shell für Product-Teams mit Location-Features
+      deploy:
+      - Statische UI hinter Ihrem Reverse-Proxy ausliefern
+      - Tile-, Search- und Routing-Base-URLs auf Stack Geo setzen
+      - Zugriff mit Suite-IdP absichern, falls außerhalb LAN
+      - Mit Stack-Geo-Dataset-Refreshes synchron halten
+      refs:
+      - label: vis-ui.js — Mapbender / OSGeo (1M+ Nutzer)
+        href: https://github.com/mapbender/vis-ui.js
+      - label: eSlider-Fork — vis-ui.js
+        href: https://github.com/eSlider/vis-ui.js
+      - label: Post — vis-ui.js / Mapbender
+        href: https://eslider.github.io/posts/vis-ui-js-mapbender/
+  rack:
+    host: produktor.io/ui
+    href: '#module-ui'
+    bg: bg-[#efe6cf] text-[#0a0a0a]
+  ihk:
+    name: Stack UI
+    blurb: Karten- und Ops-Shell auf Stack Geo — Layer, Geocoding und Routing ohne Map-SaaS.
+  home:
+    en:
+      name: Stack UI
+      tag: Map & ops shell · browser UI · on-premise
+      description: 'Ready-to-deploy browser shell for Stack Geo and internal ops consoles: inspect GIS
+        layers, test geocoding and routes, and embed sovereign map views into your own portals.'
+      bullets:
+      - Interactive MapLibre shell wired directly to Stack Geo
+      - Layer controls, address lookup, and route diagnostics
+      - Static deployment behind your IdP and reverse proxy
+    de:
+      name: Stack UI
+      tag: Karten- & Ops-Shell · Browser-UI · On-Premise
+      description: 'Sofort einsetzbare Browser-Shell für Stack Geo und interne Ops-Konsolen: GIS-Layer
+        prüfen, Geocoding und Routen testen und souveräne Kartenansichten in eigene Portale einbetten.'
+      bullets:
+      - Interaktive MapLibre-Shell direkt an Stack Geo angebunden
+      - Layer-Steuerung, Adresssuche und Routen-Diagnose
+      - Statisches Deployment hinter Ihrem IdP und Reverse-Proxy
+    diagram: /assets/diagrams/ui.svg
+- slug: service
+  code: '00'
+  catalog: true
+  icon: service
+  accent: bg-[#efe6cf] text-[#0a0a0a]
+  diagram: /assets/diagrams/platform.svg
+  liveDemoUrl: https://git.produktor.io/
+  metaDescription: 'Stack Platform: Service Produkt (Gitea forge + registries) plus Observing (Grafana,
+    NPM, DNS, QEMU) on infrastructure you own.'
+  detail:
+    en:
+      name: Stack Platform
+      tag: Forge · observe · edge · on-premise
+      titleHighlight: Platform
+      titleRest: forge and observe.
+      lead: 'Stack Platform bundles Service Produkt and Observing: Gitea forge + package registries for
+        code you own, and the ops edge — Grafana/Prometheus/Loki, Nginx Proxy Manager, DNS/ddclient, and
+        tuned QEMU for legacy — so build, release, route, and watch stay on one sovereign plane.'
+      replaces:
+      - GitHub Enterprise Cloud
+      - GitLab SaaS
+      - Datadog
+      - CloudWatch-only ops
+      overview: Stack Platform is the install and day-2 backbone. Service Produkt is the forge and package
+        hub — Git, issues, PRs, Actions-style workflows, npm/OCI registries without a foreign tenancy.
+        Observing is the shared ops edge — metrics and logs in Grafana/Prometheus/Loki, NPM hostnames
+        and TLS, dynamic DNS when WAN IPs move, and QEMU/KVM for legacy boxes you cannot rewrite yet.
+        One plane for product delivery and fleet visibility.
+      features:
+      - 'Service Produkt: Git repos, issues, PRs, Actions — Gitea-native workflows'
+      - 'Service Produkt: npm, container, and generic package registries beside Git'
+      - Live forge reference at git.produktor.io
+      - 'Observing: Grafana / Prometheus / Loki + Alertmanager → Matrix'
+      - 'Observing: Nginx Proxy Manager, own DNS names, ddclient on dynamic WAN'
+      - 'Observing: QEMU/KVM for legacy servers with backup drills and Grafana visibility'
+      - Org/team permissions aligned with suite identity
+      - Runs on your metal or private cloud
+      useCases:
+      - Internal libraries and container images that must not leave the org
+      - Customer-delivered software with on-prem build provenance
+      - Sites that need forge + NPM routes + Grafana as one install package
+      - Keeping legacy Windows / ERP alive beside modern compose without dual ops stacks
+      deploy:
+      - Provision Gitea + registry storage with backup targets
+      - Stand up Grafana + Prometheus + Loki + NPM beside the suite
+      - Point DNS (and ddclient if needed); publish services under TLS hostnames
+      - Import orgs/repos; validate Actions runners; wire exporters and QEMU guests
+      - Decommission SaaS mirrors after dual-run window
+      refs:
+      - label: ai-fabric — Gitea agent delivery
+        href: https://github.com/eSlider/ai-fabric
+      - label: go-gitea-helpers
+        href: https://github.com/eSlider/go-gitea-helpers
+      - label: Post — AI Fabric
+        href: https://eslider.github.io/posts/ai-fabric-agent-delivery/
+      - label: Post — produktor platform stack
+        href: https://eslider.github.io/posts/produktor-platform-self-hosted-stack/
+      - label: Observing (detail)
+        href: /modules/monitoring/
+      - label: Grafana (auth-protected · demo on request)
+        href: https://grafana.produktor.io/
+    de:
+      name: Stack Platform
+      tag: Forge · Observe · Edge · On-Premise
+      titleHighlight: Platform
+      titleRest: Forge und Observe.
+      lead: 'Stack Platform bündelt Service Produkt und Observing: Gitea-Forge + Package-Registries für
+        Code unter Ihrer Kontrolle, und die Ops-Edge — Grafana/Prometheus/Loki, Nginx Proxy Manager, DNS/ddclient
+        und abgestimmtes QEMU für Legacy — damit Build, Release, Routing und Fleet-Sicht auf einer souveränen
+        Ebene bleiben.'
+      replaces:
+      - GitHub Enterprise Cloud
+      - GitLab SaaS
+      - Datadog
+      - CloudWatch-only Ops
+      overview: Stack Platform ist Install- und Day-2-Rückgrat. Service Produkt ist Forge und Package-Hub
+        — Git, Issues, PRs, Actions-ähnliche Workflows, npm/OCI-Registries ohne fremde Tenancy. Observing
+        ist die gemeinsame Ops-Edge — Metriken und Logs in Grafana/Prometheus/Loki, NPM-Hostnames und
+        TLS, dynamisches DNS bei WAN-IP-Wechsel, QEMU/KVM für Legacy-Boxen. Eine Ebene für Product Delivery
+        und Fleet-Sicht.
+      features:
+      - 'Service Produkt: Git-Repos, Issues, PRs, Actions — Gitea-native Workflows'
+      - 'Service Produkt: npm-, Container- und generische Paket-Registries neben Git'
+      - Live-Forge-Referenz unter git.produktor.io
+      - 'Observing: Grafana / Prometheus / Loki + Alertmanager → Matrix'
+      - 'Observing: Nginx Proxy Manager, eigene DNS-Namen, ddclient bei dynamischem WAN'
+      - 'Observing: QEMU/KVM für Legacy-Server mit Backup-Drills und Grafana-Sicht'
+      - Org-/Team-Rechte aligned mit Suite-Identity
+      - Auf Ihrer Hardware oder Private Cloud
+      useCases:
+      - Interne Libraries und Container-Images, die die Org nicht verlassen dürfen
+      - Kunden-Software mit On-Prem Build-Provenance
+      - Sites, die Forge + NPM-Routes + Grafana als ein Install-Paket brauchen
+      - Legacy-Windows-/ERP neben modernem Compose ohne doppelten Ops-Stack
+      deploy:
+      - Gitea + Registry-Storage mit Backup-Zielen provisionieren
+      - Grafana + Prometheus + Loki + NPM neben der Suite aufsetzen
+      - DNS (und ddclient falls nötig) setzen; Services unter TLS-Hostnames publizieren
+      - Orgs/Repos importieren; Actions-Runner validieren; Exporter und QEMU-Guests verdrahten
+      - SaaS-Mirror nach Dual-Run abschalten
+      refs:
+      - label: ai-fabric — Gitea Agent Delivery
+        href: https://github.com/eSlider/ai-fabric
+      - label: go-gitea-helpers
+        href: https://github.com/eSlider/go-gitea-helpers
+      - label: Post — AI Fabric
+        href: https://eslider.github.io/posts/ai-fabric-agent-delivery/
+      - label: Post — produktor Platform-Stack
+        href: https://eslider.github.io/posts/produktor-platform-self-hosted-stack/
+      - label: Observing (Detail)
+        href: /modules/monitoring/
+      - label: Grafana (zugriffsgeschützt · Demo auf Anfrage)
+        href: https://grafana.produktor.io/
+  rack:
+    host: git.produktor.io
+    href: '#module-platform'
+    bg: bg-[#faf5ea] text-[#0a0a0a]
+  ihk:
+    name: Stack Platform
+    blurb: 'Forge, Identity, Edge, Observing: technisches Fundament unter den Modulen 01–06.'
+  home:
+    diagram: /assets/diagrams/platform.svg
+    observingUrl: /modules/monitoring/
+    en:
+      name: Stack Platform
+      tag: Edge · identity · forge · observing · legacy VMs
+      description: 'Technical foundation that ships under the modules you use: TLS edge and your own DNS
+        (Nginx Proxy Manager + ddclient when WAN IPs move), shared IdP/SSO, Gitea forge with OCI/npm registries,
+        Grafana/Prometheus/Loki observability, encrypted backups, and tuned QEMU/KVM for legacy servers.'
+      bullets:
+      - 'Edge & identity: TLS hostnames, dynamic DNS (ddclient), and unified SSO for every module'
+      - 'Service Produkt: self-hosted Git, CI Actions, and OCI/npm registries at git.produktor.io'
+      - 'Observing & legacy: Grafana/Prometheus/Loki alerts to Matrix + managed QEMU VMs'
+      observingLabel: Observing detail
+      liveDemoLabel: Live forge
+    de:
+      name: Stack Platform
+      tag: Edge · Identity · Forge · Observing · Legacy-VMs
+      description: 'Technisches Fundament unter den Modulen, die Sie nutzen: TLS-Edge und eigene DNS-Namen
+        (Nginx Proxy Manager + ddclient bei dynamischer WAN-IP), gemeinsamer IdP/SSO, Gitea-Forge mit
+        OCI-/npm-Registries, Grafana/Prometheus/Loki-Observability, verschlüsselte Backups und abgestimmtes
+        QEMU/KVM für Legacy-Server.'
+      bullets:
+      - 'Edge & Identity: TLS-Hostnames, dynamisches DNS (ddclient) und einheitliches SSO für alle Module'
+      - 'Service Produkt: selbstgehostetes Git, CI-Actions und OCI-/npm-Registries unter git.produktor.io'
+      - 'Observing & Legacy: Grafana/Prometheus/Loki-Alarme nach Matrix + betreute QEMU-VMs'
+      observingLabel: Observing-Detail
+      liveDemoLabel: Live-Forge
+- slug: monitoring
+  code: ''
+  catalog: false
+  icon: monitoring
+  accent: bg-[#b6cdec] text-[#0a0a0a]
+  diagram: /assets/diagrams/platform.svg
+  liveDemoUrl: /contact/
+  metaDescription: 'One shared observability plane for the suite: Grafana dashboards, Prometheus metrics,
+    Loki logs, and Alertmanager routes into your chat — on metal you cont'
+  detail:
+    en:
+      name: Observing
+      tag: Part of Stack Platform · monitoring · edge · DNS · QEMU
+      titleHighlight: Observe
+      titleRest: route, and run legacy safely.
+      lead: 'Observing is the ops half of Stack Platform: Grafana / Prometheus / Loki for the fleet, Nginx
+        Proxy Manager for service front-doors and your own DNS names, ddclient when the WAN IP moves —
+        plus finely tuned QEMU for legacy servers you cannot rewrite yet.'
+      replaces:
+      - Datadog
+      - New Relic
+      - CloudWatch-only ops
+      - Ad-hoc port forwards / ISP DDNS gadgets
+      overview: 'Observing is day-2 ops inside Stack Platform. Metrics and logs land in one Grafana/Prometheus/Loki
+        plane; Alertmanager fans out to Matrix. In front of every module sits Nginx Proxy Manager: TLS,
+        host-based routing, and your own DNS names (produktor.io or customer zones) instead of raw ports.
+        On dynamic WAN links, ddclient (or equivalent) keeps A/AAAA records fresh so cutovers and demos
+        keep working after DHCP renumbering — that DNS + proxy pair is part of standard setup, not an
+        afterthought. Where Windows / old Linux appliances still matter, we virtualize them under QEMU/KVM
+        with explicit CPU, disk, and network profiles, scheduled backups, and Grafana visibility — so
+        legacy and modern compose stacks share one site without surprise coupling.'
+      features:
+      - Grafana as the shared BI / ops UI (one instance per site, not nested copies)
+      - Prometheus scrape of node-exporter, cAdvisor, SMART, app exporters, and QEMU guests
+      - Loki + Alloy for container and host log pipelines
+      - Alertmanager → on-prem chat (Matrix relay) for actionable pages
+      - 'Nginx Proxy Manager: reverse-proxy services to stable hostnames with TLS'
+      - Own DNS names for modules (CRM, Chat, Meet, AI, Grafana) — no naked IP:port ops
+      - ddclient (or provider API) auto-updates DNS when the site has a dynamic public IP
+      - 'QEMU/KVM for legacy servers: pinned resources, virtio where safe, isolated NICs'
+      - Legacy VM backup + restore drills; live disks observed with safe qemu-img -U
+      - 'Fleet dashboards: overview, compose fleet, disks, QEMU, GPU'
+      - Inventory-driven tiers so labs do not page like production
+      - SSH tunnel pattern for remote agents without opening scrape ports to the internet
+      useCases:
+      - Operators watching compose fleets, disks, and VMs from one Grafana
+      - Sites that need *.yourdomain certificates and NPM routes as first-class install work
+      - Offices on dynamic ISP IPs that still need reachable demo and staff hostnames
+      - Keeping a legacy Windows / ERP box alive beside OnlyOffice and Chat without dual hardware
+      - On-call that wants alerts in Matrix instead of a SaaS pager only
+      - Acceptance environments that prove SLOs and backup restore before cutover
+      deploy:
+      - Stand up Grafana + Prometheus + Loki + Alertmanager beside the suite
+      - Install Nginx Proxy Manager; publish each service under its DNS name with TLS
+      - Point your zone (or subdomain) at the site; enable ddclient if the WAN IP is dynamic
+      - Wire exporters and inventory; reload Prometheus scrape config
+      - 'For legacy: define QEMU guests (CPU topology, disk bus, NIC model), backup schedule, and Grafana
+        checks'
+      - Document which VMs are expected-up vs lab so alerts stay honest
+      - Point Alertmanager at your Matrix (or other) relay; deploy remote agents / SSH tunnels
+      - Hand operators starter dashboards (overview, fleet, disks, QEMU, alerts)
+      refs:
+      - label: Grafana (auth-protected · demo on request)
+        href: https://grafana.produktor.io/
+      - label: Arc-1 overview dashboard
+        href: https://grafana.produktor.io/d/arc1-overview
+      - label: Compose fleet dashboard
+        href: https://grafana.produktor.io/d/arc1-compose-fleet
+      - label: QEMU / VM dashboard
+        href: https://grafana.produktor.io/d/arc1-qemu
+    de:
+      name: Observing
+      tag: Teil von Stack Platform · Monitoring · Edge · DNS · QEMU
+      titleHighlight: Observe
+      titleRest: routen und Legacy sicher betreiben.
+      lead: 'Observing ist die Ops-Hälfte von Stack Platform: Grafana / Prometheus / Loki für die Fleet,
+        Nginx Proxy Manager für Service-Front-Doors und eigene DNS-Namen, ddclient wenn die WAN-IP wechselt
+        — plus fein abgestimmtes QEMU für Legacy-Server, die Sie noch nicht ersetzen können.'
+      replaces:
+      - Datadog
+      - New Relic
+      - CloudWatch-only Ops
+      - Ad-hoc Port-Forwards / ISP-DDNS-Gadgets
+      overview: 'Observing ist Day-2-Ops und die Install-Edge der Suite. Metriken und Logs landen in einer
+        Grafana-/Prometheus-/Loki-Plane; Alertmanager leitet Alarme an Matrix weiter. Vor jedem Modul
+        sitzt Nginx Proxy Manager: TLS, Host-basiertes Routing und Ihre eigenen DNS-Namen (produktor.io
+        oder Kunden-Zonen) statt nackter Ports. An dynamischen WAN-Links hält ddclient (oder Äquivalent)
+        A/AAAA-Records frisch, damit Cutover und Demos nach DHCP-Renumbering weiterlaufen — DNS + Proxy
+        sind Teil des Standard-Setups, kein Nachgedanke. Wo Windows- / alte Linux-Appliances noch zählen,
+        virtualisieren wir sie unter QEMU/KVM mit expliziten CPU-, Disk- und Netz-Profilen, geplanten
+        Backups und Grafana-Sicht — Legacy und moderne Compose-Stacks teilen eine Site ohne überraschende
+        Kopplung.'
+      features:
+      - Grafana als gemeinsame BI-/Ops-UI (eine Instanz pro Site, keine Nested-Kopien)
+      - Prometheus-Scrape von node-exporter, cAdvisor, SMART, App-Exportern und QEMU-Guests
+      - Loki + Alloy für Container- und Host-Log-Pipelines
+      - Alertmanager → On-Prem-Chat (Matrix-Relay) für actionable Pages
+      - 'Nginx Proxy Manager: Reverse-Proxy von Services auf stabile Hostnames mit TLS'
+      - Eigene DNS-Namen für Module (CRM, Chat, Meet, AI, Grafana) — kein nacktes IP:Port-Ops
+      - ddclient (oder Provider-API) aktualisiert DNS, wenn die Site eine dynamische Public-IP hat
+      - 'QEMU/KVM für Legacy-Server: gepinnte Ressourcen, virtio wo sicher, isolierte NICs'
+      - Legacy-VM-Backup + Restore-Drills; Live-Disks mit sicherem qemu-img -U beobachten
+      - 'Fleet-Dashboards: Overview, Compose Fleet, Disks, QEMU, GPU'
+      - Inventory-Tiers, damit Labs nicht wie Production pagieren
+      - SSH-Tunnel-Pattern für Remote-Agents ohne offene Scrape-Ports ins Internet
+      useCases:
+      - Ops, die Compose-Fleets, Disks und VMs aus einem Grafana sehen
+      - Sites, die *.yourdomain-Zertifikate und NPM-Routes als First-Class-Install brauchen
+      - Büros mit dynamischer ISP-IP, die trotzdem erreichbare Demo- und Staff-Hostnames brauchen
+      - Legacy-Windows-/ERP-Box neben OnlyOffice und Chat am Leben halten ohne Doppel-Hardware
+      - On-Call mit Alerts in Matrix statt nur SaaS-Pager
+      - Abnahme-Umgebungen, die SLOs und Backup-Restore vor dem Cutover beweisen
+      deploy:
+      - Grafana + Prometheus + Loki + Alertmanager neben der Suite aufsetzen
+      - Nginx Proxy Manager installieren; jeden Service unter DNS-Name mit TLS publizieren
+      - Zone (oder Subdomain) auf die Site zeigen; ddclient aktivieren, wenn WAN-IP dynamisch ist
+      - Exporter und Inventory verdrahten; Prometheus-Scrape-Config reloaden
+      - 'Für Legacy: QEMU-Guests definieren (CPU-Topologie, Disk-Bus, NIC-Modell), Backup-Plan und Grafana-Checks'
+      - Dokumentieren, welche VMs expected-up vs lab sind, damit Alerts ehrlich bleiben
+      - Alertmanager auf Matrix- (oder anderes) Relay; Remote-Agents / SSH-Tunnels deployen
+      - Operatoren Starter-Dashboards geben (Overview, Fleet, Disks, QEMU, Alerts)
+      refs:
+      - label: Grafana (zugriffsgeschützt · Demo auf Anfrage)
+        href: https://grafana.produktor.io/
+      - label: Arc-1 Overview-Dashboard
+        href: https://grafana.produktor.io/d/arc1-overview
+      - label: Compose-Fleet-Dashboard
+        href: https://grafana.produktor.io/d/arc1-compose-fleet
+      - label: QEMU-/VM-Dashboard
+        href: https://grafana.produktor.io/d/arc1-qemu
+  parent: service

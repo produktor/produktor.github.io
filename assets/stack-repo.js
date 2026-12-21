@@ -1,44 +1,21 @@
 (function () {
-  // Homepage catalog: MODULES 01–06, then Stack Platform as CORE · 00.
-  // React renders 01–03; this patch adds the rest so the hero rack matches
-  // the homepage catalog, Other modules, and the footer.
-  const EXTRA_SLOTS = [
-    {
-      code: "04",
-      href: "#module-ai",
-      title: "Stack AI",
-      host: "ai.produktor.io",
-      bg: "bg-[#b6cdec] text-[#0a0a0a]",
-      icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/></svg>',
-    },
-    {
-      code: "05",
-      href: "#module-geo",
-      title: "Stack Geo",
-      host: "produktor.io/ui",
-      bg: "bg-[#143a6f] text-[#faf5ea]",
-      icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
-    },
-    {
-      code: "06",
-      href: "#module-ui",
-      title: "Stack UI",
-      host: "produktor.io/ui",
-      bg: "bg-[#efe6cf] text-[#0a0a0a]",
-      icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>',
-    },
-    {
-      code: "00",
-      href: "#module-platform",
-      title: "Stack Platform",
-      host: "git.produktor.io",
-      bg: "bg-[#faf5ea] text-[#0a0a0a]",
-      icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>',
-    },
-  ];
+  // Hero rack and contact choices come from data/catalog.json,
+  // generated from data/catalog.yaml.
+  const ICONS = {
+    crm: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>',
+    chat: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg>',
+    meet: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>',
+    ai: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/></svg>',
+    geo: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+    ui: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>',
+    service:
+      '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>',
+  };
 
   const ARROW =
     '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="size-3.5 shrink-0" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+
+  let catalog = null;
 
   function isGerman() {
     return window.pkIsGerman ? window.pkIsGerman() : false;
@@ -73,19 +50,20 @@
     return (
       lists.find(
         (el) =>
-          !el.classList.contains("pk-rack__extra") &&
+          !el.classList.contains("pk-rack__catalog") &&
           el.querySelectorAll("a").length >= 3,
       ) || null
     );
   }
 
-  function renderExtraHost(de) {
+  function renderCatalogRack(de) {
     const statusLabel = de ? "BEREIT" : "READY";
     const host = document.createElement("div");
-    host.className = "pk-rack__extra space-y-3 mt-3";
+    host.className = "pk-rack__catalog space-y-3";
     host.dataset.pkLang = de ? "de" : "en";
-    host.innerHTML = EXTRA_SLOTS.map(
-      (slot) => `
+    host.innerHTML = (catalog.rack || [])
+      .map(
+        (slot) => `
         <a
           href="${slot.href}"
           aria-label="${slot.title} · ${slot.host}"
@@ -93,7 +71,7 @@
         >
           <div class="flex items-center gap-3 min-w-0">
             <span class="font-black text-[11px] sm:text-xs tracking-[0.14em] opacity-65 shrink-0">${slot.code}</span>
-            ${slot.icon}
+            ${ICONS[slot.icon] || ""}
             <span class="font-black uppercase text-xs sm:text-sm tracking-tight truncate">${slot.title}</span>
           </div>
           <span class="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.14em] shrink-0">
@@ -104,36 +82,65 @@
             ${ARROW}
           </span>
         </a>`,
-    ).join("");
+      )
+      .join("");
     return host;
+  }
+
+  function applyContactChoices(de) {
+    if (!catalog?.contact) return;
+    const choices = de ? catalog.contact.de : catalog.contact.en;
+    const select = [...document.querySelectorAll("select")].find((el) =>
+      [...el.options].some((opt) => /Full suite|Volle Suite|Stack CRM/.test(opt.textContent || "")),
+    );
+    if (!select || !choices?.length) return;
+    const current = select.value;
+    const same =
+      select.options.length === choices.length &&
+      [...select.options].every((opt, index) => opt.textContent === choices[index]);
+    if (same) return;
+    select.replaceChildren(
+      ...choices.map((label) => {
+        const option = document.createElement("option");
+        option.value = label;
+        option.textContent = label;
+        return option;
+      }),
+    );
+    if (choices.includes(current)) select.value = current;
   }
 
   function isPatched() {
     const list = findRackList();
     if (!list) return false;
-    const extra = list.parentElement?.querySelector(".pk-rack__extra");
+    const rack = list.parentElement?.querySelector(".pk-rack__catalog");
     const lang = isGerman() ? "de" : "en";
-    return Boolean(extra && extra.dataset.pkLang === lang);
+    return Boolean(rack && rack.dataset.pkLang === lang && list.hidden);
   }
 
   function apply() {
+    if (!catalog) return;
+    const de = isGerman();
+    applyContactChoices(de);
     const list = findRackList();
     if (!list) return;
-    const de = isGerman();
     const lang = de ? "de" : "en";
-    const existing = list.parentElement?.querySelector(".pk-rack__extra");
-    if (existing && existing.dataset.pkLang === lang) return;
-
-    const next = renderExtraHost(de);
-    if (existing) {
-      existing.replaceWith(next);
-    } else {
-      list.insertAdjacentElement("afterend", next);
+    const existing = list.parentElement?.querySelector(".pk-rack__catalog, .pk-rack__extra");
+    if (existing && existing.classList.contains("pk-rack__catalog") && existing.dataset.pkLang === lang && list.hidden) {
+      return;
     }
+    list.hidden = true;
+    list.setAttribute("aria-hidden", "true");
+    const next = renderCatalogRack(de);
+    if (existing) existing.replaceWith(next);
+    else list.insertAdjacentElement("afterend", next);
   }
 
   async function mount() {
     try {
+      const res = await fetch("/data/catalog.json", { cache: "no-store" });
+      if (!res.ok) throw new Error(`catalog.json ${res.status}`);
+      catalog = await res.json();
       await waitFor("#root main section");
       const run = () => apply();
       if (window.pkWatchPatch) {

@@ -12,22 +12,15 @@
       '<svg class="pk-mod__icon stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>',
   };
 
-  const DIAGRAM_FOR_SLUG = {
-    crm: "/assets/diagrams/crm.svg",
-    chat: "/assets/diagrams/chat.svg",
-    meet: "/assets/diagrams/meet.svg",
-    service: "/assets/diagrams/platform.svg",
-    monitoring: "/assets/diagrams/platform.svg",
-    geo: "/assets/diagrams/geo.svg",
-    ai: "/assets/diagrams/ai.svg",
-    ui: "/assets/diagrams/ui.svg",
-  };
-
   const ARROW =
     '<svg class="size-4 stroke-[3]" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
-  // Homepage order: MODULES 01–06, then Stack Platform as CORE · 00.
-  const HOME_SLUGS = ["crm", "chat", "meet", "ai", "geo", "ui", "service"];
+  // Homepage order comes from data/modules.json, generated from data/catalog.yaml.
+  function homeSlugs() {
+    return Array.isArray(catalog?.homeSlugs) && catalog.homeSlugs.length
+      ? catalog.homeSlugs
+      : ["crm", "chat", "meet", "ai", "geo", "ui", "service"];
+  }
 
   let catalog = null;
 
@@ -115,13 +108,13 @@
     const ui = catalog.ui[lang] || catalog.ui.en;
     const c = mod[lang] || mod.en;
     const meta = moduleMeta(mod, lang, ui);
-    const others = HOME_SLUGS.filter((homeSlug) => homeSlug !== slug)
+    const others = homeSlugs().filter((homeSlug) => homeSlug !== slug)
       .map(moduleBySlug)
       .filter(Boolean);
     persistLang(lang);
     document.title = `${c.name} — produktor.io`;
 
-    const diagramUrl = DIAGRAM_FOR_SLUG[mod.slug] || "/assets/diagrams/platform.svg";
+    const diagramUrl = mod.diagram || "/assets/diagrams/platform.svg";
     const isExternalDemo = /^https?:\/\//i.test(mod.liveDemoUrl || "");
     const demoTarget = isExternalDemo ? ' target="_blank" rel="noopener noreferrer"' : "";
     const demoLabel = isExternalDemo
