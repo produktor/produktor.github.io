@@ -27,13 +27,15 @@ jobs:
 
       - name: Prepare site
         run: |
-          mkdir -p "_site${{ steps.pages.outputs.base_path }}"
-          cp index.html logo.svg manifest.webmanifest CNAME "_site${{ steps.pages.outputs.base_path }}/"
-          cp -a assets "_site${{ steps.pages.outputs.base_path }}/assets"
-          cp -a data "_site${{ steps.pages.outputs.base_path }}/data"
-          if [ -d artem-maltschenko ]; then
-            cp -a artem-maltschenko "_site${{ steps.pages.outputs.base_path }}/artem-maltschenko"
-          fi
+          set -euo pipefail
+          dest="_site${{ steps.pages.outputs.base_path }}"
+          mkdir -p "$dest"
+          # Copy the whole static hub. A partial artifact (home + assets + data)
+          # leaves /modules, /careers, /impressum and the other routes as 404
+          # whenever this workflow finishes after the branch Pages build.
+          find . -mindepth 1 -maxdepth 1 \
+            ! -name '.git' ! -name '.github' ! -name 'README.md' ! -name '_site' \
+            -exec cp -a {} "$dest/" \;
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
