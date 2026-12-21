@@ -1,7 +1,7 @@
 (function () {
   // Homepage catalog: MODULES 01–06, then Stack Platform as CORE · 00.
   // React renders 01–03; this patch adds the rest so the hero rack matches
-  // Other modules and the footer.
+  // the homepage catalog, Other modules, and the footer.
   const EXTRA_SLOTS = [
     {
       code: "04",

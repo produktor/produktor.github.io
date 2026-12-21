@@ -101,6 +101,11 @@ body {
   margin-top: 0 !important;
 }
 
+.pk-product__platform {
+  align-items: start;
+  grid-column: 1 / -1;
+}
+
 .pk-platform-card {
   gap: 1.5rem;
 }

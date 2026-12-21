@@ -38,8 +38,8 @@
         versionLabel: "v1",
         moduleBrief: "Modul-Brief",
         liveDemo: "Live-Demo",
-        layer1Label: "MODULE (01–06)",
-        foundationLabel: "UNTER DER HAUBE · TECHNISCHES FUNDAMENT",
+        coreLabel: "KERN",
+        layer1Label: "MODULE · 01–06 · KERN 00",
       };
     }
     return {
@@ -47,8 +47,8 @@
       versionLabel: "v1",
       moduleBrief: "Module brief",
       liveDemo: "Live demo",
-      layer1Label: "MODULES (01–06)",
-      foundationLabel: "UNDER THE HOOD · TECHNICAL FOUNDATION",
+      coreLabel: "CORE",
+      layer1Label: "MODULES · 01–06 · CORE 00",
     };
   }
 
@@ -59,49 +59,30 @@
     );
   }
 
-  function renderPlatformFoundation(platform, labels, de) {
-    if (!platform) return "";
-    const badge = de ? platform.badgeDe : platform.badgeEn;
-    const name = de ? platform.nameDe : platform.nameEn;
-    const tag = de ? platform.tagDe : platform.tagEn;
-    const description = de ? platform.descriptionDe : platform.descriptionEn;
-    const bullets = de ? platform.bulletsDe : platform.bulletsEn;
-    const observingLabel = de ? platform.observingLabelDe : platform.observingLabelEn;
-    const liveLabel = de ? platform.liveDemoLabelDe : platform.liveDemoLabelEn;
-    const briefUrl = platform.briefUrl || "/modules/service/";
-
-    const bulletHtml = (bullets || [])
-      .map(
-        (item) =>
-          `<li class="flex items-start gap-2.5 text-[14px] leading-snug"><span class="mt-1.5 size-2 shrink-0 bg-[#f2c849] border border-black"></span><span>${linkifyGit(item)}</span></li>`,
-      )
-      .join("");
-
-    return `
-      <div class="mb-5 flex items-center gap-3">
-        <span class="inline-block size-2.5 bg-[#f2c849] border-[2px] border-black"></span>
-        <span class="font-black uppercase tracking-[0.18em] text-[11px] sm:text-xs text-[#0a0a0a]/75">${labels.foundationLabel}</span>
-      </div>
-      <article id="module-platform" data-module-href="${briefUrl}" class="pk-platform-card border-[3px] border-black bg-[#143a6f] text-[#faf5ea] shadow-brutal-lg p-6 sm:p-7 grid lg:grid-cols-12 gap-6 items-center">
-        <a href="${briefUrl}" class="lg:col-span-5 block border-[3px] border-black bg-[#efe6cf] overflow-hidden aspect-[5/3]">
-          <img src="${platform.diagram || "/assets/diagrams/platform.svg"}" alt="${name}" class="pk-diagram-img w-full h-full block" />
-        </a>
-        <div class="lg:col-span-7 flex flex-col">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="inline-flex items-center px-2.5 py-1 border-[2px] border-black bg-[#f2c849] text-[#0a0a0a] font-black uppercase tracking-[0.18em] text-[10px] sm:text-[11px]">${badge}</span>
-            <span class="font-black uppercase tracking-[0.2em] text-[11px] text-[#faf5ea]/60">CORE · ${platform.code || "00"}</span>
-          </div>
-          <h3 class="font-black uppercase tracking-tight text-2xl sm:text-3xl mt-3 text-[#faf5ea]"><a href="${briefUrl}" class="hover:underline underline-offset-4">${name}</a></h3>
-          <p class="pk-platform-tag mt-1 text-xs sm:text-sm font-bold uppercase tracking-[0.08em]">${tag}</p>
-          <p class="pk-platform-desc mt-3 text-[14px] sm:text-[15px] leading-relaxed">${description}</p>
-          <ul class="pk-platform-bullets mt-4 space-y-2">${bulletHtml}</ul>
-          <div class="pk-platform-actions mt-5 pt-4 flex flex-wrap items-center gap-4">
-            <a href="${briefUrl}" class="pk-platform-brief inline-flex items-center gap-2 font-black uppercase text-xs sm:text-sm tracking-[0.12em] hover:underline underline-offset-4">${labels.moduleBrief} ${ARROW}</a>
-            <a href="${platform.observingUrl || "/modules/monitoring/"}" class="inline-flex items-center gap-2 font-black uppercase text-xs sm:text-sm tracking-[0.12em] text-[#faf5ea] hover:text-[#f2c849] hover:underline underline-offset-4">${observingLabel} ${ARROW}</a>
-            <a href="${platform.liveDemoUrl || "https://git.produktor.io/"}" target="_blank" rel="noopener noreferrer" class="pk-platform-live inline-flex items-center gap-2 px-3 h-9 border-[3px] border-black bg-[#f2c849] text-[#0a0a0a] font-black uppercase text-[11px] sm:text-xs tracking-[0.12em] shadow-[4px_4px_0_0_#0a0a0a] hover:shadow-[2px_2px_0_0_#0a0a0a] hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-100">${liveLabel} ${LIVE_ARROW}</a>
-          </div>
-        </div>
-      </article>`;
+  function platformAsProduct(platform) {
+    if (!platform) return null;
+    return {
+      code: platform.code || "00",
+      slug: platform.slug || "service",
+      anchor: "module-platform",
+      accent: "bg-[#143a6f] text-[#faf5ea]",
+      diagram: platform.diagram || "/assets/diagrams/platform.svg",
+      nameEn: platform.nameEn,
+      nameDe: platform.nameDe,
+      tagEn: platform.tagEn,
+      tagDe: platform.tagDe,
+      descriptionEn: platform.descriptionEn,
+      descriptionDe: platform.descriptionDe,
+      bulletsEn: platform.bulletsEn,
+      bulletsDe: platform.bulletsDe,
+      liveDemoUrl: platform.liveDemoUrl || "https://git.produktor.io/",
+      liveDemoLabelEn: platform.liveDemoLabelEn,
+      liveDemoLabelDe: platform.liveDemoLabelDe,
+      observingUrl: platform.observingUrl || "/modules/monitoring/",
+      observingLabelEn: platform.observingLabelEn,
+      observingLabelDe: platform.observingLabelDe,
+      spanCatalog: true,
+    };
   }
 
   function renderCard(product, labels, de) {
@@ -112,33 +93,71 @@
     const slug = product.slug || "";
     const detailUrl = `/modules/${slug}/`;
     const diagramSrc = product.diagram || `/assets/diagrams/${slug || "platform"}.svg`;
+    const articleId = product.anchor || `module-${slug}`;
+    const kicker =
+      product.code === "00"
+        ? `${labels.coreLabel} · ${product.code}`
+        : `${labels.moduleLabel} · ${product.code}`;
+    const liveLabel = de
+      ? product.liveDemoLabelDe || labels.liveDemo
+      : product.liveDemoLabelEn || labels.liveDemo;
+    const observingLabel = de ? product.observingLabelDe : product.observingLabelEn;
+    const spanClass = product.spanCatalog ? " sm:col-span-2 lg:col-span-3" : "";
 
-    const bulletHtml = bullets
+    const bulletHtml = (bullets || [])
       .map(
         (item) =>
           `<li class="flex items-start gap-2.5 text-[14px] leading-snug"><span class="mt-1.5 size-2 shrink-0 bg-[#143a6f] border border-black"></span><span>${linkifyGit(item)}</span></li>`,
       )
       .join("");
 
+    const observingLink = product.observingUrl
+      ? `<a href="${product.observingUrl}" class="inline-flex items-center gap-2 font-black uppercase text-sm tracking-[0.12em] text-[#143a6f] hover:underline underline-offset-4">${observingLabel} ${ARROW}</a>`
+      : "";
+
+    const actions = `
+          <div class="pt-5 border-t-[3px] border-black flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-4">
+              <a href="${detailUrl}" class="inline-flex items-center gap-2 font-black uppercase text-sm tracking-[0.12em] text-[#143a6f] hover:underline underline-offset-4">${labels.moduleBrief} ${ARROW}</a>
+              ${observingLink}
+            </div>
+            <a href="${product.liveDemoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 h-9 border-[3px] border-black bg-[#f2c849] text-[#0a0a0a] font-black uppercase text-[11px] sm:text-xs tracking-[0.12em] shadow-[4px_4px_0_0_#0a0a0a] hover:shadow-[2px_2px_0_0_#0a0a0a] hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-100">${liveLabel} ${LIVE_ARROW}</a>
+          </div>`;
+
+    if (product.spanCatalog) {
+      return `
+      <article id="${articleId}" data-module-href="${detailUrl}" class="pk-product__extra pk-product__platform pk-card-tactile border-[3px] border-black bg-white shadow-brutal p-6 grid lg:grid-cols-12 gap-6${spanClass}" data-code="${product.code}">
+        <a href="${detailUrl}" class="lg:col-span-5 block border-[3px] border-black ${product.accent} overflow-hidden aspect-[5/3]">
+          <img src="${diagramSrc}" alt="${name}" class="pk-diagram-img w-full h-full block" />
+        </a>
+        <div class="lg:col-span-7 flex flex-col">
+          <div class="flex items-center justify-between">
+            <span class="font-black uppercase tracking-[0.2em] text-[11px] text-[#0a0a0a]/80">${kicker}</span>
+            <span class="font-black uppercase tracking-[0.2em] text-[11px] text-[#0a0a0a]/40">${labels.versionLabel}</span>
+          </div>
+          <h3 class="font-black uppercase tracking-tight text-2xl sm:text-3xl mt-2"><a href="${detailUrl}" class="hover:underline underline-offset-4">${name}</a></h3>
+          <p class="mt-1 text-sm font-bold uppercase tracking-[0.08em] text-[#0a0a0a]/65">${tag}</p>
+          <p class="mt-4 text-[14px] sm:text-[15px] leading-relaxed text-[#0a0a0a]/80">${description}</p>
+          <ul class="mt-5 space-y-2">${bulletHtml}</ul>
+          <div class="mt-auto pt-6">${actions}</div>
+        </div>
+      </article>`;
+    }
+
     return `
-      <article id="module-${slug}" data-module-href="${detailUrl}" class="pk-product__extra pk-card-tactile border-[3px] border-black bg-white shadow-brutal p-6 flex flex-col" data-code="${product.code}">
+      <article id="${articleId}" data-module-href="${detailUrl}" class="pk-product__extra pk-card-tactile border-[3px] border-black bg-white shadow-brutal p-6 flex flex-col" data-code="${product.code}">
         <a href="${detailUrl}" class="block border-[3px] border-black ${product.accent} overflow-hidden aspect-[5/3]">
           <img src="${diagramSrc}" alt="${name}" class="pk-diagram-img w-full h-full block" />
         </a>
         <div class="pt-5 flex items-center justify-between">
-          <span class="font-black uppercase tracking-[0.2em] text-[11px] text-[#0a0a0a]/80">${labels.moduleLabel} · ${product.code}</span>
+          <span class="font-black uppercase tracking-[0.2em] text-[11px] text-[#0a0a0a]/80">${kicker}</span>
           <span class="font-black uppercase tracking-[0.2em] text-[11px] text-[#0a0a0a]/40">${labels.versionLabel}</span>
         </div>
         <h3 class="font-black uppercase tracking-tight text-2xl sm:text-3xl mt-2"><a href="${detailUrl}" class="hover:underline underline-offset-4">${name}</a></h3>
         <p class="mt-1 text-sm font-bold uppercase tracking-[0.08em] text-[#0a0a0a]/65">${tag}</p>
         <p class="mt-4 text-[14px] sm:text-[15px] leading-relaxed text-[#0a0a0a]/80">${description}</p>
         <ul class="mt-5 space-y-2">${bulletHtml}</ul>
-        <div class="mt-auto pt-6">
-          <div class="pt-5 border-t-[3px] border-black flex flex-wrap items-center justify-between gap-3">
-            <a href="${detailUrl}" class="inline-flex items-center gap-2 font-black uppercase text-sm tracking-[0.12em] text-[#143a6f] hover:underline underline-offset-4">${labels.moduleBrief} ${ARROW}</a>
-            <a href="${product.liveDemoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 h-9 border-[3px] border-black bg-[#f2c849] text-[#0a0a0a] font-black uppercase text-[11px] sm:text-xs tracking-[0.12em] shadow-[4px_4px_0_0_#0a0a0a] hover:shadow-[2px_2px_0_0_#0a0a0a] hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-100">${labels.liveDemo} ${LIVE_ARROW}</a>
-          </div>
-        </div>
+        <div class="mt-auto pt-6">${actions}</div>
       </article>`;
   }
 
@@ -174,7 +193,7 @@
   function isExtrasPatched(section, data, de) {
     const lang = de ? "de" : "en";
     if (section.getAttribute("data-pk-products-extra") !== lang) return false;
-    const hasPlatform = !data.platform || Boolean(section.querySelector(".pk-platform-card"));
+    const hasPlatform = !data.platform || Boolean(section.querySelector("#module-platform"));
     const first = data.products[0]?.nameEn;
     return (
       hasPlatform &&
@@ -251,23 +270,14 @@
       reactGrid.insertAdjacentElement("afterend", host);
     }
 
-    const extras = data.products.map((product) => renderCard(product, labels, de)).join("");
+    const catalogProducts = data.platform
+      ? [...data.products, platformAsProduct(data.platform)]
+      : data.products;
+    const extras = catalogProducts.map((product) => renderCard(product, labels, de)).join("");
     const holder = document.createElement("div");
     holder.innerHTML = extras;
     host.replaceChildren(...holder.children);
-
-    // Technical foundation AFTER module cards (Nginx / QEMU / Gitea / ddclient live here).
-    if (data.platform) {
-      let platformHost = section.querySelector(".pk-products__platform-host");
-      if (!platformHost) {
-        platformHost = document.createElement("div");
-        platformHost.className = "pk-products__platform-host mt-12";
-        host.insertAdjacentElement("afterend", platformHost);
-      }
-      const pHolder = document.createElement("div");
-      pHolder.innerHTML = renderPlatformFoundation(data.platform, labels, de);
-      platformHost.replaceChildren(...pHolder.children);
-    }
+    section.querySelector(".pk-products__platform-host")?.remove();
 
     section.setAttribute("data-pk-products-extra", de ? "de" : "en");
   }
