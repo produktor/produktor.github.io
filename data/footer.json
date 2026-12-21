@@ -25,20 +25,20 @@
             "href": "/modules/meet/"
           },
           {
-            "label": "Stack Platform",
-            "href": "/modules/service/"
+            "label": "Stack AI",
+            "href": "/modules/ai/"
           },
           {
             "label": "Stack Geo",
             "href": "/modules/geo/"
           },
           {
-            "label": "Stack AI",
-            "href": "/modules/ai/"
-          },
-          {
             "label": "Stack UI",
             "href": "/modules/ui/"
+          },
+          {
+            "label": "Stack Platform",
+            "href": "/modules/service/"
           }
         ]
       },
@@ -121,20 +121,20 @@
             "href": "/modules/meet/"
           },
           {
-            "label": "Stack Platform",
-            "href": "/modules/service/"
+            "label": "Stack AI",
+            "href": "/modules/ai/"
           },
           {
             "label": "Stack Geo",
             "href": "/modules/geo/"
           },
           {
-            "label": "Stack AI",
-            "href": "/modules/ai/"
-          },
-          {
             "label": "Stack UI",
             "href": "/modules/ui/"
+          },
+          {
+            "label": "Stack Platform",
+            "href": "/modules/service/"
           }
         ]
       },

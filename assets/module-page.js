@@ -26,7 +26,24 @@
   const ARROW =
     '<svg class="size-4 stroke-[3]" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
+  // Homepage order: MODULES 01–06, then Stack Platform as CORE · 00.
+  const HOME_SLUGS = ["crm", "chat", "meet", "ai", "geo", "ui", "service"];
+
   let catalog = null;
+
+  function moduleMeta(mod, lang, ui) {
+    if (mod.slug === "service") {
+      return { code: mod.code || "00", kicker: lang === "de" ? "Kern" : "Core" };
+    }
+    if (mod.slug === "monitoring") {
+      return { code: "", kicker: "Platform" };
+    }
+    return { code: mod.code || "", kicker: ui.kicker };
+  }
+
+  function moduleBySlug(slug) {
+    return (catalog.modules || []).find((m) => m.slug === slug);
+  }
 
   function slugFromPath() {
     const parts = location.pathname.replace(/\/+$/, "").split("/");
@@ -97,7 +114,10 @@
 
     const ui = catalog.ui[lang] || catalog.ui.en;
     const c = mod[lang] || mod.en;
-    const others = (catalog.modules || []).filter((m) => m.slug !== slug);
+    const meta = moduleMeta(mod, lang, ui);
+    const others = HOME_SLUGS.filter((homeSlug) => homeSlug !== slug)
+      .map(moduleBySlug)
+      .filter(Boolean);
     persistLang(lang);
     document.title = `${c.name} — produktor.io`;
 
@@ -114,9 +134,11 @@
     const otherCards = others
       .map((m) => {
         const oc = m[lang] || m.en;
+        const om = moduleMeta(m, lang, ui);
+        const label = om.code ? `${om.kicker} · ${om.code}` : om.kicker;
         return `
           <a href="/modules/${escapeHtml(m.slug)}/" class="border-[3px] border-black bg-white shadow-[4px_4px_0_0_#0a0a0a] p-5 no-underline text-inherit hover:shadow-[2px_2px_0_0_#0a0a0a] hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-100">
-            <div class="font-black uppercase tracking-[0.18em] text-[10px] text-[#0a0a0a]/55">${escapeHtml(ui.kicker)} · ${escapeHtml(m.code)}</div>
+            <div class="font-black uppercase tracking-[0.18em] text-[10px] text-[#0a0a0a]/55">${escapeHtml(label)}</div>
             <div class="mt-2 font-black uppercase tracking-tight text-xl">${escapeHtml(oc.name)}</div>
             <div class="mt-1 text-xs font-bold uppercase tracking-[0.08em] text-[#0a0a0a]/65">${escapeHtml(oc.tag)}</div>
           </a>`;
@@ -145,8 +167,12 @@
         <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
           <div class="max-w-3xl">
             <div class="inline-flex items-center gap-3 mb-6">
-              <span class="inline-flex items-center justify-center size-9 border-[3px] border-[#faf5ea] bg-[#f2c849] text-[#0a0a0a] font-black text-sm">${escapeHtml(mod.code)}</span>
-              <span class="text-[11px] sm:text-xs font-black uppercase tracking-[0.18em]">${escapeHtml(ui.kicker)}</span>
+              ${
+                meta.code
+                  ? `<span class="inline-flex items-center justify-center size-9 border-[3px] border-[#faf5ea] bg-[#f2c849] text-[#0a0a0a] font-black text-sm">${escapeHtml(meta.code)}</span>`
+                  : ""
+              }
+              <span class="text-[11px] sm:text-xs font-black uppercase tracking-[0.18em]">${escapeHtml(meta.kicker)}</span>
             </div>
             <h1 class="pk-mod-h1 font-black uppercase tracking-tight text-[44px] sm:text-[64px] lg:text-[76px] leading-[0.95]">
               <span class="inline-block bg-[#f2c849] text-[#0a0a0a] px-3 sm:px-4 py-1 border-[3px] border-black">${escapeHtml(c.titleHighlight)}</span>
