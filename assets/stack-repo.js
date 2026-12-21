@@ -1,4 +1,7 @@
 (function () {
+  // Homepage catalog: MODULES 01–06, then Stack Platform as CORE · 00.
+  // React renders 01–03; this patch adds the rest so the hero rack matches
+  // Other modules and the footer.
   const EXTRA_SLOTS = [
     {
       code: "04",
@@ -7,6 +10,30 @@
       host: "ai.produktor.io",
       bg: "bg-[#b6cdec] text-[#0a0a0a]",
       icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/></svg>',
+    },
+    {
+      code: "05",
+      href: "#module-geo",
+      title: "Stack Geo",
+      host: "produktor.io/ui",
+      bg: "bg-[#143a6f] text-[#faf5ea]",
+      icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+    },
+    {
+      code: "06",
+      href: "#module-ui",
+      title: "Stack UI",
+      host: "produktor.io/ui",
+      bg: "bg-[#efe6cf] text-[#0a0a0a]",
+      icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>',
+    },
+    {
+      code: "00",
+      href: "#module-platform",
+      title: "Stack Platform",
+      host: "git.produktor.io",
+      bg: "bg-[#faf5ea] text-[#0a0a0a]",
+      icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="size-4 shrink-0" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>',
     },
   ];
 
